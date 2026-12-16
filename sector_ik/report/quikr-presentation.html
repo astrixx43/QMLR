@@ -486,6 +486,21 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 #classical-cost .cost-column .cost-objective { font-size: 24px; color: var(--ink); }
 #classical-cost .cost-column b { color: var(--ink); }
 
+.lookup-word-slide .slide-header { margin-bottom: 16px; }
+.lookup-word-slide h2 { font-size: 47px; }
+.lookup-word-slide .intro { font-size: 22px; }
+.lookup-word-slide .lookup-layout { grid-template-columns: 680px minmax(0,1fr); gap: 40px; }
+.lookup-animation { border: 1px solid #3b5665; border-radius: 7px; background: #0e1e29; overflow: hidden; }
+#lookup-word-canvas { width: 100%; height: auto; }
+.lookup-animation-controls { display: flex; gap: 8px; align-items: center; padding: 7px 12px; border-top: 1px solid var(--rule); }
+.lookup-animation-controls label { display: flex; align-items: center; gap: 8px; margin-right: auto; font-size: 14px; color: var(--muted); }
+.lookup-animation-controls select { color: var(--yaw); background: #17313d; border: 1px solid #4a6573; border-radius: 4px; padding: 4px 8px; font: 16px var(--mono); }
+.lookup-animation-controls button { color: var(--ink); background: #17313d; border: 1px solid #4a6573; border-radius: 4px; padding: 6px 10px; font-size: 13px; }
+.lookup-animation-controls button:first-of-type { background: #235056; border-color: #5e8b8a; }
+.lookup-animation-controls button:disabled { opacity: .5; }
+.lookup-word-slide .lookup-animation figcaption { margin: 0; padding: 6px 13px 9px; min-height: 37px; font-size: 15px; line-height: 1.35; color: var(--muted); }
+.lookup-word-slide .lookup-callout { margin-top: 12px; }
+
 .fk-matrix-slide .slide-header { margin-bottom: 14px; }
 .fk-matrix-slide .intro { font-size: 22px; }
 .fk-matrix-slide h2 { font-size: 47px; }
@@ -1205,23 +1220,17 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           </template>
         </section>
 
-        <section id="lookup" class="slide" aria-labelledby="lookup-heading" hidden>
+        <section id="lookup" class="slide lookup-word-slide" aria-labelledby="lookup-heading" hidden>
           <header class="slide-header">
             <p class="overline">NG-QuIK implementation</p>
             <h2 id="lookup-heading" tabindex="-1">A reversible lookup supplied the FK register</h2>
-            <p class="intro">NG-QuIK prepared <span class="math">|θ⟩ |FK(θ)⟩</span> pairs over a discrete angle grid and used Grover search to amplify target matches.</p>
+            <p class="intro">The joint word addresses the precomputed FK position for that arm configuration.</p>
           </header>
           <div class="lookup-layout">
-            <figure>
-              <table class="lookup-table" aria-label="Two sample rows from the classically generated two-joint lookup">
-                <caption>Two rows on the 90° grid</caption>
-                <thead><tr><th scope="col">Joint word</th><th scope="col">Joint angles</th><th scope="col">Decoded FK</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row"><code>0100</code></th><td>(0°, 90°)</td><td>(1, 1)</td></tr>
-                  <tr><th scope="row"><code>1101</code></th><td>(90°, 270°)</td><td>(1, 1)</td></tr>
-                </tbody>
-              </table>
-              <figcaption>The joint word indexes a row. Each row stores a numerical position word.</figcaption>
+            <figure class="lookup-animation" aria-describedby="lookup-animation-status">
+              <canvas id="lookup-word-canvas" width="680" height="292" role="img" aria-label="Animated lookup addressing. Joint word 0100 converts from binary to zero-based index 4, moves to entry 4 of the FK list, and extracts the decoded position (1, 1)."></canvas>
+              <div class="lookup-animation-controls"><label for="lookup-word-select">Joint word <select id="lookup-word-select" aria-label="Joint word for the lookup animation"></select></label><button id="lookup-word-play" type="button" aria-pressed="false">Play lookup</button><button id="lookup-word-next" type="button">Next step</button><button id="lookup-word-reset" type="button">Reset</button></div>
+              <figcaption id="lookup-animation-status" role="status" aria-live="polite">Joint word 0100 selects the angles (0°, 90°).</figcaption>
             </figure>
             <div class="lookup-costs">
               <p class="math lookup-size"><i>K</i> = 2<sup><i>nb</i></sup> <span>rows</span></p>
@@ -1232,6 +1241,8 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           <p class="slide-callout lookup-callout">The exponential table makes the circuit a small-grid demonstration. QuIKR derives the joint words directly from the input coordinates.</p>
           <p class="source-line">QMLR planar simulator · <a href="../../robot_2d/output/two_joint_comparison/quantum_ik_report.md" target="_blank" rel="noopener">Two-joint comparison and resource analysis</a></p>
           <template class="speaker-notes">
+            <p>Play the lookup animation to convert the binary address 0100 to decimal index 4. The address moves to row 4 of the zero-based list, and its decoded value (1,1) is copied out. Select 1101 to demonstrate index 13, which reaches the same position. The visible list shows one eight-row window of the full 16-entry lookup. Its displayed pairs are the decoded fixed-point position words.</p>
+            <p>NG-QuIK prepares |θ⟩ |FK(θ)⟩ pairs coherently over its discrete grid. The animation illustrates the classical list addressing used to construct that reversible lookup.</p>
             <p>The low two bits in this table encode joint 1. A displayed joint angle of 270° is equivalent to −90°. Remember that the joint bits address the classical list, while the table value is a packed fixed-point Cartesian or polar coordinate word.</p>
             <p>Building the FK table costs O(nK) classical work and stores K position words. The explicit reversible circuit emits bit flips controlled by each angle word. Its size grows with the table and its controls. The geometry-based phase oracle marks endpoint words inside a tolerance. The default iteration count uses a separate classical scan to find the number of matching configurations.</p>
             <p>The Grover step marks the position, uncomputes FK, applies angle diffusion, then recomputes the FK labels. The prototype exhibits genuine reversible lookup and Grover amplification at this scale. Scaling it as written keeps the exhaustive preprocessing and the lookup circuit. This motivates building a different mapping for a specific arm.</p>
@@ -2861,6 +2872,174 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
 
   buttons.forEach((button, step) => button.addEventListener("click", () => show(step)));
   show(0);
+})();
+
+(() => {
+  const slide = document.getElementById("lookup");
+  const canvas = document.getElementById("lookup-word-canvas");
+  const context = canvas.getContext("2d");
+  canvas.width = 1360;
+  canvas.height = 584;
+  context.scale(2, 2);
+  const selector = document.getElementById("lookup-word-select");
+  const play = document.getElementById("lookup-word-play");
+  const next = document.getElementById("lookup-word-next");
+  const status = document.getElementById("lookup-animation-status");
+  const cardinal = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const entries = Array.from({ length: 16 }, (_, index) => {
+    const first = index % 4;
+    const second = Math.floor(index / 4);
+    return {
+      word: index.toString(2).padStart(4, "0"),
+      angles: [first * 90, second * 90],
+      position: cardinal[first].map((value, coordinate) => value + cardinal[(first + second) % 4][coordinate]),
+    };
+  });
+  for (const [index, entry] of entries.entries()) {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = entry.word;
+    selector.append(option);
+  }
+  selector.value = "4";
+  const teal = "#76e7df";
+  const coral = "#ff9e7e";
+  const muted = "#a8bac7";
+  const stops = [1300, 3100, 5000, 5800];
+  const total = stops.at(-1);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const source = [95, 82];
+  const destination = [169, 250];
+  let elapsed = 0;
+  let stopAt = total;
+  let started = 0;
+  let frame = null;
+
+  function text(value, x, y, color = muted, size = 17, align = "left", family = '"Segoe UI", sans-serif') {
+    context.font = size + "px " + family;
+    context.textAlign = align;
+    context.textBaseline = "middle";
+    context.fillStyle = color;
+    context.fillText(value, x, y);
+  }
+  function roundedBox(x, y, width, height, fill, border, radius = 6) {
+    context.beginPath();
+    context.roundRect(x, y, width, height, radius);
+    context.fillStyle = fill;
+    context.fill();
+    context.strokeStyle = border;
+    context.lineWidth = 1.3;
+    context.stroke();
+  }
+  function token(position, value, color, opacity = 1, width = 94) {
+    context.save();
+    context.globalAlpha = opacity;
+    roundedBox(position[0] - width / 2, position[1] - 21, width, 42, "#14333f", color);
+    text(value, ...position, color, 25, "center", 'Consolas, monospace');
+    context.restore();
+  }
+  function curve(points, fraction) {
+    const [a, b, c, d] = points;
+    const remaining = 1 - fraction;
+    return a.map((value, index) => remaining ** 3 * value + 3 * remaining ** 2 * fraction * b[index] + 3 * remaining * fraction ** 2 * c[index] + fraction ** 3 * d[index]);
+  }
+  function progress(start, end) {
+    const fraction = Math.max(0, Math.min(1, (elapsed - start) / (end - start)));
+    if (reducedMotion.matches) return fraction > 0 ? 1 : 0;
+    return fraction * fraction * (3 - 2 * fraction);
+  }
+  function draw() {
+    const entry = entries[Number(selector.value)];
+    const index = parseInt(entry.word, 2);
+    const firstVisible = index < 8 ? 0 : 8;
+    const row = index - firstVisible;
+    const rowY = 55 + row * 26 + 13;
+    const indexPosition = [405, rowY];
+    const valuePosition = [531, rowY];
+    const converted = progress(0, stops[0]);
+    const addressed = progress(stops[0], stops[1]);
+    const extracted = progress(stops[1], stops[2]);
+    const result = "(" + entry.position.join(", ") + ")";
+    context.clearRect(0, 0, 680, 300);
+    text("Joint word → zero-based index", 26, 30, muted, 15);
+    text("FK lookup", 374, 20, "#edf3f4", 17);
+    text("Index", 391, 42, muted, 13);
+    text("Decoded position", 467, 42, muted, 13);
+    for (let offset = 0; offset < 8; offset += 1) {
+      const address = firstVisible + offset;
+      const position = entries[address].position;
+      const y = 55 + offset * 26;
+      const active = address === index && elapsed >= stops[1] - 160;
+      roundedBox(374, y + 1, 260, 24, active ? "#20454c" : "#122731", active ? teal : "#2f4856", 3);
+      text(String(address), 405, y + 13, active ? teal : muted, 17, "center", 'Consolas, monospace');
+      text("(" + position.join(", ") + ")", 531, y + 13, active ? coral : "#cfdae0", 18, "center", 'Consolas, monospace');
+    }
+    text("Rows " + firstVisible + "–" + (firstVisible + 7) + " of 16", 504, 282, muted, 12, "center");
+    const terms = [...entry.word].map((digit, bit) => digit + "×" + 2 ** (3 - bit));
+    text(terms.join(" + "), 26, 141, muted, 17);
+    text("= " + index, 26, 169, teal, 23);
+    text("Angles (" + entry.angles.join("°, ") + "°)", 26, 197, muted, 16);
+    text("Extracted FK position", 26, 220, muted, 15);
+    roundedBox(26, 229, 286, 43, "#102933", extracted === 1 ? coral : "#3a5662");
+    if (elapsed <= stops[0]) {
+      token(source, entry.word, teal, 1 - converted, 118);
+      token(source, String(index), teal, converted, 64);
+    } else if (elapsed < stops[1]) {
+      token(curve([source, [250, 18], [314, rowY - 30], indexPosition], addressed), String(index), teal, 1, 60);
+    } else {
+      text(entry.word + "₂ = " + index, 26, 82, teal, 25, "left", 'Consolas, monospace');
+    }
+    if (elapsed >= stops[1] && extracted < 1) {
+      token(curve([valuePosition, [441, 255], [283, 280], destination], extracted), result, coral, 1, 118);
+    }
+    if (extracted === 1) text("FK[" + index + "] = " + result, ...destination, coral, 23, "center", 'Consolas, monospace');
+    let message = "Joint word " + entry.word + " selects the angles (" + entry.angles.join("°, ") + "°).";
+    if (elapsed > 0 && elapsed < stops[0]) message = "Convert " + entry.word + " from binary to decimal index " + index + ".";
+    else if (elapsed >= stops[0] && elapsed < stops[1]) message = "Address " + index + " moves to entry " + index + " of the lookup list.";
+    else if (elapsed >= stops[1] && elapsed < stops[2]) message = "Extract the decoded position " + result + " from entry " + index + ".";
+    else if (elapsed >= stops[2]) message = entry.word + "₂ → " + index + " → FK[" + index + "] = " + result + ".";
+    if (status.textContent !== message) status.textContent = message;
+    canvas.setAttribute("aria-label", message);
+    play.textContent = frame !== null ? "Pause" : elapsed >= total ? "Replay lookup" : elapsed > 0 ? "Continue" : "Play lookup";
+    play.setAttribute("aria-pressed", String(frame !== null));
+    next.disabled = elapsed >= total;
+  }
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = null;
+  }
+  function advance(now) {
+    elapsed = Math.min(stopAt, now - started);
+    if (elapsed >= stopAt) pause();
+    draw();
+    if (frame !== null) frame = requestAnimationFrame(advance);
+  }
+  function start(target) {
+    pause();
+    stopAt = target;
+    started = performance.now() - elapsed;
+    frame = requestAnimationFrame(advance);
+    draw();
+  }
+  function reset() {
+    pause();
+    elapsed = 0;
+    draw();
+  }
+  play.addEventListener("click", () => {
+    if (frame !== null) { pause(); draw(); return; }
+    if (elapsed >= total) elapsed = 0;
+    start(total);
+  });
+  next.addEventListener("click", () => {
+    const target = stops.find((time) => time > elapsed + 1);
+    if (target !== undefined) start(target);
+  });
+  selector.addEventListener("change", reset);
+  document.getElementById("lookup-word-reset").addEventListener("click", reset);
+  document.addEventListener("deck-slide-change", (event) => { if (event.detail.id !== slide.id) { pause(); draw(); } });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { pause(); draw(); } });
+  draw();
 })();
 
 (() => {
