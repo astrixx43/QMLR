@@ -1,0 +1,140 @@
+{
+  "target": [
+    0.0,
+    0.0
+  ],
+  "n_joints": 2,
+  "link_lengths": [
+    1,
+    1
+  ],
+  "coordinates": "polar",
+  "simulator": "qiskit",
+  "position_register_widths": [
+    2,
+    4
+  ],
+  "maximum_coordinate_quantization_error": 0.8920685613182424,
+  "angle_bits_per_joint": 2,
+  "angle_step_degrees": 90.0,
+  "coordinate_step": 1.0,
+  "tolerance_on_encoded_position": 1e-09,
+  "total_qubits": 10,
+  "N_configurations": 16,
+  "M": 4,
+  "iterations": 1,
+  "success_probability": 0.9999999999994211,
+  "shots": 256,
+  "seed": 7,
+  "successful_shots": 256,
+  "solutions": [
+    {
+      "angle_index": 8,
+      "joint_indices": [
+        0,
+        2
+      ],
+      "angles_degrees": [
+        0.0,
+        180.0
+      ],
+      "true_position": [
+        0.0,
+        1.2246467991473532e-16
+      ],
+      "encoded_position": [
+        0.0,
+        0.0
+      ],
+      "unconditional_probability": 0.24999999999985484,
+      "probability_given_accepted_position": 0.24999999999999956,
+      "accepted_shots": 65
+    },
+    {
+      "angle_index": 9,
+      "joint_indices": [
+        1,
+        2
+      ],
+      "angles_degrees": [
+        90.0,
+        180.0
+      ],
+      "true_position": [
+        -1.224646799147353e-16,
+        0.0
+      ],
+      "encoded_position": [
+        0.0,
+        0.0
+      ],
+      "unconditional_probability": 0.249999999999855,
+      "probability_given_accepted_position": 0.24999999999999972,
+      "accepted_shots": 55
+    },
+    {
+      "angle_index": 10,
+      "joint_indices": [
+        2,
+        2
+      ],
+      "angles_degrees": [
+        180.0,
+        180.0
+      ],
+      "true_position": [
+        0.0,
+        -1.2246467991473532e-16
+      ],
+      "encoded_position": [
+        0.0,
+        0.0
+      ],
+      "unconditional_probability": 0.24999999999985595,
+      "probability_given_accepted_position": 0.25000000000000067,
+      "accepted_shots": 69
+    },
+    {
+      "angle_index": 11,
+      "joint_indices": [
+        3,
+        2
+      ],
+      "angles_degrees": [
+        270.0,
+        180.0
+      ],
+      "true_position": [
+        1.2246467991473535e-16,
+        0.0
+      ],
+      "encoded_position": [
+        0.0,
+        0.0
+      ],
+      "unconditional_probability": 0.24999999999985528,
+      "probability_given_accepted_position": 0.25,
+      "accepted_shots": 67
+    }
+  ],
+  "solutions_truncated": false,
+  "history": [
+    {
+      "iterations": 0,
+      "simulated_success": 0.24999999999995293,
+      "theoretical_success": 0.25
+    },
+    {
+      "iterations": 1,
+      "simulated_success": 0.9999999999994211,
+      "theoretical_success": 1.0
+    }
+  ],
+  "raw_joint_counts": {
+    "0000001000": 65,
+    "0000001001": 55,
+    "0000001010": 69,
+    "0000001011": 67
+  },
+  "circuit_exported": false
+}

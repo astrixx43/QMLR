@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eeedf3">
+    <title>Torus — Three.js</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%237769c4'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js",
+          "three/addons/": "./vendor/"
+        }
+      }
+    </script>
+  <script>
+      history.replaceState(null, '', '?demo=both&portable=1&capture=1');
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.torus = new Promise((resolve, reject) => {
+        window.__torusCaptureReady = { resolve, reject };
+      });
+    </script>
+    <script src="./vendor/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['torus-demo-recording'] = gsap.timeline({ paused: true });
+    </script><style>
+/* Same webpage, with readouts sized for the 1920 x 1080 recording viewport. */
+.robot-open .stage { right: 540px; }
+.robot-open .footer { padding-right: 560px; }
+.robot-arm-panel:not([data-resized]) { right: 32px; left: auto; bottom: 218px; width: 480px; height: 510px; max-height: none; }
+.robot-arm-panel h2 { font-size: 26px; }
+.robot-arm-status { font-size: 16px; }
+.robot-arm-readout { font-size: 15px; }
+.robot-arm-note { font-size: 13px; }
+.robot-arm-key { font-size: 13px; }
+.robot-arm-viewport { flex: 1; min-height: 0; position: relative; }
+.robot-arm-viewport img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
+.robot-arm-body { overflow: visible; }
+.demo-controls { bottom: 24px; max-width: 1240px; padding: 18px 22px; }
+.demo-heading { font-size: 20px; }
+.demo-heading span { font-size: 14px; }
+.demo-controls p { max-width: 1100px; font-size: 16px; }
+.demo-buttons { font-size: 16px; }
+.demo-mode .footer { bottom: 190px; }
+.footnote { font-size: 15px; }
+.simulation-status { max-width: 440px; font-size: 16px; }
+.simulation-controls { max-width: 440px; }
+.angle-label { font-size: 17px; }
+.target-label strong { font-size: 16px; }
+.target-label span { font-size: 15px; }
+.probability-legend { width: 248px; font-size: 15px; }
+.probability-legend small { font-size: 13px; }
+.eyebrow, .subtitle, .lattice-field, .probability-legend small, .section-eyebrow,
+.robot-arm-key, .footnote, .demo-heading span { color: #61586f; }
+.title-dot { color: #7966ba; }
+</style></head>
+  <body>
+    <main id="torus-recording" class="experience" data-composition-id="torus-demo-recording" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">
+      <header class="header">
+        <div>
+          <p class="eyebrow"><span class="brand-mark" aria-hidden="true"></span> THREE.JS STUDY / 01</p>
+          <h1>Torus<span class="title-dot">.</span></h1>
+          <p class="subtitle">φ: angle around the torus.</p>
+          <p class="demo-links">Demos: <a href="?demo=both">Both</a> · <a href="?demo=quikr">QuIKR</a> · <a href="?demo=grover">Grover IK</a></p>
+          <aside id="probability-legend" class="probability-legend" aria-label="Probability heatmap legend">
+            <p id="probability-caption">Measurement probability</p>
+            <div class="probability-scale" aria-hidden="true"></div>
+            <div class="probability-scale-labels"><span>0%</span><strong id="probability-maximum">6.25%</strong></div>
+            <small>Each cell represents one joint-angle pair. Point outlines show the grid; fill opacity shows relative probability.</small>
+          </aside>
+        </div>
+        <div class="view-controls">
+          <div class="actions" aria-label="View controls">
+            <button id="shell" type="button" aria-pressed="true">Shell</button>
+            <button id="lines" type="button" aria-pressed="true" title="Show or hide lattice connections">Lines</button>
+            <button id="wireframe" type="button" aria-pressed="false">Wireframe</button>
+            <button id="reset" type="button">Reset view <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="lattice-controls">
+            <button id="cross-section-toggle" class="section-toggle" type="button" aria-pressed="false" aria-controls="cross-section-panel">Cross-section</button>
+            <label class="lattice-field">Lattice
+              <select id="lattice-mode">
+                <option value="bits" selected>Bit lattice</option>
+                <option value="volume">Volume lattice</option>
+              </select>
+            </label>
+            <label class="lattice-field" id="bits-field">Bits
+              <select id="bit-count">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </label>
+          </div>
+          <label class="view-option"><input id="probability-heatmap" type="checkbox" checked> Probability heatmap</label>
+          <label class="view-option"><input id="robot-arm-toggle" type="checkbox" checked aria-controls="robot-arm-panel"> Robot arm · MuJoCo</label>
+          <div class="simulation-controls">
+            <div class="actions simulation-actions">
+              <button id="start-simulation" class="simulation-start" type="button">Start Simulation</button>
+              <button id="cancel-simulation" type="button" hidden>Cancel wait</button>
+            </div>
+            <label class="view-option"><input id="pause-after-step" type="checkbox"> Pause after each step</label>
+            <div class="actions playback-actions" aria-label="Simulation playback">
+              <button id="next-step" type="button" disabled>Next step →</button>
+              <button id="skip-to-end" type="button" disabled>Skip to end</button>
+            </div>
+            <p id="simulation-status" class="simulation-status" role="status" aria-live="polite">Start to wait for a torus position.</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="stage" class="stage" aria-busy="true">
+        <p id="loading" class="loading" role="status">Preparing your torus…</p>
+        <div id="error" class="error" role="alert" hidden></div>
+        <div id="angle-labels" class="angle-labels" role="group" aria-label="Angles around the torus center circle, measured from its local positive X axis toward local positive Y">
+          <span id="angle-zero" class="angle-label" hidden>φ = 0</span>
+          <span id="angle-quarter" class="angle-label" hidden>φ = π/2</span>
+          <span id="angle-pi" class="angle-label" hidden>φ = π</span>
+          <span id="angle-three-quarter" class="angle-label" hidden>φ = 3π/2</span>
+        </div>
+        <span id="target-label" class="angle-label target-label" hidden><strong>Target</strong><span id="target-angles"></span></span>
+      </div>
+
+      <section id="cross-section-panel" class="cross-section-panel" aria-labelledby="cross-section-heading" hidden>
+        <div class="section-heading">
+          <div><p class="section-eyebrow">TUBE SLICE</p><h2 id="cross-section-heading">Cross-section</h2></div>
+          <button id="cross-section-close" type="button" aria-label="Close cross-section">×</button>
+        </div>
+        <p class="section-description">Hold φ fixed and inspect θ around the tube.</p>
+        <canvas id="cross-section-canvas" width="320" height="250" tabindex="0" role="img" aria-label="Torus tube cross-section" aria-describedby="cross-section-help"></canvas>
+        <label class="slice-label" for="cross-section-slider">Slice around the torus <output id="cross-section-angle" for="cross-section-slider"></output></label>
+        <input id="cross-section-slider" type="range" min="0" max="3" value="0" step="1">
+        <div class="slice-buttons">
+          <button id="cross-section-previous" type="button" aria-label="Previous cross-section">← Previous</button>
+          <button id="cross-section-target" type="button" disabled>Target slice</button>
+          <button id="cross-section-next" type="button" aria-label="Next cross-section">Next →</button>
+        </div>
+        <p id="cross-section-note" class="section-note"></p>
+        <p id="cross-section-help" class="section-help">Scroll over the circle or use ← / → to move through slices. The orange ring locates this slice on the torus.</p>
+      </section>
+
+      <section id="robot-arm-panel" class="robot-arm-panel" aria-labelledby="robot-arm-heading">
+        <div id="robot-arm-handle" class="section-heading robot-arm-handle">
+          <div><p class="section-eyebrow">MUJOCO / DRAG TO MOVE</p><h2 id="robot-arm-heading">Most likely pose</h2></div>
+          <button id="robot-arm-close" type="button" aria-label="Close robot arm">×</button>
+        </div>
+        <div class="robot-arm-body">
+        <div class="robot-arm-viewport">
+          <img id="robot-arm-image" width="480" height="320" alt="MuJoCo two-link robot arm" hidden>
+          <p id="robot-arm-placeholder">Start a simulation to animate the most likely pose at each Grover step.</p>
+        </div>
+        <p id="robot-arm-status" class="robot-arm-status" role="status" aria-live="polite">Waiting for simulation input</p>
+        <div class="robot-arm-readout"><strong id="robot-arm-angles">θ — · φ —</strong><span id="robot-arm-probability">Waiting for probabilities</span></div>
+        <p id="robot-arm-ties" class="robot-arm-note">Two unit-length links. φ is relative to the first link.</p>
+        <p class="robot-arm-key"><span class="robot-tip-key"></span> Arm tip <span class="robot-target-key"></span> Target</p>
+        <button id="robot-arm-retry" type="button" hidden>Retry MuJoCo</button>
+        </div>
+        <button id="robot-arm-resize" class="robot-arm-resize" type="button" aria-label="Resize pose window" title="Drag to resize. Arrow keys resize; Shift resizes faster; Home or double-click resets size.">↘</button>
+      </section>
+
+      <footer class="footer">
+        <div class="gesture-guide" id="instructions">
+          <span><span class="gesture" aria-hidden="true">↔</span> Drag to orbit</span>
+          <span class="guide-divider" aria-hidden="true"></span>
+          <span><span class="gesture" aria-hidden="true">↕</span> Scroll to zoom</span>
+        </div>
+        <p class="footnote" id="lattice-info"></p>
+      </footer>
+      <p id="announcement" data-layout-ignore class="sr-only" aria-live="polite"></p>
+      <p id="keyboard-help" data-layout-ignore class="sr-only">Focus the torus, then use arrow keys to orbit, plus or minus to zoom, and Home to reset. On a touchscreen, drag with one finger to orbit and pinch with two fingers to zoom.</p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

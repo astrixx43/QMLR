@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "frozen": false,
+  "assetCount": 113,
+  "verifiedRecordedImages": 96,
+  "assetManifestSha256": "510a6df12e8d3e3eac7f75da1efc21a04609d024f3fc98ea09a5f7c8c8c567fe",
+  "tkVersion": "9.0.4",
+  "build": {
+    "createdUtc": "2026-12-15T23:05:42.879278+00:00",
+    "python": "3.13.7",
+    "pyinstaller": "6.22.3",
+    "stageDurationMs": 5000,
+    "playlist": [
+      "quikr:0",
+      "quikr:1",
+      "quikr:2",
+      "grover:0",
+      "grover:1",
+      "grover:2"
+    ],
+    "purpose": "Replay the exact recorded simulator data and MuJoCo animation frames."
+  },
+  "demos": {
+    "quikr": {
+      "stages": 3,
+      "successProbabilities": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "grover": {
+      "stages": 3,
+      "successProbabilities": [
+        0.125,
+        0.78125,
+        0.9453125
+      ]
+    }
+  }
+}

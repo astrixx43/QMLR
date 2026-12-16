@@ -1,0 +1,24 @@
+JOINT ANGLE RESULTS (degrees)
+Encoding: polar
+Target: (1.0000, 0.0000)
+Grover steps: 2
+Accepted-position probability: 88.17%
+Accepted shots: 3,633 / 4,096
+
+Config | Joint 1 | Joint 2 | Joint 3 | Shots | Chance if accepted
+-------+---------+---------+---------+-------+-------------------
+    25 |   90.00 |  180.00 |   90.00 |   447 |             11.11%
+    59 |  270.00 |  180.00 |  270.00 |   415 |             11.11%
+    44 |    0.00 |  270.00 |  180.00 |   404 |             11.11%
+    32 |    0.00 |    0.00 |  180.00 |   403 |             11.11%
+    61 |   90.00 |  270.00 |  270.00 |   398 |             11.11%
+    36 |    0.00 |   90.00 |  180.00 |   397 |             11.11%
+    40 |    0.00 |  180.00 |  180.00 |   392 |             11.11%
+    23 |  270.00 |   90.00 |   90.00 |   391 |             11.11%
+    10 |  180.00 |  180.00 |    0.00 |   386 |             11.11%
+
+Showing 9 of 9 saved configurations; 9 configurations satisfy the encoded-position predicate.
+Shots are measured counts; a row with 0 shots was not observed.
+Chance if accepted is the simulator probability conditional on acceptance.
+Angles use [0, 360) degrees; for example, 270 degrees equals -90 degrees.
+Acceptance refers to the encoded-position tolerance in the saved run.

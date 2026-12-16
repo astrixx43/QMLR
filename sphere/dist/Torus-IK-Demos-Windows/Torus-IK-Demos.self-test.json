@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "frozen": true,
+  "status": "execution_blocked",
+  "winerror": 4551,
+  "error": "[WinError 4551] An Application Control policy has blocked this file",
+  "note": "The executable was built but could not be run. The source player and staged assets were tested separately; this is not a successful frozen runtime test."
+}

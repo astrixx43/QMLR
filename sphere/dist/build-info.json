@@ -1,0 +1,12 @@
+{
+  "stagedSite": "C:\\Users\\parsa\\Documents\\ChatGPT\\QMLR\\tmp\\portable-demo-build\\20261215-180542-681726\\demo_site",
+  "assetCount": 113,
+  "executable": "C:\\Users\\parsa\\Documents\\ChatGPT\\QMLR\\sphere\\dist\\Torus-IK-Demos.exe",
+  "bytes": 21346018,
+  "sha256": "3d6c673189a986bf6c9b5177cf1e87d8800f1e808edb32abd7063895fd0e05a3",
+  "frozenSelfTestPassed": false,
+  "selfTest": "C:\\Users\\parsa\\Documents\\ChatGPT\\QMLR\\sphere\\dist\\Torus-IK-Demos.self-test.json",
+  "sourceSelfTest": "C:\\Users\\parsa\\Documents\\ChatGPT\\QMLR\\sphere\\dist\\Torus-IK-Demos.source-self-test.json",
+  "sourceFallback": "C:\\Users\\parsa\\Documents\\ChatGPT\\QMLR\\sphere\\dist\\Run-Demos-With-Python.cmd",
+  "buildLog": "C:\\Users\\parsa\\Documents\\ChatGPT\\QMLR\\tmp\\portable-demo-build\\20261215-180542-681726\\build.log"
+}

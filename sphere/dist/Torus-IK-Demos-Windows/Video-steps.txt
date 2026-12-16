@@ -1,0 +1,21 @@
+Torus IK demonstration video: 30 seconds, 1920 x 1080, 30 fps
+
+00:00 - 00:05  QuIKR: prepared registers, yaw 0 degrees, pitch 0 degrees
+00:05 - 00:10  QuIKR: computed yaw, yaw 90 degrees, pitch 0 degrees
+00:10 - 00:15  QuIKR: computed pitch and cleanup, yaw 90 degrees, pitch 90 degrees
+00:15 - 00:20  Grover IK: preparation, accepted probability 12.5%
+00:20 - 00:25  Grover IK: iteration 1, accepted probability 78.125%
+00:25 - 00:30  Grover IK: iteration 2, accepted probability 94.53125%
+
+The video renders the actual Three.js webpage and recorded MuJoCo arm frames.
+The executable and Python fallback replay the identical solver data in this order,
+with five seconds at every stage. Each stage includes its arm transition and hold.
+Use Pause, Next, Replay, or the method selector to inspect the results interactively.
+
+These are captured simulator outputs. The portable player does not recompute
+quantum circuits. QuIKR uses a 3D yaw-pitch arm and Grover uses a planar two-link
+arm; this demonstration does not compare their performance on a shared IK problem.
+
+The executable was built, but the recording computer's Windows Application Control
+blocked its launch (error 4551). The Python fallback and every packaged website
+asset were tested separately. See README.txt for the launcher and test reports.

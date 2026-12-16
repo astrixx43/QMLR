@@ -1,0 +1,53 @@
+\begin{plate}
+\begin{tikzpicture}[sektik base,x=5.8mm,y=-5.5mm]
+\sektikWire{0}{0}{22}{$u_0$}
+\sektikWire{0}{1}{22}{$u_1$}
+\sektikWire{0}{2}{22}{$v_0$}
+\sektikWire{0}{3}{22}{$v_1$}
+\sektikWire{0}{4}{22}{$z_v=0$}
+\sektikWire{0}{5}{22}{$z_u=0$}
+\sektikWire{0}{6}{22}{$h=0$}
+\sektikWire{0}{7}{22}{$0$}
+\sektikWire{0}{8}{22}{$0$}
+\sektikX{1}{2}
+\sektikX{1}{3}
+\sektikCCX{2}{2}{3}{4}
+\sektikX{3}{2}
+\sektikX{3}{3}
+\sektikCX{4}{3}{7}
+\sektikCCX{5}{4}{1}{7}
+\sektikX{6}{0}
+\sektikX{6}{1}
+\sektikCCX{7}{0}{1}{5}
+\sektikX{8}{0}
+\sektikX{8}{1}
+\sektikCX{9}{1}{8}
+\sektikCX{10}{7}{8}
+\sektikX{11}{3}
+\sektikX{11}{4}
+\sektikCCX{12}{5}{3}{6}
+\sektikCCX{13}{6}{4}{8}
+\sektikCCX{14}{5}{3}{6}
+\sektikX{15}{3}
+\sektikX{15}{4}
+\sektikX{16}{0}
+\sektikX{16}{1}
+\sektikCCX{17}{0}{1}{5}
+\sektikX{18}{0}
+\sektikX{18}{1}
+\sektikX{19}{2}
+\sektikX{19}{3}
+\sektikCCX{20}{2}{3}{4}
+\sektikX{21}{2}
+\sektikX{21}{3}
+\node[sektik out] at (22,4) {$0$};
+\node[sektik out] at (22,5) {$0$};
+\node[sektik out] at (22,6) {$0$};
+\node[sektik out] at (22,7) {$b_0$};
+\node[sektik out] at (22,8) {$b_1$};
+\node[sektik title] at (4,-1.1) {Zero test and $b_0$};
+\node[sektik title] at (10.5,-1.1) {Zero test and $b_1$};
+\node[sektik title] at (18.5,-1.1) {Clear flags};
+\end{tikzpicture}
+\figcap{fig:quadrant-oracle}{Primitive $k=2$ angle oracle for two-bit signed operands $u=u_0-2u_1$ and $v=v_0-2v_1$. The flags $z_v=[v=0]$ and $z_u=[u=0]$ supply the axis corrections in Eq.~\eqref{eq:quadrant}; $h$ expands the three-control toggle into Toffolis. All three auxiliary wires return to zero. Read the output as $b_0b_1$, from most to least significant.}
+\end{plate}

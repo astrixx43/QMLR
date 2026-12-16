@@ -1,0 +1,15 @@
+py -3.13 "C:\Users\parsa\Documents\ChatGPT\QMLR\robot_2d\inverse_kinematics.py"  --joints 2 --coordinates cartesian --angle-bits 3 --fraction-bits 3 --target 1 1 --tolerance 0.1 --shots 1 --simulator compressed --no-export-circuit --visualize --visualization-delay 2  --visualization-url http://127.0.0.1:6854/ --output-dir "C:\Users\parsa\Documents\ChatGPT\QMLR\robot_2d\output\quick_demo_b3_f3"
+
+py -3.13 "C:\Users\parsa\Documents\ChatGPT\QMLR\robot_2d\inverse_kinematics.py"  --joints 2 --coordinates cartesian --angle-bits 5 --fraction-bits 3 --target 1 1 --tolerance 0.1 --shots 1 --no-export-circuit --visualize --visualization-delay 2  --visualization-url http://127.0.0.1:6854/ --output-dir "C:\Users\parsa\Documents\ChatGPT\QMLR\robot_2d\output\quick_demo_b3_f3"
+
+# Case 1: two solutions
+py -3.13 $demo --case 1 --simulator compressed --visualization-url $server
+py -3.13 $demo --case 1 --simulator qiskit --visualization-url $server
+
+# Case 2: folded arm
+py -3.13 $demo --case 2 --simulator compressed --visualization-url $server
+py -3.13 $demo --case 2 --simulator qiskit --visualization-url $server
+
+# Case 3: deliberate overshoot
+py -3.13 $demo --case 3 --simulator compressed --visualization-url $server
+py -3.13 $demo --case 3 --simulator qiskit --visualization-url $server

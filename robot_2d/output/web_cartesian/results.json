@@ -1,0 +1,458 @@
+{
+  "encoding": "cartesian",
+  "configuration": {
+    "angle_bits": 2,
+    "fraction_bits": 2,
+    "target": [
+      1.0,
+      1.0
+    ],
+    "tolerance": 0.1
+  },
+  "environment": {
+    "python": "3.13.7",
+    "qiskit": "2.5.2",
+    "numpy": "2.3.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "search": {
+    "K": 16,
+    "M": 2,
+    "grover_iterations": 2,
+    "success_probability": 0.9453125000000736,
+    "successful_shots": 966,
+    "shots": 1024,
+    "seed": 7,
+    "history": [
+      {
+        "iterations": 0,
+        "compressed_probability": 0.125,
+        "theory_probability": 0.12500000000000003
+      },
+      {
+        "iterations": 1,
+        "compressed_probability": 0.78125,
+        "theory_probability": 0.7812500000000001
+      },
+      {
+        "iterations": 2,
+        "compressed_probability": 0.9453125,
+        "theory_probability": 0.9453124999999999
+      }
+    ],
+    "solutions": [
+      {
+        "angle_index": 4,
+        "angles_degrees": [
+          0.0,
+          90.0
+        ],
+        "true_cartesian_position": [
+          1.0,
+          1.0
+        ],
+        "decoded_cartesian_position": [
+          1.0,
+          1.0
+        ],
+        "position_code": 396,
+        "unconditional_probability": 0.472656250000036,
+        "conditional_probability": 0.49999999999999917,
+        "accepted_shots": 495
+      },
+      {
+        "angle_index": 13,
+        "angles_degrees": [
+          90.0,
+          270.0
+        ],
+        "true_cartesian_position": [
+          1.0,
+          0.9999999999999998
+        ],
+        "decoded_cartesian_position": [
+          1.0,
+          1.0
+        ],
+        "position_code": 396,
+        "unconditional_probability": 0.4726562500000376,
+        "conditional_probability": 0.5000000000000008,
+        "accepted_shots": 471
+      }
+    ],
+    "counts": {
+      "00000010000011": 2,
+      "00100001000110": 4,
+      "00100001001111": 2,
+      "00100011000111": 8,
+      "00100011001100": 2,
+      "01000000000010": 2,
+      "01000010001000": 5,
+      "01000010001001": 4,
+      "01000010001010": 8,
+      "01000010001011": 6,
+      "01000100000000": 5,
+      "01100001000101": 4,
+      "01100001001110": 3,
+      "01100011000100": 495,
+      "01100011001101": 471,
+      "10000010000001": 3
+    }
+  },
+  "resources": {
+    "angle_qubits": 4,
+    "position_widths": [
+      5,
+      5
+    ],
+    "position_qubits": 10,
+    "total_logical_qubits": 14,
+    "full_statevector_payload_bytes": 262144,
+    "lookup_uint64_payload_bytes": 128,
+    "compressed_core_payload_bytes": 384,
+    "phase_marked_position_codes": 1,
+    "fk_logical_operations": {
+      "x": 64,
+      "mcx": 38
+    },
+    "expanded_circuit_operations": {
+      "x": 360,
+      "mcx": 194,
+      "h": 24,
+      "u": 4
+    },
+    "compiled_operations": {
+      "rz": 7666,
+      "cx": 5148,
+      "sx": 1676,
+      "x": 136
+    },
+    "compiled_depth": 12865,
+    "compiled_qubits": 14,
+    "process_lifetime_peak_working_set_bytes": 148672512
+  },
+  "precision": {
+    "actual_max_fk_table_position_error": 4.002966042486721e-16,
+    "conservative_position_error_bound": 0.1767766952966369,
+    "true_error_bound_for_accepted_position": 0.2767766952966369
+  },
+  "timings": {
+    "repeats": 1,
+    "preprocess_seconds": 0.0002808000426739454,
+    "median_seconds": {
+      "build": 0.01319639990106225,
+      "compile": 0.1654466000618413,
+      "statevector": 4.091575399972498,
+      "sampling": 0.1587442000163719
+    },
+    "all_seconds": {
+      "build": [
+        0.01319639990106225
+      ],
+      "compile": [
+        0.1654466000618413
+      ],
+      "statevector": [
+        4.091575399972498
+      ],
+      "sampling": [
+        0.1587442000163719
+      ]
+    },
+    "analytic_2r_median_seconds_per_target": 1.88713000388816e-06,
+    "visualization_callback_seconds": 1.9225129999686033
+  },
+  "verification": {
+    "amplitudes_match_compressed_reference": true,
+    "success_matches_grover_theory": true
+  },
+  "limitations": [
+    "FK and position predicate use demonstration lookup tables.",
+    "M is enumerated classically before choosing iterations.",
+    "No noise, hardware routing, or fault-tolerant overhead is simulated.",
+    "Statevector payload is not total process RAM; timings are CPU simulator times."
+  ],
+  "visualization": {
+    "enabled": true,
+    "server_url": "http://127.0.0.1:12783",
+    "session_id": "94494f6b6c9b49708bb0662baa80726c",
+    "angle_mapping": {
+      "theta": "joint 1",
+      "phi": "relative joint 2"
+    },
+    "angle_units": "radians",
+    "frames": [
+      {
+        "progress": {
+          "step": 0,
+          "totalSteps": 2,
+          "completed": false,
+          "successProbability": 0.12500000000000153
+        },
+        "points": [
+          {
+            "theta": 0.0,
+            "phi": 0.0,
+            "probability": 0.06249999999999992
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 0.0,
+            "probability": 0.0625
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 0.0,
+            "probability": 0.06249999999999992
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 0.0,
+            "probability": 0.06250000000000006
+          },
+          {
+            "theta": 0.0,
+            "phi": 1.5707963267948966,
+            "probability": 0.06249999999999992
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 1.5707963267948966,
+            "probability": 0.0625
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 1.5707963267948966,
+            "probability": 0.06250000000000003
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 1.5707963267948966,
+            "probability": 0.06250000000000008
+          },
+          {
+            "theta": 0.0,
+            "phi": 3.141592653589793,
+            "probability": 0.0625
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 3.141592653589793,
+            "probability": 0.0625
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 3.141592653589793,
+            "probability": 0.062499999999999944
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 3.141592653589793,
+            "probability": 0.062499999999999944
+          },
+          {
+            "theta": 0.0,
+            "phi": 4.71238898038469,
+            "probability": 0.06250000000000008
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 4.71238898038469,
+            "probability": 0.0625
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 4.71238898038469,
+            "probability": 0.06250000000000003
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 4.71238898038469,
+            "probability": 0.06249999999999997
+          }
+        ]
+      },
+      {
+        "progress": {
+          "step": 1,
+          "totalSteps": 2,
+          "completed": false,
+          "successProbability": 0.7812500000000355
+        },
+        "points": [
+          {
+            "theta": 0.0,
+            "phi": 0.0,
+            "probability": 0.015625000000000028
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 0.0,
+            "probability": 0.01562500000000002
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 0.0,
+            "probability": 0.01562500000000004
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 0.0,
+            "probability": 0.015624999999999903
+          },
+          {
+            "theta": 0.0,
+            "phi": 1.5707963267948966,
+            "probability": 0.39062499999999994
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 1.5707963267948966,
+            "probability": 0.015625
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 1.5707963267948966,
+            "probability": 0.015624999999999958
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 1.5707963267948966,
+            "probability": 0.01562499999999991
+          },
+          {
+            "theta": 0.0,
+            "phi": 3.141592653589793,
+            "probability": 0.01562499999999993
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 3.141592653589793,
+            "probability": 0.015625
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 3.141592653589793,
+            "probability": 0.015625000000000014
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 3.141592653589793,
+            "probability": 0.015625000000000014
+          },
+          {
+            "theta": 0.0,
+            "phi": 4.71238898038469,
+            "probability": 0.015624999999999903
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 4.71238898038469,
+            "probability": 0.3906250000000002
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 4.71238898038469,
+            "probability": 0.015625
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 4.71238898038469,
+            "probability": 0.015624999999999972
+          }
+        ]
+      },
+      {
+        "progress": {
+          "step": 2,
+          "totalSteps": 2,
+          "completed": true,
+          "successProbability": 0.9453125000000736
+        },
+        "points": [
+          {
+            "theta": 0.0,
+            "phi": 0.0,
+            "probability": 0.003906250000000031
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 0.0,
+            "probability": 0.003906250000000043
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 0.0,
+            "probability": 0.00390625000000005
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 0.0,
+            "probability": 0.0039062499999999844
+          },
+          {
+            "theta": 0.0,
+            "phi": 1.5707963267948966,
+            "probability": 0.4726562499999991
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 1.5707963267948966,
+            "probability": 0.0039062500000000226
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 1.5707963267948966,
+            "probability": 0.003906250000000002
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 1.5707963267948966,
+            "probability": 0.0039062499999999722
+          },
+          {
+            "theta": 0.0,
+            "phi": 3.141592653589793,
+            "probability": 0.003906249999999995
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 3.141592653589793,
+            "probability": 0.003906250000000035
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 3.141592653589793,
+            "probability": 0.003906250000000038
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 3.141592653589793,
+            "probability": 0.003906250000000021
+          },
+          {
+            "theta": 0.0,
+            "phi": 4.71238898038469,
+            "probability": 0.003906249999999988
+          },
+          {
+            "theta": 1.5707963267948966,
+            "phi": 4.71238898038469,
+            "probability": 0.4726562500000006
+          },
+          {
+            "theta": 3.141592653589793,
+            "phi": 4.71238898038469,
+            "probability": 0.003906250000000024
+          },
+          {
+            "theta": 4.71238898038469,
+            "phi": 4.71238898038469,
+            "probability": 0.003906250000000016
+          }
+        ]
+      }
+    ],
+    "probability_zero_tolerance": 1e-15
+  }
+}

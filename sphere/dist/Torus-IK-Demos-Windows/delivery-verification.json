@@ -1,0 +1,37 @@
+{
+  "identicalDemoData": true,
+  "verifiedAssets": 98,
+  "recordings": {
+    "quikr": "2e30d50843fa6eb21ece46cf4213402b93294e2a82156bf2b53def2f7f152f15",
+    "grover": "aea87bc73b1eda266538c2d60c29af8dc2eb3f0929c5d4cd35c2d2d3d470f6f5"
+  },
+  "playlist": [
+    "quikr:0",
+    "quikr:1",
+    "quikr:2",
+    "grover:0",
+    "grover:1",
+    "grover:2"
+  ],
+  "stageDurationMs": 5000,
+  "sourceRuntimeSelfTest": true,
+  "frozenRuntime": {
+    "ok": false,
+    "frozen": true,
+    "status": "execution_blocked",
+    "winerror": 4551,
+    "error": "[WinError 4551] An Application Control policy has blocked this file",
+    "note": "The executable was built but could not be run. The source player and staged assets were tested separately; this is not a successful frozen runtime test."
+  },
+  "zipValid": true,
+  "video": {
+    "file": "Torus-IK-Demos.mp4",
+    "sha256": "fc3077cf2f2cd58d0c2e4f05e5081af52f498e8644725aefee93c4b65c5fd29b",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 900,
+    "durationSeconds": 30,
+    "visuallyReviewedAllStages": true
+  }
+}

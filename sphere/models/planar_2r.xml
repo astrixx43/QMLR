@@ -1,0 +1,55 @@
+<mujoco model="Grover planar two-link arm">
+  <compiler angle="radian" autolimits="true"/>
+  <option gravity="0 0 0"/>
+  <visual>
+    <global offwidth="480" offheight="320"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient="0.25 0.25 0.3" diffuse="0.35 0.35 0.35" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.94 0.93 0.97 1"/>
+  </visual>
+  <default>
+    <joint type="hinge" axis="0 0 1" limited="false" damping="1"/>
+    <geom contype="0" conaffinity="0" density="350" friction="0 0 0"/>
+  </default>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.96 0.95 0.98" rgb2="0.88 0.87 0.92" width="256" height="1536"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.68 0.67 0.75" rgb2="0.78 0.77 0.84" width="512" height="512"/>
+    <material name="floor" texture="grid" texrepeat="2 2" texuniform="true" reflectance="0.05"/>
+    <material name="arm" rgba="0.39 0.30 0.58 1" shininess="0.55" specular="0.35"/>
+    <material name="trim" rgba="0.79 0.76 0.86 1" shininess="0.7" specular="0.5"/>
+    <material name="dark" rgba="0.23 0.21 0.29 1" shininess="0.4"/>
+    <material name="metal" rgba="0.65 0.66 0.71 1" shininess="0.9" specular="0.6"/>
+  </asset>
+  <worldbody>
+    <light name="key" pos="-2 -3 7" dir="0.25 0.3 -1" diffuse="0.5 0.48 0.55" castshadow="true"/>
+    <light name="fill" pos="4 2 5" dir="-0.5 -0.2 -1" diffuse="0.18 0.2 0.25" castshadow="false"/>
+    <camera name="overview" pos="0 -1.5 6.0" xyaxes="1 0 0 0 0.962 0.273" fovy="43"/>
+    <geom name="ground" type="plane" size="5 5 0.1" material="floor"/>
+    <geom name="x_axis" type="capsule" fromto="-2.2 0 0.007 2.2 0 0.007" size="0.007" rgba="0.72 0.68 0.79 1"/>
+    <geom name="y_axis" type="capsule" fromto="0 -2.2 0.008 0 2.2 0.008" size="0.007" rgba="0.72 0.68 0.79 1"/>
+    <geom name="target" type="cylinder" pos="2 0 0.60" size="0.095 0.009" rgba="1 0.4 0.08 0.95"/>
+    <geom name="tip_marker" type="sphere" pos="2 0 0.65" size="0.045" rgba="0.06 0.72 0.43 1"/>
+    <geom name="pedestal_foot" type="cylinder" pos="0 0 0.06" size="0.23 0.06" material="dark"/>
+    <geom name="pedestal_column" type="cylinder" pos="0 0 0.23" size="0.115 0.13" material="metal"/>
+    <geom name="pedestal_top" type="cylinder" pos="0 0 0.39" size="0.17 0.04" material="trim"/>
+    <body name="link_1" pos="0 0 0.48">
+      <joint name="shoulder"/>
+      <geom name="shoulder_housing" type="cylinder" size="0.14 0.085" material="arm"/>
+      <geom name="shoulder_cap" type="cylinder" pos="0 0 0.09" size="0.09 0.018" material="trim"/>
+      <geom name="upper_arm" type="capsule" fromto="0.1 0 0 0.9 0 0" size="0.085" material="arm"/>
+      <geom name="upper_arm_trim" type="box" pos="0.5 0 0.077" size="0.32 0.055 0.014" material="trim"/>
+      <geom name="upper_arm_rail" type="box" pos="0.5 0 0.094" size="0.21 0.02 0.007" material="dark"/>
+      <body name="link_2" pos="1 0 0.06">
+        <joint name="elbow"/>
+        <geom name="elbow_housing" type="cylinder" size="0.12 0.08" material="arm"/>
+        <geom name="elbow_cap" type="cylinder" pos="0 0 0.085" size="0.075 0.016" material="trim"/>
+        <geom name="forearm" type="capsule" fromto="0.09 0 0 0.86 0 0" size="0.066" material="arm"/>
+        <geom name="forearm_trim" type="box" pos="0.46 0 0.06" size="0.28 0.04 0.013" material="trim"/>
+        <geom name="wrist" type="cylinder" pos="0.9 0 0" size="0.085 0.07" material="dark"/>
+        <geom name="finger_left" type="box" pos="0.98 0.06 0" size="0.085 0.018 0.035" material="metal"/>
+        <geom name="finger_right" type="box" pos="0.98 -0.06 0" size="0.085 0.018 0.035" material="metal"/>
+        <site name="tip" pos="1 0 0.1" size="0.008" rgba="0.06 0.72 0.43 0"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

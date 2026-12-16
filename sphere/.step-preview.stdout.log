@@ -1,0 +1,5 @@
+
+Torus is ready: http://127.0.0.1:12783/
+Simulation input: POST http://127.0.0.1:12783/api/simulation (JSON numBits, theta, phi)
+Keep this window open. Press Ctrl+C to stop.
+

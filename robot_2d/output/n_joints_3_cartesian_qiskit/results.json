@@ -1,0 +1,334 @@
+{
+  "target": [
+    1.0,
+    0.0
+  ],
+  "n_joints": 3,
+  "link_lengths": [
+    1,
+    1,
+    1
+  ],
+  "coordinates": "cartesian",
+  "simulator": "qiskit",
+  "position_register_widths": [
+    3,
+    3
+  ],
+  "maximum_coordinate_quantization_error": 0.7071067811865476,
+  "angle_bits_per_joint": 2,
+  "angle_step_degrees": 90.0,
+  "coordinate_step": 1.0,
+  "tolerance_on_encoded_position": 1e-09,
+  "total_qubits": 12,
+  "N_configurations": 64,
+  "M": 9,
+  "iterations": 2,
+  "success_probability": 0.8816549777901883,
+  "shots": 4096,
+  "seed": 7,
+  "successful_shots": 3631,
+  "solutions": [
+    {
+      "angle_index": 10,
+      "joint_indices": [
+        2,
+        2,
+        0
+      ],
+      "angles_degrees": [
+        180.0,
+        180.0,
+        0.0
+      ],
+      "true_position": [
+        1.0,
+        -3.6739403974420594e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.0979616641989059,
+      "probability_given_accepted_position": 0.11111111111110666,
+      "accepted_shots": 388
+    },
+    {
+      "angle_index": 23,
+      "joint_indices": [
+        3,
+        1,
+        1
+      ],
+      "angles_degrees": [
+        270.0,
+        90.0,
+        90.0
+      ],
+      "true_position": [
+        1.0,
+        -2.220446049250313e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.09796166419891097,
+      "probability_given_accepted_position": 0.11111111111111242,
+      "accepted_shots": 412
+    },
+    {
+      "angle_index": 25,
+      "joint_indices": [
+        1,
+        2,
+        1
+      ],
+      "angles_degrees": [
+        90.0,
+        180.0,
+        90.0
+      ],
+      "true_position": [
+        0.9999999999999999,
+        -2.4492935982947064e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.09796166419890187,
+      "probability_given_accepted_position": 0.1111111111111021,
+      "accepted_shots": 428
+    },
+    {
+      "angle_index": 32,
+      "joint_indices": [
+        0,
+        0,
+        2
+      ],
+      "angles_degrees": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "true_position": [
+        1.0,
+        1.2246467991473532e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.0979616641989132,
+      "probability_given_accepted_position": 0.11111111111111495,
+      "accepted_shots": 402
+    },
+    {
+      "angle_index": 36,
+      "joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "angles_degrees": [
+        0.0,
+        90.0,
+        180.0
+      ],
+      "true_position": [
+        0.9999999999999998,
+        0.0
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.09796166419891694,
+      "probability_given_accepted_position": 0.1111111111111192,
+      "accepted_shots": 397
+    },
+    {
+      "angle_index": 40,
+      "joint_indices": [
+        0,
+        2,
+        2
+      ],
+      "angles_degrees": [
+        0.0,
+        180.0,
+        180.0
+      ],
+      "true_position": [
+        1.0,
+        -1.2246467991473532e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.0979616641989123,
+      "probability_given_accepted_position": 0.11111111111111392,
+      "accepted_shots": 381
+    },
+    {
+      "angle_index": 44,
+      "joint_indices": [
+        0,
+        3,
+        2
+      ],
+      "angles_degrees": [
+        0.0,
+        270.0,
+        180.0
+      ],
+      "true_position": [
+        1.0,
+        0.0
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.09796166419891396,
+      "probability_given_accepted_position": 0.11111111111111581,
+      "accepted_shots": 406
+    },
+    {
+      "angle_index": 59,
+      "joint_indices": [
+        3,
+        2,
+        3
+      ],
+      "angles_degrees": [
+        270.0,
+        180.0,
+        270.0
+      ],
+      "true_position": [
+        1.0000000000000002,
+        -4.898587196589413e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.09796166419890892,
+      "probability_given_accepted_position": 0.1111111111111101,
+      "accepted_shots": 402
+    },
+    {
+      "angle_index": 61,
+      "joint_indices": [
+        1,
+        3,
+        3
+      ],
+      "angles_degrees": [
+        90.0,
+        270.0,
+        270.0
+      ],
+      "true_position": [
+        0.9999999999999996,
+        -2.220446049250313e-16
+      ],
+      "encoded_position": [
+        1.0,
+        0.0
+      ],
+      "unconditional_probability": 0.09796166419890427,
+      "probability_given_accepted_position": 0.11111111111110483,
+      "accepted_shots": 415
+    }
+  ],
+  "solutions_truncated": false,
+  "history": [
+    {
+      "iterations": 0,
+      "simulated_success": 0.1406249999997395,
+      "theoretical_success": 0.140625
+    },
+    {
+      "iterations": 1,
+      "simulated_success": 0.8355102539015422,
+      "theoretical_success": 0.83551025390625
+    },
+    {
+      "iterations": 2,
+      "simulated_success": 0.8816549777901883,
+      "theoretical_success": 0.8816549777984619
+    }
+  ],
+  "raw_joint_counts": {
+    "000011000011": 5,
+    "001010000110": 13,
+    "001010011111": 10,
+    "001010110011": 7,
+    "001100001100": 7,
+    "001100010011": 8,
+    "001100110111": 9,
+    "010001001111": 11,
+    "010001010010": 11,
+    "010001110110": 9,
+    "010011001001": 6,
+    "010011010110": 10,
+    "010011011000": 6,
+    "010011100011": 3,
+    "010011100111": 8,
+    "010011101011": 10,
+    "010011101111": 9,
+    "010011111010": 8,
+    "010011111100": 9,
+    "010101000111": 8,
+    "010101011100": 8,
+    "010101110000": 10,
+    "011000000010": 5,
+    "011010001000": 13,
+    "011010010101": 3,
+    "011010011011": 7,
+    "011010100010": 12,
+    "011010100110": 6,
+    "011010101010": 4,
+    "011010101110": 11,
+    "011010111001": 15,
+    "011010111111": 11,
+    "011100001010": 388,
+    "011100010111": 412,
+    "011100011001": 428,
+    "011100100000": 402,
+    "011100100100": 397,
+    "011100101000": 381,
+    "011100101100": 406,
+    "011100111011": 402,
+    "011100111101": 415,
+    "011110000000": 12,
+    "100001000101": 9,
+    "100001011110": 4,
+    "100001110010": 4,
+    "100011001011": 10,
+    "100011010100": 13,
+    "100011011010": 6,
+    "100011100001": 13,
+    "100011100101": 8,
+    "100011101001": 5,
+    "100011101101": 9,
+    "100011111000": 5,
+    "100011111110": 7,
+    "100101001101": 9,
+    "100101010000": 5,
+    "100101110100": 9,
+    "101010001110": 7,
+    "101010010001": 7,
+    "101010110101": 18,
+    "101100000100": 10,
+    "101100011101": 8,
+    "101100110001": 10,
+    "110011000001": 5
+  },
+  "circuit_exported": true
+}

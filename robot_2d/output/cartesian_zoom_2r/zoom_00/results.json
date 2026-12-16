@@ -1,0 +1,339 @@
+{
+  "encoding": "cartesian",
+  "configuration": {
+    "angle_bits": 2,
+    "fraction_bits": 2,
+    "target": [
+      0.2,
+      1.8
+    ],
+    "tolerance": 1.131370849898476,
+    "zoom_depth": 4,
+    "probability_threshold": 0.05,
+    "selection_source": "shots",
+    "auto_tolerance": true,
+    "angle_ranges": [
+      [
+        0.0,
+        6.283185307179586
+      ],
+      [
+        0.0,
+        6.283185307179586
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.13.7",
+    "qiskit": "2.5.2",
+    "numpy": "2.3.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "search": {
+    "K": 16,
+    "M": 3,
+    "grover_iterations": 1,
+    "success_probability": 0.9492187500002292,
+    "successful_shots": 3898,
+    "shots": 4096,
+    "seed": 7,
+    "history": [
+      {
+        "iterations": 0,
+        "compressed_probability": 0.1875,
+        "theory_probability": 0.18749999999999997
+      },
+      {
+        "iterations": 1,
+        "compressed_probability": 0.94921875,
+        "theory_probability": 0.94921875
+      }
+    ],
+    "solutions": [
+      {
+        "angle_index": 1,
+        "angles_degrees": [
+          90.0,
+          0.0
+        ],
+        "true_cartesian_position": [
+          1.2246467991473532e-16,
+          2.0
+        ],
+        "decoded_cartesian_position": [
+          0.0,
+          2.0
+        ],
+        "position_code": 520,
+        "unconditional_probability": 0.3164062500000777,
+        "conditional_probability": 0.33333333333333476,
+        "accepted_shots": 1292,
+        "unwrapped_angles_degrees": [
+          90.0,
+          0.0
+        ],
+        "true_target_error": 0.2828427124746189,
+        "within_requested_tolerance": false
+      },
+      {
+        "angle_index": 4,
+        "angles_degrees": [
+          0.0,
+          90.0
+        ],
+        "true_cartesian_position": [
+          1.0,
+          1.0
+        ],
+        "decoded_cartesian_position": [
+          1.0,
+          1.0
+        ],
+        "position_code": 396,
+        "unconditional_probability": 0.31640625000007555,
+        "conditional_probability": 0.3333333333333325,
+        "accepted_shots": 1319,
+        "unwrapped_angles_degrees": [
+          0.0,
+          90.0
+        ],
+        "true_target_error": 1.131370849898476,
+        "within_requested_tolerance": false
+      },
+      {
+        "angle_index": 13,
+        "angles_degrees": [
+          90.0,
+          270.0
+        ],
+        "true_cartesian_position": [
+          1.0,
+          0.9999999999999998
+        ],
+        "decoded_cartesian_position": [
+          1.0,
+          1.0
+        ],
+        "position_code": 396,
+        "unconditional_probability": 0.31640625000007583,
+        "conditional_probability": 0.33333333333333276,
+        "accepted_shots": 1287,
+        "unwrapped_angles_degrees": [
+          90.0,
+          270.0
+        ],
+        "true_target_error": 1.1313708498984762,
+        "within_requested_tolerance": false
+      }
+    ],
+    "counts": {
+      "00000010000011": 17,
+      "00100001000110": 14,
+      "00100001001111": 13,
+      "00100011000111": 20,
+      "00100011001100": 17,
+      "01000000000010": 14,
+      "01000010001000": 15,
+      "01000010001001": 10,
+      "01000010001010": 14,
+      "01000010001011": 18,
+      "01000100000000": 15,
+      "01100001000101": 17,
+      "01100001001110": 14,
+      "01100011000100": 1319,
+      "01100011001101": 1287,
+      "10000010000001": 1292
+    }
+  },
+  "resources": {
+    "angle_qubits": 4,
+    "position_widths": [
+      5,
+      5
+    ],
+    "position_qubits": 10,
+    "total_logical_qubits": 14,
+    "full_statevector_payload_bytes": 262144,
+    "lookup_uint64_payload_bytes": 128,
+    "compressed_core_payload_bytes": 384,
+    "phase_marked_position_codes": 45,
+    "fk_logical_operations": {
+      "x": 64,
+      "mcx": 38
+    },
+    "expanded_circuit_operations": {
+      "x": 668,
+      "mcx": 160,
+      "h": 100,
+      "u": 4
+    },
+    "compiled_operations": {
+      "rz": 11696,
+      "cx": 7028,
+      "sx": 3110,
+      "x": 114
+    },
+    "compiled_depth": 13760,
+    "compiled_qubits": 14,
+    "process_lifetime_peak_working_set_bytes": 148779008
+  },
+  "precision": {
+    "actual_max_fk_table_position_error": 4.002966042486721e-16,
+    "conservative_position_error_bound": 0.1767766952966369,
+    "true_error_bound_for_accepted_position": 1.308147545195113
+  },
+  "timings": {
+    "repeats": 1,
+    "preprocess_seconds": 0.00021630001720041037,
+    "median_seconds": {
+      "build": 0.025816199980909005,
+      "compile": 0.17872739999438636,
+      "statevector": 4.209957499988377,
+      "sampling": 0.15921569999773055
+    },
+    "all_seconds": {
+      "build": [
+        0.025816199980909005
+      ],
+      "compile": [
+        0.17872739999438636
+      ],
+      "statevector": [
+        4.209957499988377
+      ],
+      "sampling": [
+        0.15921569999773055
+      ]
+    },
+    "analytic_2r_median_seconds_per_target": 1.370640000095591e-06
+  },
+  "verification": {
+    "amplitudes_match_compressed_reference": true,
+    "success_matches_grover_theory": true
+  },
+  "limitations": [
+    "FK and position predicate use demonstration lookup tables.",
+    "M is enumerated classically before choosing iterations.",
+    "No noise, hardware routing, or fault-tolerant overhead is simulated.",
+    "Statevector payload is not total process RAM; timings are CPU simulator times."
+  ],
+  "zoom_level": 0,
+  "angle_ranges_degrees": [
+    [
+      0.0,
+      360.0
+    ],
+    [
+      0.0,
+      360.0
+    ]
+  ],
+  "angle_spacing_degrees": [
+    90.0,
+    90.0
+  ],
+  "requested_tolerance": 0.1,
+  "effective_tolerance": 1.131370849898476,
+  "tolerance_expanded": true,
+  "angle_probabilities": [
+    0.003906250000000985,
+    0.3164062500000777,
+    0.0039062500000009125,
+    0.003906250000000874,
+    0.31640625000007555,
+    0.003906250000000779,
+    0.003906250000000933,
+    0.00390625000000086,
+    0.00390625000000118,
+    0.00390625000000093,
+    0.003906250000001055,
+    0.003906250000001122,
+    0.003906250000000866,
+    0.31640625000007583,
+    0.003906250000001013,
+    0.003906250000000973
+  ],
+  "selection_source": "shots",
+  "selection_probabilities": [
+    0.003662109375,
+    0.3154296875,
+    0.00341796875,
+    0.004150390625,
+    0.322021484375,
+    0.004150390625,
+    0.00341796875,
+    0.0048828125,
+    0.003662109375,
+    0.00244140625,
+    0.00341796875,
+    0.00439453125,
+    0.004150390625,
+    0.314208984375,
+    0.00341796875,
+    0.003173828125
+  ],
+  "selected_candidates": [
+    {
+      "angle_index": 4,
+      "angles_degrees": [
+        0.0,
+        90.0
+      ],
+      "true_cartesian_position": [
+        1.0,
+        1.0
+      ],
+      "decoded_cartesian_position": [
+        1.0,
+        1.0
+      ],
+      "position_code": 396,
+      "unconditional_probability": 0.31640625000007555,
+      "conditional_probability": 0.3333333333333325,
+      "accepted_shots": 1319,
+      "unwrapped_angles_degrees": [
+        0.0,
+        90.0
+      ],
+      "true_target_error": 1.131370849898476,
+      "within_requested_tolerance": false,
+      "selection_probability": 0.322021484375
+    },
+    {
+      "angle_index": 1,
+      "angles_degrees": [
+        90.0,
+        0.0
+      ],
+      "true_cartesian_position": [
+        1.2246467991473532e-16,
+        2.0
+      ],
+      "decoded_cartesian_position": [
+        0.0,
+        2.0
+      ],
+      "position_code": 520,
+      "unconditional_probability": 0.3164062500000777,
+      "conditional_probability": 0.33333333333333476,
+      "accepted_shots": 1292,
+      "unwrapped_angles_degrees": [
+        90.0,
+        0.0
+      ],
+      "true_target_error": 0.2828427124746189,
+      "within_requested_tolerance": false,
+      "selection_probability": 0.3154296875
+    }
+  ],
+  "next_angle_ranges_degrees": [
+    [
+      0.0,
+      90.0
+    ],
+    [
+      0.0,
+      90.0
+    ]
+  ]
+}

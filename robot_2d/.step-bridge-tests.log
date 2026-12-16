@@ -1,0 +1,141 @@
+.127.0.0.1 - - [25/Nov/2026 12:01:43] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:43] "POST /api/simulation/cancel HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:44] "GET /api/simulation HTTP/1.1" 200 -
+..127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+.127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:45] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "POST /api/simulation/control HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "POST /api/simulation/control HTTP/1.1" 409 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "POST /api/simulation/control HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:46] "POST /api/simulation/points HTTP/1.1" 200 -
+....127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+.127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation/control HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:48] "POST /api/simulation/points HTTP/1.1" 200 -
+.127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation/control HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:49] "POST /api/simulation/points HTTP/1.1" 200 -
+.127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation/points HTTP/1.1" 200 -
+.127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation/start HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation/points HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "GET /api/simulation HTTP/1.1" 200 -
+127.0.0.1 - - [25/Nov/2026 12:01:50] "POST /api/simulation/points HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 13 tests in 9.298s
+
+OK
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50140/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/2: 16 measurable angle pairs; accepted probability 12.50%
+Web visualization paused at step 0. Click Next step or Skip to end on the webpage.
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50140/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/2: 16 measurable angle pairs; accepted probability 12.50%
+Web visualization paused at step 0. Click Next step or Skip to end on the webpage.
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50161/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/2: 16 measurable angle pairs; accepted probability 12.50%
+Web Grover step 1/2: 16 measurable angle pairs; accepted probability 78.12%
+Web Grover step 2/2: 16 measurable angle pairs; accepted probability 94.53%
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50175/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/2: 16 measurable angle pairs; accepted probability 12.50%
+Web visualization paused at step 0. Click Next step or Skip to end on the webpage.
+Web Grover step 1/2: 16 measurable angle pairs; accepted probability 78.12%
+Web visualization paused at step 1. Click Next step or Skip to end on the webpage.
+Web Grover step 2/2: 16 measurable angle pairs; accepted probability 94.53%
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50201/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50207/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/0: 16 measurable angle pairs; accepted probability 12.50%
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50218/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/2: 16 measurable angle pairs; accepted probability 12.50%
+Web visualization paused at step 0. Click Next step or Skip to end on the webpage.
+Web Grover step 1/2: 16 measurable angle pairs; accepted probability 78.12%
+Web Grover step 2/2: 16 measurable angle pairs; accepted probability 94.53%
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50234/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=90.00 deg
+Web Grover step 0/0: 16 measurable angle pairs; accepted probability 12.50%
+Web visualization: waiting for Start Simulation at http://127.0.0.1:50243/
+Initial data sent: NUM_BITS=2, THETA=0.00 deg, PHI=180.00 deg
+Web Grover step 0/1: 16 measurable angle pairs; accepted probability 25.00%
+Web Grover step 1/1: 4 measurable angle pairs; accepted probability 100.00%

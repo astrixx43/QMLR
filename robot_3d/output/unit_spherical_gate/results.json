@@ -1,0 +1,190 @@
+{
+  "target": [
+    1.0,
+    0.0,
+    1.0
+  ],
+  "n_joints": 2,
+  "robot": {
+    "name": "Unit yaw/pitch arm",
+    "kind": "yaw_pitch",
+    "lengths": [
+      1.0,
+      1.0
+    ],
+    "rows": [],
+    "convention": "modified",
+    "base_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_rpy_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tool_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tool_rpy_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "joint_limits_enabled": false,
+  "coordinates": "spherical",
+  "simulator": "qiskit",
+  "position_register_widths": [
+    3,
+    2,
+    3
+  ],
+  "maximum_coordinate_quantization_error": 2.561095017524872,
+  "angle_bits_per_joint": 2,
+  "angle_step_degrees": 90.0,
+  "coordinate_step": 0.5,
+  "tolerance_on_encoded_position": 0.1,
+  "total_qubits": 12,
+  "N_configurations": 16,
+  "M": 2,
+  "iterations": 2,
+  "success_probability": 0.9453125000000961,
+  "shots": 4096,
+  "seed": 7,
+  "successful_shots": 3882,
+  "verified_true_ik_shots": 3882,
+  "verified_accepted_probability": 0.9453125000000961,
+  "marked_false_positive_count": 0,
+  "solutions": [
+    {
+      "angle_index": 4,
+      "joint_indices": [
+        0,
+        1
+      ],
+      "angles_degrees": [
+        0.0,
+        90.0
+      ],
+      "true_position": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "true_position_error": 0.0,
+      "true_within_tolerance": true,
+      "encoded_position": [
+        1.0606601717798214,
+        0.0,
+        1.0606601717798214
+      ],
+      "unconditional_probability": 0.47265625000004796,
+      "probability_given_accepted_position": 0.4999999999999999,
+      "accepted_shots": 1960
+    },
+    {
+      "angle_index": 14,
+      "joint_indices": [
+        2,
+        3
+      ],
+      "angles_degrees": [
+        180.0,
+        270.0
+      ],
+      "true_position": [
+        1.0,
+        -1.2246467991473532e-16,
+        0.9999999999999998
+      ],
+      "true_position_error": 2.535772158592562e-16,
+      "true_within_tolerance": true,
+      "encoded_position": [
+        1.0606601717798214,
+        0.0,
+        1.0606601717798214
+      ],
+      "unconditional_probability": 0.47265625000004824,
+      "probability_given_accepted_position": 0.5000000000000002,
+      "accepted_shots": 1922
+    }
+  ],
+  "solutions_truncated": false,
+  "history": [
+    {
+      "iterations": 0,
+      "simulated_success": 0.12500000000000278,
+      "theoretical_success": 0.12500000000000003
+    },
+    {
+      "iterations": 1,
+      "simulated_success": 0.7812500000000484,
+      "theoretical_success": 0.7812500000000001
+    },
+    {
+      "iterations": 2,
+      "simulated_success": 0.9453125000000961,
+      "theoretical_success": 0.9453124999999999
+    }
+  ],
+  "raw_joint_counts": {
+    "000000001000": 17,
+    "000000001001": 14,
+    "000000001010": 13,
+    "000000001011": 20,
+    "000001000000": 17,
+    "000001000001": 14,
+    "000001000010": 15,
+    "000001000011": 10,
+    "001000110100": 1960,
+    "001000111110": 1922,
+    "001010110101": 14,
+    "001010111111": 15,
+    "001100110110": 10,
+    "001100111100": 26,
+    "001110110111": 15,
+    "001110111101": 14
+  },
+  "resources": {
+    "angle_qubits": 4,
+    "position_qubits": 8,
+    "full_statevector_payload_bytes": 65536,
+    "compressed_core_payload_bytes": 384,
+    "fk_coordinate_table_payload_bytes": 384,
+    "compiled_operations": {
+      "rz": 7360,
+      "cx": 4840,
+      "sx": 1676,
+      "x": 106
+    },
+    "high_level_operations": {
+      "measure": 12,
+      "h": 4,
+      "FK": 3,
+      "O_target": 2,
+      "FK_dg": 2,
+      "D_theta": 2
+    },
+    "qasm_compiled_operations": {
+      "rz": 7360,
+      "cx": 4840,
+      "sx": 1676,
+      "x": 96,
+      "measure": 12
+    }
+  },
+  "actual_max_fk_encoding_error": 0.08578643762690528,
+  "maximum_true_error_for_accepted_position": 2.661095017524872,
+  "limitations": [
+    "FK lookup and M counting enumerate all K configurations.",
+    "Position-only IK; orientation/collision/dynamics constraints are absent.",
+    "Noiseless simulation and logical qubits; no hardware runtime or speedup claim."
+  ],
+  "cpu_wall_seconds_including_setup_and_sampling": 0.8321401999564841,
+  "circuit_exported": true,
+  "qasm_exported": true
+}

@@ -1,0 +1,44 @@
+\begin{plate}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\begin{scope}[shift={(2.40,0)},x={(1.18cm,-.22cm)},y={(-.50cm,-.48cm)},z={(0cm,1.28cm)}]
+\draw[axisline] (0,0,0)--(1.45,0,0) node[right] {$x$};
+\draw[axisline] (0,0,0)--(0,1.35,0) node[below left] {$y$};
+\draw[axisline] (0,0,0)--(0,0,1.65) node[left] {$z$};
+\draw[rulecol,densely dashed] plot[domain=0:360,samples=73] ({cos(\x)},{sin(\x)},1);
+\draw[linkline,draw=ink!60] (0,0,0)--(0,0,1);
+\draw[linkline,line width=3.2pt,->,>=stealth] (0,0,1)--({cos(20)},{sin(20)},1);
+\draw[warm,line width=1.0pt,densely dashed,->,>=stealth] ({cos(20)},{sin(20)},1)--(0,0,1);
+\fill[ink] ({cos(20)},{sin(20)},1) circle(2pt) node[above right] {$B$};
+\fill[warm] (0,0,1) circle(2.5pt);
+\node[anchor=east] at (-.08,0,1.18) {$A=\mathrm{tip}$};
+\end{scope}
+\node[text=accent,font=\sffamily\small] at (2.40,-1.15) {$\alpha=20^\circ,\quad\beta=\pi$};
+\begin{scope}[shift={(7.40,0)},x={(1.18cm,-.22cm)},y={(-.50cm,-.48cm)},z={(0cm,1.28cm)}]
+\draw[axisline] (0,0,0)--(1.45,0,0) node[right] {$x$};
+\draw[axisline] (0,0,0)--(0,1.35,0) node[below left] {$y$};
+\draw[axisline] (0,0,0)--(0,0,1.65) node[left] {$z$};
+\draw[rulecol,densely dashed] plot[domain=0:360,samples=73] ({cos(\x)},{sin(\x)},1);
+\draw[linkline,draw=ink!60] (0,0,0)--(0,0,1);
+\draw[linkline,line width=3.2pt,->,>=stealth] (0,0,1)--({cos(140)},{sin(140)},1);
+\draw[warm,line width=1.0pt,densely dashed,->,>=stealth] ({cos(140)},{sin(140)},1)--(0,0,1);
+\fill[ink] ({cos(140)},{sin(140)},1) circle(2pt) node[above right] {$B$};
+\fill[warm] (0,0,1) circle(2.5pt);
+\node[anchor=east] at (-.08,0,1.18) {$A=\mathrm{tip}$};
+\end{scope}
+\node[text=accent,font=\sffamily\small] at (7.40,-1.15) {$\alpha=140^\circ,\quad\beta=\pi$};
+\begin{scope}[shift={(12.40,0)},x={(1.18cm,-.22cm)},y={(-.50cm,-.48cm)},z={(0cm,1.28cm)}]
+\draw[axisline] (0,0,0)--(1.45,0,0) node[right] {$x$};
+\draw[axisline] (0,0,0)--(0,1.35,0) node[below left] {$y$};
+\draw[axisline] (0,0,0)--(0,0,1.65) node[left] {$z$};
+\draw[rulecol,densely dashed] plot[domain=0:360,samples=73] ({cos(\x)},{sin(\x)},1);
+\draw[linkline,draw=ink!60] (0,0,0)--(0,0,1);
+\draw[linkline,line width=3.2pt,->,>=stealth] (0,0,1)--({cos(300)},{sin(300)},1);
+\draw[warm,line width=1.0pt,densely dashed,->,>=stealth] ({cos(300)},{sin(300)},1)--(0,0,1);
+\fill[ink] ({cos(300)},{sin(300)},1) circle(2pt) node[above right] {$B$};
+\fill[warm] (0,0,1) circle(2.5pt);
+\node[anchor=east] at (-.08,0,1.18) {$A=\mathrm{tip}$};
+\end{scope}
+\node[text=accent,font=\sffamily\small] at (12.40,-1.15) {$\alpha=300^\circ,\quad\beta=\pi$};
+\end{tikzpicture}
+\figcap{fig:folded}{Folded-pose degeneracy in three spatial views. Each solid blue link runs from $A$ to $B$; the thinner dashed orange distal link runs back along the same segment, so the links overlap in this ideal zero-thickness model. Both vectors lie at $z=1$ and are antiparallel. Changing yaw moves $B$ around the dashed circle while the endpoint stays at $A=(0,0,1)$.}
+\end{plate}

@@ -1,0 +1,36 @@
+[
+  {
+    "n_joints": 3,
+    "coordinates": "cartesian",
+    "position_register_bits": [
+      6,
+      6
+    ],
+    "position_qubits": 12,
+    "total_qubits": 18,
+    "coordinate_step": 0.125,
+    "polar_angular_step_radians": null,
+    "worst_case_position_error_bound": 0.08838834764831845,
+    "fk_lookup_gates": {
+      "x": 384,
+      "mcx": 180
+    }
+  },
+  {
+    "n_joints": 3,
+    "coordinates": "polar",
+    "position_register_bits": [
+      5,
+      8
+    ],
+    "position_qubits": 13,
+    "total_qubits": 19,
+    "coordinate_step": 0.125,
+    "polar_angular_step_radians": 0.02454369260617026,
+    "worst_case_position_error_bound": 0.09931530789492685,
+    "fk_lookup_gates": {
+      "x": 384,
+      "mcx": 240
+    }
+  }
+]

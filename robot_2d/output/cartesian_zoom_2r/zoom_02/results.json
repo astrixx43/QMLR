@@ -1,0 +1,352 @@
+{
+  "encoding": "cartesian",
+  "configuration": {
+    "angle_bits": 2,
+    "fraction_bits": 2,
+    "target": [
+      0.2,
+      1.8
+    ],
+    "tolerance": 0.20615528128088298,
+    "zoom_depth": 4,
+    "probability_threshold": 0.05,
+    "selection_source": "shots",
+    "auto_tolerance": true,
+    "angle_ranges": [
+      [
+        1.0471975511965976,
+        1.5707963267948966
+      ],
+      [
+        0.0,
+        1.0471975511965976
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.13.7",
+    "qiskit": "2.5.2",
+    "numpy": "2.3.3",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "search": {
+    "K": 16,
+    "M": 4,
+    "grover_iterations": 1,
+    "success_probability": 1.000000000000116,
+    "successful_shots": 4096,
+    "shots": 4096,
+    "seed": 9,
+    "history": [
+      {
+        "iterations": 0,
+        "compressed_probability": 0.25,
+        "theory_probability": 0.25
+      },
+      {
+        "iterations": 1,
+        "compressed_probability": 1.0,
+        "theory_probability": 1.0
+      }
+    ],
+    "solutions": [
+      {
+        "angle_index": 2,
+        "angles_degrees": [
+          80.0,
+          0.0
+        ],
+        "true_cartesian_position": [
+          0.34729635533386083,
+          1.969615506024416
+        ],
+        "decoded_cartesian_position": [
+          0.25,
+          2.0
+        ],
+        "position_code": 521,
+        "unconditional_probability": 0.2500000000000292,
+        "conditional_probability": 0.2500000000000002,
+        "accepted_shots": 1045,
+        "unwrapped_angles_degrees": [
+          80.0,
+          0.0
+        ],
+        "true_target_error": 0.2246455790318556,
+        "within_requested_tolerance": false
+      },
+      {
+        "angle_index": 5,
+        "angles_degrees": [
+          70.0,
+          20.0
+        ],
+        "true_cartesian_position": [
+          0.3420201433256689,
+          1.9396926207859084
+        ],
+        "decoded_cartesian_position": [
+          0.25,
+          2.0
+        ],
+        "position_code": 521,
+        "unconditional_probability": 0.250000000000029,
+        "conditional_probability": 0.25,
+        "accepted_shots": 1000,
+        "unwrapped_angles_degrees": [
+          70.0,
+          20.0
+        ],
+        "true_target_error": 0.19920780459680573,
+        "within_requested_tolerance": false
+      },
+      {
+        "angle_index": 8,
+        "angles_degrees": [
+          59.99999999999999,
+          40.0
+        ],
+        "true_cartesian_position": [
+          0.32635182233307003,
+          1.8508331567966467
+        ],
+        "decoded_cartesian_position": [
+          0.25,
+          1.75
+        ],
+        "position_code": 489,
+        "unconditional_probability": 0.2500000000000291,
+        "conditional_probability": 0.2500000000000001,
+        "accepted_shots": 1039,
+        "unwrapped_angles_degrees": [
+          59.99999999999999,
+          40.0
+        ],
+        "true_target_error": 0.13619395301113835,
+        "within_requested_tolerance": false
+      },
+      {
+        "angle_index": 12,
+        "angles_degrees": [
+          59.99999999999999,
+          59.99999999999999
+        ],
+        "true_cartesian_position": [
+          3.3306690738754696e-16,
+          1.7320508075688772
+        ],
+        "decoded_cartesian_position": [
+          0.0,
+          1.75
+        ],
+        "position_code": 488,
+        "unconditional_probability": 0.25000000000002875,
+        "conditional_probability": 0.24999999999999978,
+        "accepted_shots": 1012,
+        "unwrapped_angles_degrees": [
+          59.99999999999999,
+          59.99999999999999
+        ],
+        "true_target_error": 0.211227585206198,
+        "within_requested_tolerance": false
+      }
+    ],
+    "counts": {
+      "01111010001100": 1012,
+      "01111010011000": 1039,
+      "10000010010010": 1045,
+      "10000010010101": 1000
+    }
+  },
+  "resources": {
+    "angle_qubits": 4,
+    "position_widths": [
+      5,
+      5
+    ],
+    "position_qubits": 10,
+    "total_logical_qubits": 14,
+    "full_statevector_payload_bytes": 262144,
+    "lookup_uint64_payload_bytes": 128,
+    "compressed_core_payload_bytes": 384,
+    "phase_marked_position_codes": 3,
+    "fk_logical_operations": {
+      "mcx": 75,
+      "x": 64
+    },
+    "expanded_circuit_operations": {
+      "x": 232,
+      "mcx": 229,
+      "h": 16,
+      "u": 4
+    },
+    "compiled_operations": {
+      "rz": 9236,
+      "cx": 6134,
+      "sx": 2066,
+      "x": 86
+    },
+    "compiled_depth": 15040,
+    "compiled_qubits": 14,
+    "process_lifetime_peak_working_set_bytes": 170635264
+  },
+  "precision": {
+    "actual_max_fk_table_position_error": 0.15336220232618084,
+    "conservative_position_error_bound": 0.1767766952966369,
+    "true_error_bound_for_accepted_position": 0.3829319765775199
+  },
+  "timings": {
+    "repeats": 1,
+    "preprocess_seconds": 0.00019299998530186713,
+    "median_seconds": {
+      "build": 0.01705460000084713,
+      "compile": 0.09840459999395534,
+      "statevector": 3.8444648000004236,
+      "sampling": 0.17436789997736923
+    },
+    "all_seconds": {
+      "build": [
+        0.01705460000084713
+      ],
+      "compile": [
+        0.09840459999395534
+      ],
+      "statevector": [
+        3.8444648000004236
+      ],
+      "sampling": [
+        0.17436789997736923
+      ]
+    },
+    "analytic_2r_median_seconds_per_target": 1.5111599990632385e-06
+  },
+  "verification": {
+    "amplitudes_match_compressed_reference": true,
+    "success_matches_grover_theory": true
+  },
+  "limitations": [
+    "FK and position predicate use demonstration lookup tables.",
+    "M is enumerated classically before choosing iterations.",
+    "No noise, hardware routing, or fault-tolerant overhead is simulated.",
+    "Statevector payload is not total process RAM; timings are CPU simulator times."
+  ],
+  "zoom_level": 2,
+  "angle_ranges_degrees": [
+    [
+      59.99999999999999,
+      90.0
+    ],
+    [
+      0.0,
+      59.99999999999999
+    ]
+  ],
+  "angle_spacing_degrees": [
+    10.000000000000002,
+    19.999999999999996
+  ],
+  "requested_tolerance": 0.1,
+  "effective_tolerance": 0.20615528128088298,
+  "tolerance_expanded": true,
+  "angle_probabilities": [
+    4.0326065068096707e-29,
+    7.17618866909958e-29,
+    0.2500000000000292,
+    3.399980407205556e-29,
+    5.738032410030103e-29,
+    0.250000000000029,
+    3.107028177800534e-29,
+    3.745334988731886e-29,
+    0.2500000000000291,
+    3.5223022212039175e-29,
+    4.2715421989031993e-29,
+    3.031950735752648e-29,
+    0.25000000000002875,
+    4.234927918229995e-29,
+    3.106682574288457e-29,
+    3.1352036122976317e-29
+  ],
+  "selection_source": "shots",
+  "selection_probabilities": [
+    0.0,
+    0.0,
+    0.255126953125,
+    0.0,
+    0.0,
+    0.244140625,
+    0.0,
+    0.0,
+    0.253662109375,
+    0.0,
+    0.0,
+    0.0,
+    0.2470703125,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "selected_candidates": [
+    {
+      "angle_index": 2,
+      "angles_degrees": [
+        80.0,
+        0.0
+      ],
+      "true_cartesian_position": [
+        0.34729635533386083,
+        1.969615506024416
+      ],
+      "decoded_cartesian_position": [
+        0.25,
+        2.0
+      ],
+      "position_code": 521,
+      "unconditional_probability": 0.2500000000000292,
+      "conditional_probability": 0.2500000000000002,
+      "accepted_shots": 1045,
+      "unwrapped_angles_degrees": [
+        80.0,
+        0.0
+      ],
+      "true_target_error": 0.2246455790318556,
+      "within_requested_tolerance": false,
+      "selection_probability": 0.255126953125
+    },
+    {
+      "angle_index": 8,
+      "angles_degrees": [
+        59.99999999999999,
+        40.0
+      ],
+      "true_cartesian_position": [
+        0.32635182233307003,
+        1.8508331567966467
+      ],
+      "decoded_cartesian_position": [
+        0.25,
+        1.75
+      ],
+      "position_code": 489,
+      "unconditional_probability": 0.2500000000000291,
+      "conditional_probability": 0.2500000000000001,
+      "accepted_shots": 1039,
+      "unwrapped_angles_degrees": [
+        59.99999999999999,
+        40.0
+      ],
+      "true_target_error": 0.13619395301113835,
+      "within_requested_tolerance": false,
+      "selection_probability": 0.253662109375
+    }
+  ],
+  "next_angle_ranges_degrees": [
+    [
+      59.99999999999999,
+      80.0
+    ],
+    [
+      0.0,
+      40.0
+    ]
+  ]
+}

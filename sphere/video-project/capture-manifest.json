@@ -1,0 +1,16 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "duration": 30,
+  "fps": 30,
+  "stages": [
+    "quikr:0",
+    "quikr:1",
+    "quikr:2",
+    "grover:0",
+    "grover:1",
+    "grover:2"
+  ],
+  "stageSeconds": 5,
+  "assetCount": 114
+}

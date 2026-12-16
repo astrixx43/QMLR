@@ -1,0 +1,6 @@
+{
+  "name": "Two unit links, base yaw and upper pitch",
+  "kind": "yaw_pitch",
+  "lengths": [1.0, 1.0],
+  "description": "One unrestricted revolute DOF per joint. Link 1 is vertical; joint 1 rotates about base +z. Upper joints rotate about their local +y axes. Positive upper pitch bends +z towards +x before base yaw. Set lengths to extend the chain or use a DH specification for general axes."
+}

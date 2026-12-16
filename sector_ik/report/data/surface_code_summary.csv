@@ -1,0 +1,5 @@
+arithmetic,physical_error,input_qubits,layout_qubits,t_count,measurements,logical_cycles,distance,factories,factory_rounds,factory_distances,physical_algorithm,physical_factories,physical_total,runtime_ms
+cuccaro,0.001,174,387,37338,40,37378,15,12,1,13,174150,162240,336390,224.268
+gidney,0.001,201,444,15168,2257,17425,15,9,1,11,199800,87120,286920,104.55
+cuccaro,0.0001,174,387,37338,40,37378,7,13,1,7,37926,25480,63406,104.6584
+gidney,0.0001,201,444,15168,2257,17425,7,9,1,5,43512,9000,52512,48.79

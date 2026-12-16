@@ -1,0 +1,508 @@
+{
+  "id": "quikr",
+  "title": "QuIKR \u00b7 reversible sector IK",
+  "description": "Watch the bright cell move from prepared registers to computed yaw, then pitch. The 3D yaw\u2013pitch arm reaches (0, 1, 2). Frequencies come from 32 actual shots.",
+  "frames": [
+    {
+      "status": "ready",
+      "sessionId": "e36c8da3a1b34510885286dd82763035",
+      "revision": 3,
+      "input": {
+        "numBits": 2,
+        "theta": 1.5707963267948966,
+        "phi": 1.5707963267948966,
+        "robotModel": "sector_yaw_pitch",
+        "algorithm": "sector",
+        "probabilitySource": "shot_frequency",
+        "targetPosition": [
+          0,
+          1,
+          2
+        ],
+        "encodedTargetPosition": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "showTarget": true,
+        "reachabilityDistance": 0.0
+      },
+      "points": [
+        {
+          "theta": 0.0,
+          "phi": 0.0,
+          "probability": 1.0
+        }
+      ],
+      "progress": {
+        "step": 0,
+        "totalSteps": 2,
+        "completed": false,
+        "successProbability": 1.0,
+        "kind": "sector",
+        "stageLabel": "Inputs prepared",
+        "shots": 32,
+        "retainedShots": 32,
+        "conditional": true
+      },
+      "robot": {
+        "engine": "MuJoCo",
+        "frameCount": 16,
+        "durationMs": 650,
+        "poses": [
+          {
+            "sessionId": "e36c8da3a1b34510885286dd82763035",
+            "model": "sector_yaw_pitch",
+            "algorithm": "sector",
+            "step": 0,
+            "totalSteps": 2,
+            "completed": false,
+            "targetPosition": [
+              0,
+              1,
+              2
+            ],
+            "probabilitySource": "shot_frequency",
+            "showTarget": true,
+            "encodedTargetPosition": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "reachabilityDistance": 0.0,
+            "kind": "sector",
+            "stageLabel": "Inputs prepared",
+            "retainedShots": 32,
+            "shots": 32,
+            "conditional": true,
+            "theta": 0.0,
+            "phi": 0.0,
+            "probability": 1.0,
+            "tieCount": 1,
+            "basisIndex": 0,
+            "weighted": true,
+            "fromTheta": 0.0,
+            "fromPhi": 0.0,
+            "targetTheta": 1.5707963267948966,
+            "targetPhi": 1.5707963267948966,
+            "id": 1,
+            "recordedFrames": [
+              "./demos/quikr/pose-1-0.png",
+              "./demos/quikr/pose-1-1.png",
+              "./demos/quikr/pose-1-2.png",
+              "./demos/quikr/pose-1-3.png",
+              "./demos/quikr/pose-1-4.png",
+              "./demos/quikr/pose-1-5.png",
+              "./demos/quikr/pose-1-6.png",
+              "./demos/quikr/pose-1-7.png",
+              "./demos/quikr/pose-1-8.png",
+              "./demos/quikr/pose-1-9.png",
+              "./demos/quikr/pose-1-10.png",
+              "./demos/quikr/pose-1-11.png",
+              "./demos/quikr/pose-1-12.png",
+              "./demos/quikr/pose-1-13.png",
+              "./demos/quikr/pose-1-14.png",
+              "./demos/quikr/pose-1-15.png"
+            ]
+          }
+        ],
+        "dropped": 0
+      },
+      "playback": {
+        "pauseAfterStep": false,
+        "waitingForContinue": false,
+        "pausedStep": null,
+        "skipToEnd": false
+      }
+    },
+    {
+      "status": "ready",
+      "sessionId": "e36c8da3a1b34510885286dd82763035",
+      "revision": 4,
+      "input": {
+        "numBits": 2,
+        "theta": 1.5707963267948966,
+        "phi": 1.5707963267948966,
+        "robotModel": "sector_yaw_pitch",
+        "algorithm": "sector",
+        "probabilitySource": "shot_frequency",
+        "targetPosition": [
+          0,
+          1,
+          2
+        ],
+        "encodedTargetPosition": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "showTarget": true,
+        "reachabilityDistance": 0.0
+      },
+      "points": [
+        {
+          "theta": 1.5707963267948966,
+          "phi": 0.0,
+          "probability": 1.0
+        }
+      ],
+      "progress": {
+        "step": 1,
+        "totalSteps": 2,
+        "completed": false,
+        "successProbability": 1.0,
+        "kind": "sector",
+        "stageLabel": "Yaw sectors computed",
+        "shots": 32,
+        "retainedShots": 32,
+        "conditional": true
+      },
+      "robot": {
+        "engine": "MuJoCo",
+        "frameCount": 16,
+        "durationMs": 650,
+        "poses": [
+          {
+            "sessionId": "e36c8da3a1b34510885286dd82763035",
+            "model": "sector_yaw_pitch",
+            "algorithm": "sector",
+            "step": 0,
+            "totalSteps": 2,
+            "completed": false,
+            "targetPosition": [
+              0,
+              1,
+              2
+            ],
+            "probabilitySource": "shot_frequency",
+            "showTarget": true,
+            "encodedTargetPosition": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "reachabilityDistance": 0.0,
+            "kind": "sector",
+            "stageLabel": "Inputs prepared",
+            "retainedShots": 32,
+            "shots": 32,
+            "conditional": true,
+            "theta": 0.0,
+            "phi": 0.0,
+            "probability": 1.0,
+            "tieCount": 1,
+            "basisIndex": 0,
+            "weighted": true,
+            "fromTheta": 0.0,
+            "fromPhi": 0.0,
+            "targetTheta": 1.5707963267948966,
+            "targetPhi": 1.5707963267948966,
+            "id": 1,
+            "recordedFrames": [
+              "./demos/quikr/pose-1-0.png",
+              "./demos/quikr/pose-1-1.png",
+              "./demos/quikr/pose-1-2.png",
+              "./demos/quikr/pose-1-3.png",
+              "./demos/quikr/pose-1-4.png",
+              "./demos/quikr/pose-1-5.png",
+              "./demos/quikr/pose-1-6.png",
+              "./demos/quikr/pose-1-7.png",
+              "./demos/quikr/pose-1-8.png",
+              "./demos/quikr/pose-1-9.png",
+              "./demos/quikr/pose-1-10.png",
+              "./demos/quikr/pose-1-11.png",
+              "./demos/quikr/pose-1-12.png",
+              "./demos/quikr/pose-1-13.png",
+              "./demos/quikr/pose-1-14.png",
+              "./demos/quikr/pose-1-15.png"
+            ]
+          },
+          {
+            "sessionId": "e36c8da3a1b34510885286dd82763035",
+            "model": "sector_yaw_pitch",
+            "algorithm": "sector",
+            "step": 1,
+            "totalSteps": 2,
+            "completed": false,
+            "targetPosition": [
+              0,
+              1,
+              2
+            ],
+            "probabilitySource": "shot_frequency",
+            "showTarget": true,
+            "encodedTargetPosition": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "reachabilityDistance": 0.0,
+            "kind": "sector",
+            "stageLabel": "Yaw sectors computed",
+            "retainedShots": 32,
+            "shots": 32,
+            "conditional": true,
+            "theta": 1.5707963267948966,
+            "phi": 0.0,
+            "probability": 1.0,
+            "tieCount": 1,
+            "basisIndex": 1,
+            "weighted": true,
+            "fromTheta": 0.0,
+            "fromPhi": 0.0,
+            "targetTheta": 1.5707963267948966,
+            "targetPhi": 1.5707963267948966,
+            "id": 2,
+            "recordedFrames": [
+              "./demos/quikr/pose-2-0.png",
+              "./demos/quikr/pose-2-1.png",
+              "./demos/quikr/pose-2-2.png",
+              "./demos/quikr/pose-2-3.png",
+              "./demos/quikr/pose-2-4.png",
+              "./demos/quikr/pose-2-5.png",
+              "./demos/quikr/pose-2-6.png",
+              "./demos/quikr/pose-2-7.png",
+              "./demos/quikr/pose-2-8.png",
+              "./demos/quikr/pose-2-9.png",
+              "./demos/quikr/pose-2-10.png",
+              "./demos/quikr/pose-2-11.png",
+              "./demos/quikr/pose-2-12.png",
+              "./demos/quikr/pose-2-13.png",
+              "./demos/quikr/pose-2-14.png",
+              "./demos/quikr/pose-2-15.png"
+            ]
+          }
+        ],
+        "dropped": 0
+      },
+      "playback": {
+        "pauseAfterStep": false,
+        "waitingForContinue": false,
+        "pausedStep": null,
+        "skipToEnd": false
+      }
+    },
+    {
+      "status": "ready",
+      "sessionId": "e36c8da3a1b34510885286dd82763035",
+      "revision": 6,
+      "input": {
+        "numBits": 2,
+        "theta": 1.5707963267948966,
+        "phi": 1.5707963267948966,
+        "robotModel": "sector_yaw_pitch",
+        "algorithm": "sector",
+        "probabilitySource": "shot_frequency",
+        "targetPosition": [
+          0,
+          1,
+          2
+        ],
+        "encodedTargetPosition": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "showTarget": true,
+        "reachabilityDistance": 0.0
+      },
+      "points": [
+        {
+          "theta": 1.5707963267948966,
+          "phi": 1.5707963267948966,
+          "probability": 1.0
+        }
+      ],
+      "progress": {
+        "step": 2,
+        "totalSteps": 2,
+        "completed": true,
+        "successProbability": 1.0,
+        "kind": "sector",
+        "stageLabel": "Pitch sectors computed; scratch cleared",
+        "shots": 32,
+        "retainedShots": 32,
+        "conditional": true
+      },
+      "robot": {
+        "engine": "MuJoCo",
+        "frameCount": 16,
+        "durationMs": 650,
+        "poses": [
+          {
+            "sessionId": "e36c8da3a1b34510885286dd82763035",
+            "model": "sector_yaw_pitch",
+            "algorithm": "sector",
+            "step": 0,
+            "totalSteps": 2,
+            "completed": false,
+            "targetPosition": [
+              0,
+              1,
+              2
+            ],
+            "probabilitySource": "shot_frequency",
+            "showTarget": true,
+            "encodedTargetPosition": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "reachabilityDistance": 0.0,
+            "kind": "sector",
+            "stageLabel": "Inputs prepared",
+            "retainedShots": 32,
+            "shots": 32,
+            "conditional": true,
+            "theta": 0.0,
+            "phi": 0.0,
+            "probability": 1.0,
+            "tieCount": 1,
+            "basisIndex": 0,
+            "weighted": true,
+            "fromTheta": 0.0,
+            "fromPhi": 0.0,
+            "targetTheta": 1.5707963267948966,
+            "targetPhi": 1.5707963267948966,
+            "id": 1,
+            "recordedFrames": [
+              "./demos/quikr/pose-1-0.png",
+              "./demos/quikr/pose-1-1.png",
+              "./demos/quikr/pose-1-2.png",
+              "./demos/quikr/pose-1-3.png",
+              "./demos/quikr/pose-1-4.png",
+              "./demos/quikr/pose-1-5.png",
+              "./demos/quikr/pose-1-6.png",
+              "./demos/quikr/pose-1-7.png",
+              "./demos/quikr/pose-1-8.png",
+              "./demos/quikr/pose-1-9.png",
+              "./demos/quikr/pose-1-10.png",
+              "./demos/quikr/pose-1-11.png",
+              "./demos/quikr/pose-1-12.png",
+              "./demos/quikr/pose-1-13.png",
+              "./demos/quikr/pose-1-14.png",
+              "./demos/quikr/pose-1-15.png"
+            ]
+          },
+          {
+            "sessionId": "e36c8da3a1b34510885286dd82763035",
+            "model": "sector_yaw_pitch",
+            "algorithm": "sector",
+            "step": 1,
+            "totalSteps": 2,
+            "completed": false,
+            "targetPosition": [
+              0,
+              1,
+              2
+            ],
+            "probabilitySource": "shot_frequency",
+            "showTarget": true,
+            "encodedTargetPosition": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "reachabilityDistance": 0.0,
+            "kind": "sector",
+            "stageLabel": "Yaw sectors computed",
+            "retainedShots": 32,
+            "shots": 32,
+            "conditional": true,
+            "theta": 1.5707963267948966,
+            "phi": 0.0,
+            "probability": 1.0,
+            "tieCount": 1,
+            "basisIndex": 1,
+            "weighted": true,
+            "fromTheta": 0.0,
+            "fromPhi": 0.0,
+            "targetTheta": 1.5707963267948966,
+            "targetPhi": 1.5707963267948966,
+            "id": 2,
+            "recordedFrames": [
+              "./demos/quikr/pose-2-0.png",
+              "./demos/quikr/pose-2-1.png",
+              "./demos/quikr/pose-2-2.png",
+              "./demos/quikr/pose-2-3.png",
+              "./demos/quikr/pose-2-4.png",
+              "./demos/quikr/pose-2-5.png",
+              "./demos/quikr/pose-2-6.png",
+              "./demos/quikr/pose-2-7.png",
+              "./demos/quikr/pose-2-8.png",
+              "./demos/quikr/pose-2-9.png",
+              "./demos/quikr/pose-2-10.png",
+              "./demos/quikr/pose-2-11.png",
+              "./demos/quikr/pose-2-12.png",
+              "./demos/quikr/pose-2-13.png",
+              "./demos/quikr/pose-2-14.png",
+              "./demos/quikr/pose-2-15.png"
+            ]
+          },
+          {
+            "sessionId": "e36c8da3a1b34510885286dd82763035",
+            "model": "sector_yaw_pitch",
+            "algorithm": "sector",
+            "step": 2,
+            "totalSteps": 2,
+            "completed": true,
+            "targetPosition": [
+              0,
+              1,
+              2
+            ],
+            "probabilitySource": "shot_frequency",
+            "showTarget": true,
+            "encodedTargetPosition": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "reachabilityDistance": 0.0,
+            "kind": "sector",
+            "stageLabel": "Pitch sectors computed; scratch cleared",
+            "retainedShots": 32,
+            "shots": 32,
+            "conditional": true,
+            "theta": 1.5707963267948966,
+            "phi": 1.5707963267948966,
+            "probability": 1.0,
+            "tieCount": 1,
+            "basisIndex": 5,
+            "weighted": true,
+            "fromTheta": 1.5707963267948966,
+            "fromPhi": 0.0,
+            "targetTheta": 1.5707963267948966,
+            "targetPhi": 1.5707963267948966,
+            "id": 3,
+            "recordedFrames": [
+              "./demos/quikr/pose-3-0.png",
+              "./demos/quikr/pose-3-1.png",
+              "./demos/quikr/pose-3-2.png",
+              "./demos/quikr/pose-3-3.png",
+              "./demos/quikr/pose-3-4.png",
+              "./demos/quikr/pose-3-5.png",
+              "./demos/quikr/pose-3-6.png",
+              "./demos/quikr/pose-3-7.png",
+              "./demos/quikr/pose-3-8.png",
+              "./demos/quikr/pose-3-9.png",
+              "./demos/quikr/pose-3-10.png",
+              "./demos/quikr/pose-3-11.png",
+              "./demos/quikr/pose-3-12.png",
+              "./demos/quikr/pose-3-13.png",
+              "./demos/quikr/pose-3-14.png",
+              "./demos/quikr/pose-3-15.png"
+            ]
+          }
+        ],
+        "dropped": 0
+      },
+      "playback": {
+        "pauseAfterStep": false,
+        "waitingForContinue": false,
+        "pausedStep": null,
+        "skipToEnd": false
+      }
+    }
+  ]
+}

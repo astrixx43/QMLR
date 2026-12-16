@@ -1,0 +1,496 @@
+% !TeX program = xelatex
+% Self-contained source. All figures are drawn in LaTeX/TikZ.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.91in,right=.91in,top=.84in,bottom=.88in,headheight=14pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\definecolor{ink}{RGB}{27,43,54}
+\definecolor{accent}{RGB}{26,87,109}
+\definecolor{muted}{RGB}{67,83,94}
+\definecolor{rulecol}{RGB}{179,198,205}
+\definecolor{wash}{RGB}{234,243,245}
+\definecolor{warm}{RGB}{151,78,39}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus .5pt minus .4pt}
+\setlength{\tabcolsep}{6pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-10pt}{6pt}{\color{ink}\sffamily\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-8pt}{2pt}{\color{accent}\sffamily\normalsize\bfseries}}
+\def\ps@sector{\def\@oddhead{\small\sffamily\color{muted}QuIKR \hfill Quantum inverse kinematics}
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\vbox{\hrule height .35pt width\textwidth \vskip5pt
+ \hbox to\textwidth{\footnotesize\sffamily\color{muted}QuIKR\hfil\thepage}}}%
+ \let\@evenfoot\@oddfoot}
+\def\ps@opening{\ps@sector\def\@oddhead{}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{sector}
+\newcommand{\capline}[2]{\par\vspace{2pt}{\small\raggedright
+ \textcolor{accent}{\sffamily\bfseries #1.}\enspace #2\par}}
+\newcommand{\figcap}[2]{\refstepcounter{figure}\label{#1}\capline{Figure \thefigure}{#2}}
+\newcommand{\tabcap}[2]{\refstepcounter{table}\label{#1}\capline{Table \thetable}{#2}}
+\newenvironment{plate}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\degmark}{^{\circ}}
+\newcommand{\IK}{\textsf{QuIKR}}
+\tikzset{rw/.style={draw=ink,line width=.65pt},
+  linkline/.style={draw=accent,line width=2.2pt,line cap=round},
+  axisline/.style={draw=muted,line width=.5pt,->,>=stealth},
+  rblock/.style={draw=accent,fill=wash,line width=.7pt,inner xsep=4.5pt,inner ysep=3pt}}
+% Wire-level diagrams for sector selection and reversible arithmetic.
+\tikzset{
+  sektik base/.style={font=\fontsize{10}{11}\selectfont,
+    line cap=round,line join=round},
+  sektik wire/.style={draw=black!72,line width=.47pt},
+  sektik gate/.style={draw=black,line width=.65pt},
+  sektik in/.style={anchor=east,inner sep=2.5pt},
+  sektik out/.style={anchor=west,inner sep=2.5pt},
+  sektik title/.style={font=\sffamily\fontsize{9}{10}\selectfont,
+    inner sep=1pt}
+}
+\newcommand{\sektikWire}[4]{%
+  \draw[sektik wire] (#1,#2) -- (#3,#2);
+  \node[sektik in] at (#1,#2) {#4};}
+\newcommand{\sektikDot}[2]{\fill[black] (#1,#2) circle[radius=1.8pt];}
+\newcommand{\sektikTarg}[2]{%
+  \node[sektik gate,circle,fill=white,minimum size=8pt,inner sep=0pt]
+    at (#1,#2) {};
+  \draw[sektik gate] (#1,#2) ++(-2.8pt,0pt) -- ++(5.6pt,0pt);
+  \draw[sektik gate] (#1,#2) ++(0pt,-2.8pt) -- ++(0pt,5.6pt);}
+\newcommand{\sektikX}[2]{%
+  \node[sektik gate,rectangle,fill=white,minimum size=10pt,
+        inner sep=.4pt,font=\fontsize{9}{10}\selectfont] at (#1,#2) {$X$};}
+\newcommand{\sektikCX}[3]{%
+  \draw[sektik gate] (#1,#2) -- (#1,#3);
+  \sektikDot{#1}{#2}\sektikTarg{#1}{#3}}
+\newcommand{\sektikCCX}[4]{%
+  \draw[sektik gate] (#1,#2) -- (#1,#4) -- (#1,#3);
+  \sektikDot{#1}{#2}\sektikDot{#1}{#3}\sektikTarg{#1}{#4}}
+
+% k=1 special case, two-bit v: sign(v) XOR (sign(u) AND v==0).
+\newcommand{\figFirstBit}{%
+  \begin{tikzpicture}[sektik base,x=6.8mm,y=-4.6mm]
+    \node[sektik title] at (3.5,-.92) {First angular bit};
+    \sektikWire{0}{0}{7}{$u_{\rm sign}$}
+    \sektikWire{0}{1}{7}{$v_0$}
+    \sektikWire{0}{2}{7}{$v_1$}
+    \sektikWire{0}{3}{7}{$h=0$}
+    \sektikWire{0}{4}{7}{$0$}
+    \sektikCX{1}{2}{4}
+    \sektikX{2}{1}\sektikX{2}{2}
+    \sektikCCX{3}{0}{1}{3}
+    \sektikCCX{4}{3}{2}{4}
+    \sektikCCX{5}{0}{1}{3}
+    \sektikX{6}{1}\sektikX{6}{2}
+    \node[sektik out] at (7,4) {$b_0$};
+  \end{tikzpicture}}
+
+% One lane of the controlled swap, in the gate order of _swap_if.
+\newcommand{\figSwap}{%
+  \begin{tikzpicture}[sektik base,x=9mm,y=-5.6mm]
+    \node[sektik title] at (2,-.76) {Controlled swap};
+    \sektikWire{0}{0}{4}{$s$}
+    \sektikWire{0}{1}{4}{$a_i$}
+    \sektikWire{0}{2}{4}{$b_i$}
+    \sektikCX{1}{1}{2}
+    \sektikCCX{2}{0}{2}{1}
+    \sektikCX{3}{1}{2}
+    \node[sektik out] at (4,0) {$s$};
+    \node[sektik out] at (4,1) {$a'_i$};
+    \node[sektik out] at (4,2) {$b'_i$};
+  \end{tikzpicture}}
+
+% h is the incoming carry. m=maj(a,b,h) is stored on the original a wire.
+% UMA writes the sum on the middle wire; it is distinct from MAJ-dagger.
+\newcommand{\figCarry}{%
+  \begin{tikzpicture}[sektik base,x=8.4mm,y=-5.6mm]
+    \node[sektik title] at (2,-.85) {Majority (MAJ)};
+    \sektikWire{0}{0}{4}{$a$}
+    \sektikWire{0}{1}{4}{$b$}
+    \sektikWire{0}{2}{4}{$h$}
+    \sektikCX{1}{0}{1}\sektikCX{2}{0}{2}\sektikCCX{3}{2}{1}{0}
+    \node[sektik out] at (4,0) {$m$};
+    \node[sektik out] at (4,1) {$a\oplus b$};
+    \node[sektik out] at (4,2) {$a\oplus h$};
+  \end{tikzpicture}\hspace{.65cm}%
+  \begin{tikzpicture}[sektik base,x=8.4mm,y=-5.6mm]
+    \node[sektik title] at (2,-.85) {Unmajority and add (UMA)};
+    \sektikWire{0}{0}{4}{$m$}
+    \sektikWire{0}{1}{4}{$a\oplus b$}
+    \sektikWire{0}{2}{4}{$a\oplus h$}
+    \sektikCCX{1}{2}{1}{0}\sektikCX{2}{0}{2}\sektikCX{3}{2}{1}
+    \node[sektik out] at (4,0) {$a$};
+    \node[sektik out] at (4,1) {$a\oplus b\oplus h$};
+    \node[sektik out] at (4,2) {$h$};
+  \end{tikzpicture}}
+
+% Two unsigned bits per operand. Diagram row order localizes each MAJ triple.
+% Wires, top to bottom: h, R0, L0, R1, L1, e, t. Gate columns 1 and 15
+% parallelize disjoint gates that prepare and restore h and the complemented R.
+\newcommand{\figCompare}{%
+  \begin{tikzpicture}[sektik base,x=7.7mm,y=-4.8mm]
+    \node[sektik title] at (4,-.9) {Compute carry};
+    \node[sektik title] at (8,-.9) {Write};
+    \node[sektik title] at (12,-.9) {Uncompute};
+    \draw[sektik wire] (.75,-.5) -- (7.25,-.5);
+    \draw[sektik wire] (7.7,-.5) -- (8.3,-.5);
+    \draw[sektik wire] (8.75,-.5) -- (15.25,-.5);
+    \sektikWire{0}{0}{16}{$h=0$}
+    \sektikWire{0}{1}{16}{$R_0$}
+    \sektikWire{0}{2}{16}{$L_0$}
+    \sektikWire{0}{3}{16}{$R_1$}
+    \sektikWire{0}{4}{16}{$L_1$}
+    \sektikWire{0}{5}{16}{$e$}
+    \sektikWire{0}{6}{16}{$t$}
+    \sektikX{1}{0}\sektikX{1}{1}\sektikX{1}{3}
+    \sektikCX{2}{2}{1}\sektikCX{3}{2}{0}\sektikCCX{4}{0}{1}{2}
+    \sektikCX{5}{4}{3}\sektikCX{6}{4}{2}\sektikCCX{7}{2}{3}{4}
+    \sektikCCX{8}{5}{4}{6}
+    \sektikCCX{9}{2}{3}{4}\sektikCX{10}{4}{2}\sektikCX{11}{4}{3}
+    \sektikCCX{12}{0}{1}{2}\sektikCX{13}{2}{0}\sektikCX{14}{2}{1}
+    \sektikX{15}{0}\sektikX{15}{1}\sektikX{15}{3}
+    \node[sektik out] at (16,6) {$t'$};
+  \end{tikzpicture}}
+
+\begin{document}
+\color{ink}
+\thispagestyle{opening}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+Quantum inverse kinematics\\by reversible sector tests\par}
+\vspace{3pt}
+{\large\sffamily\color{muted}A gate-level study of a spatial yaw--pitch arm\par}
+% Insert the authors, affiliations and corresponding-author details here.
+\vspace{7pt}{\color{rulecol}\hrule height .6pt}\vspace{5pt}
+{\small\textbf{Abstract.}
+A joint angle computed from a Cartesian target can serve as an input to a later quantum operation if both quantities remain in quantum registers. We present Quantum Inverse Kinematics by Reversible Sector Tests (\IK{}), a circuit that writes binary yaw and pitch angles for a two-joint arm. A geometric identity reduces both angles to directions of integer vectors. The circuit determines successive angle bits by testing which side of a rational ray contains each vector, then erases its temporary arithmetic. In ideal simulation, the circuit agreed with an independent sector calculation for all 4,096 triples on a four-bit coordinate grid. A five-bit-per-joint instance used 174 logical qubits and 5,334 Toffoli gates. Across 25,600 reachable target poses generated on a uniform joint-angle grid, decoding sectors at their midpoints reduced the root-mean-square endpoint error from 0.1781 to 0.0878 link lengths at seven fractional coordinate bits. A separate boundary case shows why the same change can worsen an individual pose.\par}
+\vspace{5pt}
+\section{Introduction}
+An articulated robot arm consists of rigid links connected by movable joints. For an arm with revolute joints, the link lengths and axes specify its geometry, and the joint angles specify its configuration. Forward kinematics (FK) maps that configuration to the position and orientation of the end effector. Inverse kinematics (IK) starts with a desired position or pose and seeks joint values that realize it~\cite{lynch}. For example, a laboratory robot transferring a sample between instruments must place its tool at a location specified in the instrument's coordinate frame~\cite{burger}. This paper studies the position component of that task.
+
+The inverse depends on the mechanism. A point can lie outside the reachable workspace, and multiple configurations can give the same endpoint. Some arms admit closed-form inverses. For more general chains, iterative methods can reduce the distance between the tip and a target~\cite{lynch,fabrik}. A quantum formulation raises a further question. If the target is itself part of a superposition, how can a subsequent operation use the joint angles associated with each target? Otani and colleagues used qubit observables to estimate link directions and a classical optimizer to update joint parameters~\cite{otani}. Here the desired output is a binary joint word in a quantum register for each coordinate input.
+
+A classical kinematic map can discard information. At a singular configuration, for example, an entire range of joint angles can share one endpoint. Reversible evaluation retains the input and writes the chosen function value into a fresh register. Temporary values can then be erased by reversing the arithmetic~\cite{bennett}. This construction requires a choice wherever the inverse has several answers and a defined circuit action even on unreachable input words.
+
+We develop this construction for a spatial yaw--pitch arm with two moving unit links. Its geometry supplies one two-component direction per joint. After the initial half-plane test, each new angle bit identifies which half of the current sector contains that direction. We describe the elementary gates for this decision, test whether their outputs agree with independent sector assignments, and measure how coordinate precision and the choice of angle within a sector affect the Cartesian endpoint.
+
+\clearpage
+\section{Methods}
+\subsection{Arm model and reachable workspace}
+A fixed vertical riser puts the yaw pivot \(A\) one unit above the base. A horizontal unit link joins \(A\) to the pitch pivot \(B\). A final unit link rotates in the radial--vertical plane containing \(B\). Yaw \(\alpha\) increases from world \(+x\) toward \(+y\). Pitch \(\beta=0\) points radially outward, with positive pitch initially upward. Both angles have full travel. Figure~\ref{fig:arm} shows the same pose in three coordinate views.
+\begin{plate}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,
+  joint/.style={circle,fill=ink,inner sep=0pt,minimum size=4pt},
+  tipmark/.style={circle,fill=warm,inner sep=0pt,minimum size=4.8pt},
+  guide/.style={draw=muted,densely dashed,line width=.45pt},
+  panel/.style={font=\small\sffamily\bfseries,text=accent}]
+ % Every view uses the same unit links and physical angles.
+ \def\yaw{32}\def\pitch{45}
+ \pgfmathsetmacro{\brx}{cos(\yaw)}
+ \pgfmathsetmacro{\bry}{sin(\yaw)}
+ \pgfmathsetmacro{\tipr}{1+cos(\pitch)}
+ \pgfmathsetmacro{\tipx}{\tipr*\brx}
+ \pgfmathsetmacro{\tipy}{\tipr*\bry}
+ \pgfmathsetmacro{\tipz}{1+sin(\pitch)}
+ \node[panel] at (1.75,3.60) {(a) Top view};
+ \node[panel] at (6.65,3.60) {(b) Radial section};
+ \node[panel] at (12.05,3.60) {(c) Spatial view};
+ \begin{scope}[shift={(.25,.10)},x=1.48cm,y=1.48cm]
+  \draw[axisline] (-.10,0)--(2.10,0) node[right] {$x$};
+  \draw[axisline] (0,-.10)--(0,2.02) node[left] {$y$};
+  \draw[linkline] (0,0)--(\brx,\bry);
+  \draw[linkline,dashed] (\brx,\bry)--(\tipx,\tipy);
+  \node[joint,label=below left:{$A$}] at (0,0) {};
+  \node[joint,label=above left:{$B$}] at (\brx,\bry) {};
+  \node[tipmark,label=right:{tip}] at (\tipx,\tipy) {};
+  \draw[axisline] (.53,0) arc[start angle=0,end angle=\yaw,radius=.53];
+  \node at (.74,.17) {$\alpha$};
+ \end{scope}
+ \begin{scope}[shift={(5.10,.10)},x=1.48cm,y=1.48cm]
+  \draw[axisline] (-.10,0)--(2.18,0) node[right] {$r$};
+  \draw[axisline] (0,-.10)--(0,2.02) node[left] {$z$};
+  \draw[guide] (1,1)--(2.1,1);
+  \draw[linkline] (0,0)--(0,1)--(1,1)--(\tipr,\tipz);
+  \node[joint,label=left:{$A$}] at (0,1) {};
+  \node[joint,label=below:{$B$}] at (1,1) {};
+  \node[tipmark,label=above right:{tip}] at (\tipr,\tipz) {};
+  \draw[axisline] (1.36,1) arc[start angle=0,end angle=\pitch,radius=.36];
+  \node at (1.59,1.18) {$\beta$};
+ \end{scope}
+ % Orthographic projection of Cartesian triples onto the page, viewed from above.
+ \begin{scope}[shift={(11.15,.58)},x={(1.50cm,-.21cm)},
+                            y={(-.55cm,-.59cm)},z={(0cm,1.47cm)}]
+  \fill[rulecol!11] (0,0,0)--(1.84,0,0)--(1.84,1.38,0)--(0,1.38,0)--cycle;
+  \foreach \v in {.5,1,1.5}
+    {\draw[rulecol,line width=.25pt] (\v,0,0)--(\v,1.38,0);}
+  \foreach \v in {.5,1}
+    {\draw[rulecol,line width=.25pt] (0,\v,0)--(1.84,\v,0);}
+  \fill[accent!8] (0,0,0)--(\tipx,\tipy,0)--(\tipx,\tipy,\tipz)
+                        --(0,0,\tipz)--cycle;
+  \draw[axisline] (0,0,0)--(2.10,0,0) node[right] {$x$};
+  \draw[axisline] (0,0,0)--(0,1.65,0) node[below left] {$y$};
+  \draw[axisline] (0,0,0)--(0,0,1.85) node[left] {$z$};
+  \draw[guide] (0,0,0)--(\tipx,\tipy,0)--(\tipx,\tipy,\tipz);
+  \draw[linkline] (0,0,0)--(0,0,1)--(\brx,\bry,1)--(\tipx,\tipy,\tipz);
+  \node[joint,label=below:{$O$}] at (0,0,0) {};
+  \node[joint,label=left:{$A$}] at (0,0,1) {};
+  \node[joint,label=below:{$B$}] at (\brx,\bry,1) {};
+  \node[tipmark,label=above right:{tip}] at (\tipx,\tipy,\tipz) {};
+ \end{scope}
+\end{tikzpicture}
+\figcap{fig:arm}{Three views of the same unit-link arm at yaw \(\alpha=32^\circ\) and pitch \(\beta=45^\circ\). (a) The dashed segment projects the distal link into the \(xy\) plane. (b) The radial section shows pitch measured from the outward horizontal through \(B\). (c) The world-frame view shows the base \(O\), yaw pivot \(A\) and pitch pivot \(B\). The shaded vertical plane rotates with yaw. The dashed lines locate the tip's projection on the ground.}
+\end{plate}
+Writing \(r=\sqrt{x^2+y^2}\) and \(s=z-1\), the forward map is
+\begin{equation}
+ r=1+\cos\beta,\qquad (x,y,z)=(r\cos\alpha,\ r\sin\alpha,\ 1+\sin\beta).
+ \label{eq:fk}
+\end{equation}
+The reachable surface satisfies \((r-1)^2+s^2=1\). For \(r>0\) the azimuth of \((x,y)\) gives yaw. On the surface \(r^2+s^2-2=2\cos\beta\), so the vector \((r^2+s^2-2,\,2s)\) gives pitch through its direction alone. At the folded point \((0,0,1)\), pitch is \(\pi\) and every yaw describes the same endpoint. The circuit assigns the zero yaw prefix there.
+
+\subsection{Coordinate and joint registers}
+Each coordinate uses a \(w\)-qubit, little-endian two's-complement integer with \(F\) fractional bits and scale \(D=2^F\). For an in-range coordinate \(x\), the encoder sets \(X=\operatorname{round}(Dx)\) with ties to even. It rejects out-of-range values before rounding. The \(x\) register represents
+\begin{equation}
+ X=-2^{w-1}x_{w-1}+\sum_{j=0}^{w-2}2^j x_j,\qquad
+ \hat{x}=X/D,\qquad -2^{w-1}\le X<2^{w-1}.
+ \label{eq:enc}
+\end{equation}
+The three quantum words store \(c=(X,Y,Z)\). Each joint receives \(k\) initially zero high bits and optionally \(p\) low bits prepared in \(\ket{+}^{\otimes p}\). A measured word with prefix integer \(f\) and suffix integer \(t\) decodes to
+\begin{equation}
+ \theta(f,t)=\frac{2\pi}{2^k}\left(f+\frac{t}{2^p}\right).
+ \label{eq:word}
+\end{equation}
+Decision \(b_0\) has weight \(\pi\), \(b_1\) has weight \(\pi/2\), and so on. The implementation visits the high physical wires in descending order to give this most-significant-first convention.
+
+\subsection{Reversible pitch arithmetic}
+In Fig.~\ref{fig:flow}, the arithmetic block \(G\) sign-extends \(Z\) to \(w+1\) bits and forms
+\begin{equation}
+ T=Z-D,\qquad U=X^2+Y^2+T^2-2D^2,\qquad V=2DT.
+ \label{eq:uv}
+\end{equation}
+The high bits of \(V\) hold \(T\) and its low \(F+1\) bits hold zero. Signed schoolbook squares accumulate into \(U\). Bit products are created by Toffoli gates, cross terms receive double weight, and rows containing the sign-bit product are sign-extended. Each row is added with a ripple adder and erased. The width of \(U\) covers the full signed input range. On an exactly reachable decoded target, \((U,V)=2D^2(\cos\beta,\sin\beta)\).
+
+\subsection{Writing the angle registers}
+\begin{plate}
+\begin{tikzpicture}[x=1.02cm,y=-.65cm,font=\small]
+ \foreach \yy/\lab/\out in {0/{c}/{c},1/{0}/{0},2/{0^k}/{f_A(c)},3/{0^k}/{f_B(c)}}{
+  \draw[rw] (0,\yy)--(10,\yy);
+  \node[anchor=east] at (0,\yy) {$\ket{\lab}$};
+  \node[anchor=west] at (10,\yy) {$\ket{\out}$};}
+ \foreach \xx/\yone/\ytwo in {1.65/0/2,3.95/0/1,6.15/1/3,8.4/0/1}{
+   \draw[rw] (\xx,\yone)--(\xx,\ytwo);
+   \fill[ink] (\xx,\yone) circle(2pt);}
+ \node[rblock] at (1.65,2) {$S_k(X,Y)$};
+ \node[rblock] at (3.95,1) {$G$};
+ \node[rblock] at (6.15,3) {$S_k(U,V)$};
+ \node[rblock] at (8.4,1) {$G^\dagger$};
+\end{tikzpicture}
+\figcap{fig:flow}{Register-level circuit, read left to right. Dots indicate operand registers for the labeled operations. The second wire holds the pitch arithmetic workspace. Each \(S_k\) writes a prefix and clears its own scratch. Free suffix wires pass through untouched.}
+\end{plate}
+Let \(f_A(c)\) and \(f_B(c)\) denote the yaw and pitch prefixes. With \(p=0\), the evaluator acts on a superposition with arbitrary complex amplitudes \(\psi_c\) as
+\begin{equation}
+ \sum_c\psi_c\ket{c}\ket{0^k}\ket{0^k}\ket{0}_{\rm work}\ \longmapsto\
+ \sum_c\psi_c\ket{c}\ket{f_A(c)}\ket{f_B(c)}\ket{0}_{\rm work}.
+ \label{eq:map}
+\end{equation}
+The inverse arithmetic \(G^\dagger\) clears the pitch intermediates after the output has been written. This compute, write and uncompute pattern preserves relative phases between coordinate branches~\cite{bennett}. The suffix state, if present, factors from the state in Eq.~\eqref{eq:map}.
+
+\subsection{Dividing rays and sector boundaries}
+Let \((u,v)\) denote either \((X,Y)\) or \((U,V)\). For a nonzero vector the exact reference angle is \(\phi=\operatorname{atan2}(v,u)\bmod 2\pi\). Ideally its \(k\)-bit integer is \(\lfloor 2^k\phi/(2\pi)\rfloor\). The circuit implements a partition with rational dividing rays. Its sectors include their clockwise boundary and exclude their counterclockwise boundary.
+
+
+With \([Q]\) denoting the bit for a true proposition \(Q\), the first two decisions are
+\begin{align}
+ b_0 &= [v<0]\oplus\bigl([v=0]\land[u<0]\bigr),\nonumber\\
+ b_1 &= [u<0]\oplus b_0\oplus\bigl([u=0]\land[v>0]\bigr).
+ \label{eq:quadrant}
+\end{align}
+The corrections put the positive vertical axis at \(01\), the negative horizontal axis at \(10\), and the negative vertical axis at \(11\). For \(k=1\), only \(b_0\) is needed. For \(k\ge3\), form unsigned magnitudes \((a,b)=(|u|,|v|)\) and swap them when \(b_1=1\). This gives coordinates in the frame rotated back by the quadrant's starting angle. In every quadrant a larger local angle is counterclockwise.
+
+
+Suppose \(j\ge2\) bits precede the new decision and \(i\) is the integer in the local prefix \(b_2,\ldots,b_{j-1}\) (zero for the first cut). Its nominal midpoint is \(\gamma=(2i+1)\pi/2^j\) within the quadrant. The constant pair \((C,S)\) approximates \((\cos\gamma,\sin\gamma)\) up to positive scale. In the selected parent sector,
+\begin{equation}
+ b_j=[Cb\ge Sa].
+ \label{eq:cut}
+\end{equation}
+The determinant \(Cb-Sa\) gives the oriented side of the ray. Equality enters the upper child. At \((u,v)=(0,0)\) every comparison ties. Two zero flags clear those refinement bits to implement the all-zero prefix convention. Figure~\ref{fig:cuts} gives the comparisons for a five-bit word.
+\begin{plate}
+\begin{minipage}[c]{.42\linewidth}\centering
+\begin{tikzpicture}[x=.98cm,y=.98cm,font=\small]
+ \fill[wash] (0,0)--(3.05,1.263)--(3.05,3.05)--cycle;
+ \draw[axisline] (-.08,0)--(3.38,0) node[right] {$a$};
+ \draw[axisline] (0,-.08)--(0,3.36) node[above] {$b$};
+ \draw[draw=accent,line width=.85pt] (0,0)--(3.05,3.05);
+ \draw[draw=warm,line width=1.05pt] (0,0)--(3.05,1.263);
+ \draw[draw=warm,line width=1.05pt] (0,0)--(1.263,3.05);
+ \node[font=\footnotesize,anchor=south east] at (2.97,2.98) {$b=a$};
+ \node[font=\footnotesize] at (2.39,1.47) {$b_2 b_3=01$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+{\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Digit & Local prefix & Test for value one\\
+\midrule
+\(b_2\) & empty & \(b\ge a\)\\
+\(b_3\) & \texttt{0} & \(128 b\ge53a\)\\
+        & \texttt{1} & \(53 b\ge128a\)\\
+\(b_4\) & \texttt{00} & \(128 b\ge25a\)\\
+        & \texttt{01} & \(64 b\ge43a\)\\
+        & \texttt{10} & \(43 b\ge64a\)\\
+        & \texttt{11} & \(25 b\ge128a\)\\
+\bottomrule
+\end{tabular}}
+\end{minipage}
+\figcap{fig:cuts}{First-quadrant decisions at slope precision \(P=7\). The shaded wedge lies between the \(53/128\) ray and the diagonal. Its two-bit local prefix selects the \(64b\ge43a\) test for the next digit.}
+\end{plate}
+To synthesize each ray, fold \(\gamma\) across \(\pi/4\) if necessary, round \(2^P\tan\gamma_{\rm folded}\) to the nearest integer, and reduce the fraction. For reflected rays, exchange the two coefficients. The diagonal uses \((1,1)\) exactly. These constants depend only on \(k,P\). The generator checks that every cut lies strictly inside its parent and rejects coincident or crossed boundaries.
+
+
+\subsection{Primitive gate decomposition}
+The evaluator uses \(X\), controlled-\(X\) (CNOT) and doubly controlled-\(X\) (Toffoli). In the diagrams a filled dot controls on one and a circled plus toggles the target. Gates act from left to right. Figure~\ref{fig:swap} expands the first angular decision and one bit of the quadrant swap. A control on zero is implemented by placing \(X\) before and after the controlled operation on that wire.
+\begin{plate}
+\begin{minipage}[t]{.54\linewidth}\centering\vspace{0pt}\figFirstBit\end{minipage}%
+\begin{minipage}[t]{.44\linewidth}\centering\vspace{0pt}\figSwap\end{minipage}
+\figcap{fig:swap}{Left, the one-digit extractor for signed \(v=v_0-2v_1\). The first CNOT copies its sign. The Toffolis implement the negative-horizontal-axis correction and restore the clean bit \(h\). Right, one lane of the controlled swap exchanges \(a_i,b_i\) when \(s=b_1=1\). Repeating the swap after the ray tests restores their order.}
+\end{plate}
+\begin{plate}
+\figCarry
+\figcap{fig:carry}{Carry primitives of Cuccaro and colleagues~\cite{cuccaro}. On the left \(m=\operatorname{maj}(a,b,h)\) is the outgoing carry. On the right the reverse ripple of an adder restores \(a,h\) and writes the sum bit on the middle wire.}
+\end{plate}
+To implement Eq.~\eqref{eq:cut}, form the equally wide unsigned operands \(L=Cb\) and \(R=Sa\). One coefficient is a power of two, so its product is a wiring shift padded with zeros. For example, to form \(53a=(32+16+4+1)a\), CNOTs copy \(a\) into a clean accumulator and ripple adders add its other shifted copies. The diagonal compares the original magnitudes directly.
+\begin{plate}
+\figCompare
+\figcap{fig:compare}{Two-bit sector comparator with enable \(e\). The final left-operand wire \(L_1\) temporarily holds the carry. A Toffoli writes \(t'=t\oplus(e\land[L\ge R])\). All other wires recover their input values. Subscripts 0 and 1 denote low and high bits.}
+\end{plate}
+For \(n\)-bit operands, the carry out of \(L+\overline{R}+1=L-R+2^n\) equals \([L\ge R]\). The forward half of Fig.~\ref{fig:compare} complements \(R\), seeds the carry at one, and ripples MAJ from low to high bits. After the write, it applies each MAJ in reverse gate order. This restores both operands. The adder's UMA in Fig.~\ref{fig:carry} uses a different final CNOT to retain the sum.
+
+Only the write is conditioned on the selected local prefix. For several controls a Toffoli chain combines them with the carry, flips the output and erases the partial conjunctions. Reversing the shift-and-add products releases the accumulator for the next candidate cut.
+
+
+The chosen target enters through \(X\) gates that prepare its coordinate words. Alternatively, Hadamard gates on all \(3w\) input wires prepare a uniform superposition. A controlled \(X\) writes each geometric predicate to an initially zero angle bit. If one tried to choose that bit by a single-qubit Grover iteration on \(\ket{+}\), marking zero or one would give the phase oracles \(-Z\) and \(Z\), respectively. Either mark followed by the one-qubit diffuser \(X\) leaves both outcomes equally probable. Writing the predicate directly implements Eq.~\eqref{eq:map}.
+
+\section{Experiments and results}
+\subsection{Circuit verification}
+We implemented the circuit in Qiskit 2.5.2 and ran the ideal simulations with Python 3.13.7. After state preparation, the circuit contains only gates that permute computational basis states. A bit-parallel sampler can therefore draw independent preparation bits and propagate them through the actual gates to obtain the ideal joint readout distribution. Each run checks that the scratch registers return to zero.
+
+We first tested the \emph{digital} output of each joint. For \(w=4,F=1,k=5,P=7\) an independent reference describes the entire circle using 32 ordered integer rays. It locates a direction between neighboring rays by determinant signs. The circuit instead selects cuts within each quadrant. The two methods agreed on both words for all \(16^3=4{,}096\) signed coordinate triples, including off-surface targets. All coordinate words survived and all scratch wires cleared. A separate statevector test checked complex amplitudes on a small superposition with a free suffix bit. All nine regression tests passed, including an OpenQASM round trip.
+
+Uniform preparation provides a complementary readout test. For \(w=3,F=0,k=3,p=1\), a chosen coordinate triple has probability \(2^{-9}=1/512\) per shot. In 8,192 shots with seed 7, the triple \((0,1,2)\) occurred 14 times. Both joint words began with \texttt{010} in all 14 samples. The suffix pairs \texttt{00}, \texttt{01}, \texttt{10}, and \texttt{11} occurred 3, 4, 3, and 4 times, respectively. For a known target, direct coordinate preparation gives that target on every ideal shot.
+
+\subsection{A target near two sector boundaries}
+Consider \(q=(-0.3827,0.9239,2)\) with \(k=5\), \(p=0\) and \(P=7\). Each output word decodes to the lower edge of a nominal bin of width \(\Delta=360\degmark/32=11.25\degmark\). The input azimuth is approximately \(112.500428\degmark\). A change of coordinate precision alters which side of a rational yaw boundary contains the decoded point.
+\begin{plate}
+\tabcap{tab:example}{Running the same decimal target at two coordinate precisions. Distances are Euclidean differences between forward kinematics and the indicated target, in link lengths.}
+\vspace{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& \(w=10,\ F=7\) & \(w=11,\ F=8\)\\
+\midrule
+Integer coordinates \((X,Y,Z)\) & \((-49,118,256)\) & \((-98,237,512)\)\\
+Pitch vector \((U,V)\) & \((-59,32768)\) & \((237,131072)\)\\
+Yaw word and angle & \texttt{01010}\quad \(112.5\degmark\) & \texttt{01001}\quad \(101.25\degmark\)\\
+Pitch word and angle & \texttt{01000}\quad \(90\degmark\) & \texttt{00111}\quad \(78.75\degmark\)\\
+Distance to requested \(q\) & \(0.00002633\) & \(0.290432\)\\
+Distance to encoded \(\hat q\) & \(0.00200868\) & \(0.288884\)\\
+\bottomrule
+\end{tabular}
+\end{plate}
+At \(F=7\), quadrant \(01\) gives \((a,b)=(118,49)\). The diagonal yields \(b_2=0\). The next comparison gives \(128\cdot49=6272\ge6254=53\cdot118\), so \(b_3=1\). The local prefix \(01\) selects \(64\cdot49<43\cdot118\), hence \(b_4=0\). At \(F=8\), the decisive comparison becomes \(128\cdot98=12544<12561=53\cdot237\). Pitch also crosses a boundary because \(U\) changes sign while \(V\) stays positive. Both angle words fall by one bin. A finer input grid can therefore increase the endpoint error for a particular target.
+
+
+\subsection{Endpoint accuracy across reachable poses}
+To test the choice of angle within a reported sector, we generated targets by FK at every pair of yaw and pitch angles drawn from \(\{2\pi(j+1/2)/160:j=0,\ldots,159\}\). The resulting 25,600 poses sample five offsets inside every nominal bin of each joint, including the center. All poses have equal weight in \emph{joint-angle} space. We encoded the target coordinates at \(F=7\) and \(F=8\) with \(w=F+3\), then ran the gate sequence for \(k=5,P=7,p=0\) on each input. The batch simulator checked input preservation and scratch cleanup.
+
+We decoded each pair of measured prefixes twice. For a prefix integer \(f\) and bin width \(\Delta=2\pi/2^k\), the native readout gives \(f\Delta\). The proposed midpoint readout gives \((f+1/2)\Delta\) by adding a fixed classical offset. For each decoder we evaluated the reconstructed tip \(q_i^{\mathrm{FK}}\) by Eq.~\eqref{eq:fk} and measured its Euclidean residual \(e_i=\|q_i^{\mathrm{FK}}-q_i\|_2\) against the original, unrounded target.
+\begin{plate}
+\tabcap{tab:decode}{Endpoint residuals over all 25,600 generated poses, in link lengths. RMS is \(\sqrt{\sum_i e_i^2/25{,}600}\). Each row compares the same circuit output words under two decoding rules.}
+\vspace{3pt}
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+& \multicolumn{2}{c}{Lower edge} & \multicolumn{2}{c}{Midpoint}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\(F\) & RMS & Maximum & RMS & Maximum\\
+\midrule
+7 & 0.178064 & 0.393401 & 0.087790 & 0.175399\\
+8 & 0.178063 & 0.393401 & 0.087781 & 0.175399\\
+\bottomrule
+\end{tabular}
+\end{plate}
+The midpoint reduced RMS error by about 51\% at both coordinate precisions. The grid samples bin interiors and excludes exact boundaries. On the decimal target of Table~\ref{tab:example}, midpoint decoding \emph{increased} the \(F=7\) residual from \(0.00002633\) to \(0.135355\) link lengths and reduced the \(F=8\) residual from \(0.290432\) to \(0.142134\). The decoder with the lower RMS on this grid can therefore lose an accurate individual pose.
+
+\subsection{Logical resources}
+\begin{plate}
+\tabcap{tab:costs}{Logical Qiskit circuits for a prepared target, with \(P=7,\ p=0\). Depth includes preparation and terminal measurements. CNOT and Toffoli counts refer to the undecomposed circuit.}
+\vspace{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Target & \(w\) & \(F\) & \(k\) & Qubits & Toffolis & CNOTs & Depth\\
+\midrule
+\((0,1,2)\) & 3 & 0 & 2 & 33 & 272 & 416 & 495\\
+\((0,1,2)\) & 4 & 1 & 4 & 82 & 1,104 & 2,076 & 2,285\\
+Decimal \(q\) (Table~\ref{tab:example}) & 10 & 7 & 5 & 174 & 5,334 & 10,212 & 10,965\\
+Decimal \(q\) (Table~\ref{tab:example}) & 11 & 8 & 5 & 189 & 6,010 & 11,446 & 12,266\\
+\bottomrule
+\end{tabular}
+\end{plate}
+
+In Table~\ref{tab:costs}, the visible registers occupy \(3w+2(k+p)\) qubits. For the 174-qubit instance, 40 wires hold input or output data and 134 support arithmetic and scratch. Increasing \(F\) from seven to eight while keeping five decided bits raised the qubit count by 15 and the Toffoli count by 676. Both increases occurred in the case where lower-edge decoding worsened the endpoint residual.
+
+\section{Further discussion}
+\subsection{Precision choices and error mitigation}
+\textbf{Coordinate rounding.} For an in-range target \(q\), the decoded coordinate \(\hat q\) satisfies \(\|\hat q-q\|_2\le\eta_F=\sqrt{3}/(2D)\). Given a spatial rounding budget \(\tau_{\rm in}\), choose \(F\) so that \(\eta_F\le\tau_{\rm in}\), while retaining the required signed range. Near a cut, propagate coordinate intervals through \(U,V\), the quadrant sign tests and the ray determinants \(Cb-Sa\). If a test can change sign or cross an axis, flag the ambiguity or retain both possible sectors. If higher-precision coordinates are available, recompute those cases from the original input. Padding an already rounded word cannot recover the missing information.
+
+\textbf{Rational dividing rays.} The folded slope has rounding error at most \(2^{-P-1}\), and the derivative of \(\arctan\) has magnitude at most one. Each synthesized ray therefore moves by at most \(\varepsilon_P=2^{-P-1}\) radians, up to numerical rounding during synthesis. At \(k=5,P=7\) the largest displacement is \(0.198543\degmark\). A practical choice is to allocate a boundary error budget, synthesize the rays at increasing \(P\), and check both the maximum angular displacement and strict ordering before building the circuit. Axes and diagonals are exact at every supported precision. Larger coefficients can require wider products and more additions.
+
+\textbf{Resolution within a sector.} For a nonzero encoded direction, a lower-edge readout can differ from its direction by at most \(\Delta+\varepsilon_P\) in circular distance. Midpoint decoding tightens that bound to \(\Delta/2+\varepsilon_P\), because each implemented boundary lies within \(\varepsilon_P\) of its nominal position. This is an angular bound for the encoded vector. Table~\ref{tab:decode} measures the resulting Cartesian errors against the original targets. For two reachable poses, the yaw and pitch derivatives of Eq.~\eqref{eq:fk} are orthogonal and have norms \(r\le2\) and 1. Integration along a straight path in joint angles gives the endpoint bound \(\sqrt{4(\delta\alpha)^2+(\delta\beta)^2}\) for wrapped angular differences. For a controller that accepts midpoint commands, the fixed offset costs no additional comparisons. If it requires a finer sector decision, compute another prefix bit and budget for its new cuts. A free suffix samples positions in the existing bin without testing them against the target.
+
+\clearpage
+\textbf{Infeasibility and a folded arm.} With \(r=\sqrt{x^2+y^2}\) and \(s=z-1\), the exact distance to the arm's surface is the distance to the unit circle in its radial section,
+\begin{equation}
+ d_{\mathrm{surf}}(q)=\left|\sqrt{(r-1)^2+s^2}-1\right|.
+ \label{eq:dist}
+\end{equation}
+At \((1,1,1)\) the pitch vector vanishes and the circuit assigns pitch zero, although \(d_{\rm surf}=2-\sqrt{2}\). If an endpoint tolerance \(\tau\) is specified, \(d_{\rm surf}(\hat q)>\tau+\eta_F\) excludes the whole rounding cell from that tolerance. A host controller can reject the request or, if approximate tracking is acceptable, project radially from \((1,0)\) to the nearest circle point in the \((r,s)\) plane. At the circle center every pitch is equally close. In either case the returned angles can be checked by FK against the requested position. A coherent implementation could write a tolerance flag for the squared FK residual, at an additional arithmetic cost.
+
+Near the folded pose, a tiny horizontal displacement can change yaw substantially. At fixed pitch a yaw change of \(\delta\alpha\) moves the tip by \(2r|\sin(\delta\alpha/2)|\). A trajectory controller could preserve the preceding yaw when that displacement fits its remaining tolerance. At the reachable folded point \((0,0,1)\) the zero-yaw convention gives an exact endpoint. A preferred joint trajectory requires a separate continuity criterion.
+
+\subsection{Computational scope and next experiments}
+For a known, reachable target, a CPU can use \(\alpha=\operatorname{atan2}(y,x)\) and \(\beta=\operatorname{atan2}(s,r-1)\), wrapping both angles modulo \(2\pi\) and applying the folded-pose convention. This gives a direct baseline for endpoint error. The reversible construction is relevant when a later operation needs each target coherently paired with its joint words. For example, a subsequent circuit could mark a pitch interval and run the inverse calculation backwards to erase the joint registers. The application would have to justify the cost of coherent input preparation, marking and readout.
+
+For \(k\ge3\), the explicit decision tree emits \(2^{k-2}-1\) first-quadrant comparisons per joint. A classical evaluator follows one path using \(k-2\) comparisons after quadrant selection. A useful scaling experiment would compare the unrolled tree against a reversible implementation of the CORDIC vectoring recurrence~\cite{volder} at matched endpoint tolerances. 
+
+The present results use ideal gates. The two-bit quadrant circuit is a candidate for a first device test. One could prepare superposed coordinate words, measure coordinates and quadrant bits, and compare the observed conditional error to the ideal value of zero. Preparing known quadrants could estimate readout errors. Mapping the busiest pairs of qubits to directly connected device qubits could reduce routing overhead. The effects of both changes would need to be measured. A higher-degree-of-freedom arm would also require new inverse relations or a method that keeps alternative joint configurations correlated.
+
+\section{Conclusion}
+\IK{} evaluates position-only inverse kinematics for a two-joint spatial arm with reversible integer arithmetic. The exhaustive four-bit coordinate test establishes agreement with the specified rational sectors. The endpoint experiments expose a second criterion for using those sectors as robot commands. Midpoint decoding roughly halved RMS error on the tested joint grid at a fixed gate count, while a pose close to a bin edge favored lower-edge decoding. A position tolerance, a reachable-workspace check and a stated decoding rule therefore belong alongside the logical circuit specification. The results establish a coherent circuit construction and quantify its finite-precision behavior for this arm. A runtime advantage on hardware remains an open question.
+
+\clearpage
+\section*{Data and code availability}
+The integer grids, decimal target and reachable test poses are specified in Section~3. In the accompanying QMLR source tree, the \texttt{sector\_ik} package contains the gate generators, its \texttt{examples} directory contains the OpenQASM exports, and the \texttt{report} directory contains the decoder experiment. From the QMLR root, the following commands reproduce the regression suite, the two precision settings of Table~\ref{tab:example} and the joint-angle grid of Table~\ref{tab:decode}.
+
+{\footnotesize
+\begin{verbatim}
+python -m unittest -v sector_ik.test_sector_ik
+python -m sector_ik target --target -.3827 .9239 2 --fraction-bits 7 --prefix-bits 5
+python -m sector_ik target --target -.3827 .9239 2 --fraction-bits 8 --prefix-bits 5
+python -m sector_ik.report.decoder_experiment
+\end{verbatim}
+}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{lynch} K.~M. Lynch and F.~C. Park, \emph{Modern Robotics: Mechanics, Planning, and Control}, Cambridge University Press, 2017, chs.~4 and~6.
+\bibitem{burger} B.~Burger \emph{et al.}, A mobile robotic chemist, \emph{Nature}, 2020, \textbf{583}, 237--241. DOI 10.1038/s41586-020-2442-2.
+\bibitem{fabrik} A.~Aristidou and J.~Lasenby, FABRIK: A fast, iterative solver for the inverse kinematics problem, \emph{Graphical Models}, 2011, \textbf{73}, 243--260. DOI 10.1016/j.gmod.2011.05.003.
+\bibitem{otani} T.~Otani, A.~Takanishi, N.~Hara, Y.~Takita and K.~Kimura, Quantum computation for robot posture optimization, \emph{Scientific Reports}, 2025, \textbf{15}, 28508. DOI 10.1038/s41598-025-12109-0.
+\bibitem{bennett} C.~H. Bennett, Logical reversibility of computation, \emph{IBM Journal of Research and Development}, 1973, \textbf{17}, 525--532. DOI 10.1147/rd.176.0525.
+\bibitem{cuccaro} S.~A. Cuccaro, T.~G. Draper, S.~A. Kutin and D.~P. Moulton, A new quantum ripple-carry addition circuit, 2004, arXiv:quant-ph/0410184.
+\bibitem{volder} J.~E. Volder, The CORDIC trigonometric computing technique, \emph{IRE Transactions on Electronic Computers}, 1959, \textbf{EC-8}, 330--334. DOI 10.1109/TEC.1959.5222693.
+\end{thebibliography}
+\endgroup
+\end{document}
