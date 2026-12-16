@@ -19,7 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 import webbrowser
 
-from serve import RobotRenderer, SimulationState, TorusHTTPServer, TorusRequestHandler
+from serve import RobotRenderer, SimulationHub, TorusHTTPServer, TorusRequestHandler
 
 
 SPHERE = Path(__file__).resolve().parent
@@ -179,7 +179,7 @@ class DemoRun:
 
 
 class DemoCoordinator:
-    """Keep one local child process and its torus session synchronized."""
+    """Keep each local child process with its own viewer session."""
 
     def __init__(self, simulation, python, visualization_url):
         self.simulation = simulation
@@ -189,15 +189,14 @@ class DemoCoordinator:
         self.lock = Lock()
         self.logs = TemporaryDirectory(prefix='quikr-presentation-')
         self.runs = {}
-        self.active = None
         self.closed = False
 
     def _observe(self, run):
         """Synchronize status and retain the last progress frame under lock."""
         if run is None or run.state != 'running':
             return
-        snapshot = self.simulation.snapshot()
-        matches = snapshot['sessionId'] == run.session_id
+        snapshot = self.simulation.snapshot(run.session_id)
+        matches = snapshot is not None
         if matches:
             run.progress = snapshot['progress']
             if snapshot['status'] == 'cancelled':
@@ -230,11 +229,8 @@ class DemoCoordinator:
 
     def start(self, parameters):
         with self.lock:
-            self._observe(self.active)
             if self.closed:
                 raise RunConflict('The presentation server is shutting down.')
-            if self.active and self.active.process.poll() is None:
-                raise RunConflict('A live demonstration is already running. Stop it or finish its playback first.')
             session = self.simulation.start(parameters.pause_after_step)
             session_id = session['sessionId']
             identifier = uuid4().hex
@@ -244,31 +240,27 @@ class DemoCoordinator:
                     process = subprocess.Popen(
                         parameters.argv(self.python, self.visualization_url),
                         cwd=REPOSITORY, stdin=subprocess.DEVNULL, stdout=output,
-                        stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'},
+                        stderr=subprocess.STDOUT, env={**os.environ, 'PYTHONIOENCODING': 'utf-8',
+                                                       'QMLR_VISUALIZATION_SESSION_ID': session_id},
                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
                     )
             except OSError:
                 self.simulation.cancel(session_id)
                 raise
-            run = self.active = DemoRun(identifier, session_id, parameters, log, process)
+            run = DemoRun(identifier, session_id, parameters, log, process)
             self.runs[identifier] = run
             if len(self.runs) > 8:
-                oldest = self.runs.pop(next(iter(self.runs)))
-                oldest.log.unlink(missing_ok=True)
+                for old_id, old_run in list(self.runs.items()):
+                    if old_id != identifier and old_run.state != 'running':
+                        self.runs.pop(old_id)
+                        old_run.log.unlink(missing_ok=True)
+                        break
             Thread(target=self._wait, args=(run,), daemon=True, name='quikr-demo-wait').start()
             return run.public()
 
-    def manual_start(self, start_existing):
-        """Do not let the standalone viewer interrupt a presentation run."""
-        with self.lock:
-            self._observe(self.active)
-            if self.active and self.active.process.poll() is None:
-                raise RunConflict('The presentation has an active simulation.')
-            start_existing()
-
     def status(self, identifier=None):
         with self.lock:
-            run = self.active if identifier is None else self.runs.get(identifier)
+            run = (self.runs[next(reversed(self.runs))] if self.runs else None) if identifier is None else self.runs.get(identifier)
             self._observe(run)
             return run.public() if run is not None else None
 
@@ -285,16 +277,18 @@ class DemoCoordinator:
     def close(self):
         with self.lock:
             self.closed = True
-            active = self.active
-            self._observe(active)
-            if active and active.state == 'running':
-                self._stop(active)
-        if active and active.process.poll() is None:
-            try:
-                active.process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                active.process.kill()
-                active.process.wait()
+            active = list(self.runs.values())
+            for run in active:
+                self._observe(run)
+                if run.state == 'running':
+                    self._stop(run)
+        for run in active:
+            if run.process.poll() is None:
+                try:
+                    run.process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    run.process.kill()
+                    run.process.wait()
         self.logs.cleanup()
 
 
@@ -363,12 +357,6 @@ class PresentationHandler(TorusRequestHandler):
     def do_POST(self):
         path = urlsplit(self.path).path
         demos = self.server.demos
-        if path == '/api/simulation/start':
-            try:
-                demos.manual_start(super().do_POST)
-            except RunConflict as error:
-                self.send_json(409, {'error': str(error)})
-            return
         if path not in ('/api/presentation/run', '/api/presentation/cancel'):
             super().do_POST()
             return
@@ -421,7 +409,7 @@ class PresentationHTTPServer(TorusHTTPServer):
 
 
 def create_server(port=0, solver_python=None):
-    simulation = SimulationState()
+    simulation = SimulationHub()
     renderer = RobotRenderer()
     handler = partial(PresentationHandler, directory=str(SPHERE),
                       simulation=simulation, robot_renderer=renderer)

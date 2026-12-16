@@ -664,6 +664,10 @@ function createTorus() {
   };
   const watchSimulation = async (presentationSession = null) => {
     if (waitingForSimulation) return;
+    const previousSessionId = activeSessionId;
+    if (previousSessionId && !lastSimulationState?.progress?.completed) {
+      requestSimulation('/api/simulation/cancel', { method: 'POST', body: { sessionId: previousSessionId } }).catch(() => {});
+    }
     simulationController?.abort();
     const controller = new AbortController();
     simulationController = controller;
@@ -676,7 +680,7 @@ function createTorus() {
     setSimulationStatus(presentationSession ? 'Connecting to the presentation run…' : 'Starting simulation…', 'waiting');
     try {
       const started = presentationSession
-        ? await requestSimulation('/api/simulation', { signal: controller.signal })
+        ? await requestSimulation(`/api/simulation?sessionId=${encodeURIComponent(presentationSession)}`, { signal: controller.signal })
         : await requestSimulation('/api/simulation/start', { method: 'POST', body: { pauseAfterStep: pauseAfterStep.checked }, signal: controller.signal });
       if (controller.signal.aborted) return;
       if (presentationSession && started.sessionId !== presentationSession) {
@@ -696,7 +700,7 @@ function createTorus() {
         // A control reply can arrive before an older in-flight polling reply.
         if (lastSimulationState?.sessionId === state.sessionId && state.revision < lastSimulationState.revision) {
           await pausePolling(controller.signal);
-          state = await requestSimulation('/api/simulation', { signal: controller.signal });
+          state = await requestSimulation(`/api/simulation?sessionId=${encodeURIComponent(activeSessionId)}`, { signal: controller.signal });
           continue;
         }
         if (state.status === 'ready') {
@@ -715,7 +719,7 @@ function createTorus() {
         if (state.status === 'waiting') applyPlaybackState(state);
         if (!['waiting', 'ready'].includes(state.status)) throw new Error('The server is no longer waiting. Start a new simulation.');
         await pausePolling(controller.signal);
-        state = await requestSimulation('/api/simulation', { signal: controller.signal });
+        state = await requestSimulation(`/api/simulation?sessionId=${encodeURIComponent(activeSessionId)}`, { signal: controller.signal });
       }
     } catch (cause) {
       if (simulationController === controller) {

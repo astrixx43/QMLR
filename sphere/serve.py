@@ -2,6 +2,7 @@
 
 import argparse
 from copy import deepcopy
+from collections import OrderedDict
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -171,6 +172,83 @@ class SimulationState:
                 self._paused_step = None
             self._revision += 1
             return self._snapshot()
+
+
+class SimulationHub:
+    """Keep each browser's simulation, controls, and pose history separate."""
+
+    max_sessions = 64
+
+    def __init__(self):
+        self._lock = Lock()
+        self._sessions = OrderedDict()
+        self._idle = SimulationState()
+
+    def start(self, pause_after_step=False):
+        with self._lock:
+            if len(self._sessions) >= self.max_sessions:
+                for identifier, session in list(self._sessions.items()):
+                    state = session.snapshot()
+                    if state['status'] == 'cancelled' or (state['progress'] and state['progress']['completed']):
+                        del self._sessions[identifier]
+                        if len(self._sessions) < self.max_sessions:
+                            break
+            if len(self._sessions) >= self.max_sessions:
+                raise ValueError('Too many active simulations. Finish or cancel a run before starting another.')
+            session = SimulationState()
+            state = session.start(pause_after_step)
+            self._sessions[state['sessionId']] = session
+            return state
+
+    def snapshot(self, session_id=None):
+        with self._lock:
+            if session_id is not None:
+                session = self._sessions.get(session_id)
+                return session.snapshot() if session is not None else None
+            # Legacy producers discover the oldest waiting page. Browser
+            # polling always supplies its own sessionId.
+            for session in self._sessions.values():
+                state = session.snapshot()
+                if state['status'] == 'waiting':
+                    return state
+            return self._sessions[next(reversed(self._sessions))].snapshot() if self._sessions else self._idle.snapshot()
+
+    def submit(self, parameters, session_id=None):
+        with self._lock:
+            if session_id is not None:
+                session = self._sessions.get(session_id)
+                return session.submit(parameters, session_id) if session is not None else None
+            # An unscoped initial POST atomically claims one waiting page.
+            for session in self._sessions.values():
+                state = session.snapshot()
+                if state['status'] == 'waiting':
+                    return session.submit(parameters, state['sessionId'])
+            return None
+
+    def submit_points(self, points, session_id=None, progress=None):
+        with self._lock:
+            if session_id is None:
+                ready = [session for session in self._sessions.values()
+                         if session.snapshot()['status'] == 'ready']
+                session = ready[0] if len(ready) == 1 else None
+            else:
+                session = self._sessions.get(session_id)
+            return session.submit_points(points, session_id, progress) if session is not None else None
+
+    def robot_pose(self, session_id, pose_id, candidate=None):
+        with self._lock:
+            session = self._sessions.get(session_id)
+            return session.robot_pose(session_id, pose_id, candidate) if session is not None else None
+
+    def cancel(self, session_id):
+        with self._lock:
+            session = self._sessions.get(session_id)
+            return session.cancel(session_id) if session is not None else None
+
+    def control(self, session_id, action, step=None):
+        with self._lock:
+            session = self._sessions.get(session_id)
+            return session.control(session_id, action, step) if session is not None else None
 
 
 def validate_parameters(payload):
@@ -372,7 +450,16 @@ class TorusRequestHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == '/api/simulation':
-            self.send_json(200, self.simulation.snapshot())
+            query = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            if set(query) - {'sessionId'} or len(query.get('sessionId', [])) > 1 or ('sessionId' in query and not query['sessionId'][0]):
+                self.send_json(400, {'error': 'Use one nonempty sessionId to read a specific simulation.'})
+                return
+            session_id = query.get('sessionId', [None])[0]
+            state = self.simulation.snapshot(session_id)
+            if state is None:
+                self.send_json(404, {'error': 'This simulation session is unavailable.'})
+            else:
+                self.send_json(200, state)
         elif path == '/api/robot/frame':
             self.send_robot_frame()
         elif path == '/api/robot/demo-frame':
@@ -398,7 +485,7 @@ class TorusRequestHandler(SimpleHTTPRequestHandler):
             return
         pose = self.simulation.robot_pose(session_id, pose_id, candidate)
         if pose is None:
-            self.send_json(409, {'error': 'This arm pose is no longer in the active simulation.'})
+            self.send_json(409, {'error': 'This arm pose is unavailable in the requested simulation session.'})
             return
         if pose.get('empty'):
             self.send_json(404, {'error': 'This step contains no measurable arm pose.'})
@@ -454,7 +541,7 @@ class TorusRequestHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         try:
             self.wfile.write(png)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass  # A new run or closed panel can abort an in-flight frame.
 
     def read_body(self, required, limit):
@@ -550,7 +637,7 @@ class TorusHTTPServer(ThreadingHTTPServer):
 def create_server(port=0, root=None, robot_renderer=None):
     root = Path(root) if root is not None else Path(__file__).resolve().parent
     renderer = RobotRenderer() if robot_renderer is None else robot_renderer
-    handler = partial(TorusRequestHandler, directory=str(root), simulation=SimulationState(),
+    handler = partial(TorusRequestHandler, directory=str(root), simulation=SimulationHub(),
                       robot_renderer=renderer)
     server = TorusHTTPServer(('127.0.0.1', port), handler)
     server.robot_renderer = renderer

@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import time
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 
@@ -49,7 +51,7 @@ def reference_angles(target, supplied_degrees=None):
 class WebVisualizer:
     def __init__(self, angle_bits, target, *, server_url="http://127.0.0.1:12783/",
                  delay=1.0, timeout=30.0, initial_angles_degrees=None,
-                 n_joints=2, robot_model=None):
+                 n_joints=2, robot_model=None, session_id=None):
         if type(angle_bits) is not int or not 1 <= angle_bits <= 6:
             raise VisualizationError("The webpage supports 1 through 6 bits per joint")
         if not math.isfinite(delay) or delay < 0:
@@ -81,6 +83,7 @@ class WebVisualizer:
                 self.initial_angles = (0.0,) * n_joints
         self.server_url = server_url.rstrip("/")
         self.delay, self.timeout = delay, timeout
+        self.requested_session_id = session_id or os.environ.get('QMLR_VISUALIZATION_SESSION_ID')
         self.session_id = None
         self.frames = []
         self._last_sent = None
@@ -88,6 +91,8 @@ class WebVisualizer:
         self._manual_wait_seconds = 0.0
 
     def _request(self, path, payload=None, timeout=None):
+        if payload is None and path == '/api/simulation' and self.session_id:
+            path += '?sessionId=' + quote(self.session_id, safe='')
         data = None if payload is None else json.dumps(
             payload, allow_nan=False, separators=(",", ":")).encode("utf-8")
         request = Request(self.server_url + path, data=data,
@@ -117,7 +122,7 @@ class WebVisualizer:
         return payload
 
     def begin(self):
-        """Join a waiting browser session without resetting another run."""
+        """Join one waiting browser session without changing any other run."""
         print(f"Web visualization: waiting for Start Simulation at {self.server_url}/")
         deadline = time.monotonic() + self.timeout
         while True:
@@ -125,18 +130,29 @@ class WebVisualizer:
             if remaining <= 0:
                 raise VisualizationError("Timed out waiting for the webpage. Click Start Simulation, "
                                          "then run again or increase --visualization-timeout.")
-            state = self._request("/api/simulation", timeout=min(10.0, remaining))
+            waiting_path = ('/api/simulation?sessionId=' + quote(self.requested_session_id, safe='')
+                            if self.requested_session_id else '/api/simulation')
+            state = self._request(waiting_path, timeout=min(10.0, remaining))
             if state.get("status") == "waiting" and state.get("sessionId"):
-                self.session_id = state["sessionId"]
+                candidate = state['sessionId']
+                try:
+                    state = self._request('/api/simulation', {
+                        'sessionId': candidate, **self.initial_payload(),
+                    })
+                except VisualizationError as error:
+                    # Another producer may have claimed the same waiting
+                    # page after our GET. Try the next waiting page.
+                    if (not self.requested_session_id and isinstance(error.__cause__, HTTPError)
+                            and error.__cause__.code == 409):
+                        continue
+                    raise
+                self.session_id = candidate
+                if state.get('sessionId') != candidate:
+                    raise VisualizationError('The webpage session changed while sending initial data')
+                self._accept_state(state)
                 break
             time.sleep(min(0.25, remaining))
         theta, phi = self.initial_angles[:2]
-        state = self._request("/api/simulation", {
-            "sessionId": self.session_id, **self.initial_payload(),
-        })
-        if state.get("sessionId") != self.session_id:
-            raise VisualizationError("The webpage session changed while sending initial data")
-        self._accept_state(state)
         self._last_sent = time.monotonic()
         print(f"Initial data sent: NUM_BITS={self.angle_bits}, "
               f"THETA={math.degrees(theta):.2f} deg, PHI={math.degrees(phi):.2f} deg")

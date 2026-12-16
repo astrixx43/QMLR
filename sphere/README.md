@@ -29,6 +29,9 @@ advance one stage. **Skip to end** finishes the remaining stages without
 pauses. **Stop run** cancels the active Python simulation. **Replay recording**
 plays the original two-joint example with its recorded parameters.
 
+The two demo slides keep independent simulation sessions. A paused NG-QuIK
+run stays available while QuIKR runs on its own slide.
+
 The launcher finds an available loopback port. From a terminal at the project
 root, the equivalent command is:
 
@@ -96,7 +99,7 @@ NumPy and Qiskit installed, pass `--solver-python` and its executable path.
   A new Grover step returns to the most likely pose. The readout keeps the
   original unconditional probability; browsing never changes the simulation.
   For spatial runs and planar runs with more than two joints, this panel
-  smoothly expands below the page controls. Spatial unit arms use base yaw
+  fills the viewer behind the header controls. Spatial unit arms use base yaw
   followed by pitch joints; planar chains use relative joint angles. A
   two-joint planar run restores the movable/resizable panel and torus.
 - **Keyboard:** focus the torus using Tab, then use arrows to orbit, `+` / `-`
@@ -401,14 +404,20 @@ bound to its default `127.0.0.1` address for local program communication.
 The server accepts one initial result per Start Simulation, then any number of
 replacement point sets. Invalid initial input returns HTTP 400 and leaves it
 waiting; sending initial input before Start or twice returns 409. There is one
-active simulation per server. Starting in another tab replaces
-the earlier session, and the earlier tab reports this instead of using its
-result. For explicit routing, read `GET /api/simulation` and include its
-`sessionId` in your result POST.
+simulation per browser Start, and up to 64 sessions can coexist on the server.
+Each window polls its own `sessionId`; another window can start, pause, finish,
+or stop without replacing that session. Two independently launched solvers
+claim waiting windows in Start order. For explicit routing, read
+`GET /api/simulation` to find the oldest waiting window and include its
+`sessionId` in the initial result POST.
 
-Browser endpoints: `POST /api/simulation/start` starts waiting,
-`GET /api/simulation` reports the current state, and
+Browser endpoints: `POST /api/simulation/start` starts a new wait,
+`GET /api/simulation?sessionId=...` reports that window's state, and
 `POST /api/simulation/cancel` with `{"sessionId":"..."}` cancels a wait or run.
+An unscoped `GET /api/simulation` is retained for producer discovery; it
+returns the oldest waiting session when one exists. An unscoped initial POST
+claims one waiting session atomically. Include `sessionId` in all later point
+updates so they cannot be confused with another run.
 
 `POST /api/simulation/start` optionally accepts
 `{"pauseAfterStep":true}`; omitted input keeps automatic playback. State
@@ -422,7 +431,7 @@ snapshots include `playback` with `pauseAfterStep`, `waitingForContinue`,
 `next` releases the matching paused step once and does not queue credits for
 future steps. `skip` disables waits and display pacing for the rest of the
 run. `pause` and `resume` change the current playback mode. Every control
-requires the active `sessionId`; stale sessions or stale Next-step requests
+requires that run's `sessionId`; unavailable sessions or stale Next-step requests
 return HTTP 409. These controls are honored by the IK bridge; legacy senders
 must also read `playback` and wait if they want manual step control.
 
@@ -454,10 +463,10 @@ array clears the measurable-state dots while retaining the target. Invalid point
 current selection unchanged. Point sets before initial input, or with a stale
 `sessionId`, return HTTP 409.
 
-Use the `sessionId` returned by the initial POST so another browser's new
-simulation cannot receive your updates. `GET /api/simulation` includes the
+Use the `sessionId` returned by the initial POST so another browser cannot
+receive your updates. `GET /api/simulation?sessionId=...` includes that run's
 current `points` (`null` before the first selection) and an increasing
-`revision`. The browser polls for updates while that simulation is active.
+`revision`. The browser polls its own session while the simulation is active.
 
 For legacy point sets without probabilities, opacity rises as fewer dots
 remain and reaches full opacity for a single dot. The initial complete bit

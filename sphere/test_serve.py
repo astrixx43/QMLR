@@ -62,7 +62,8 @@ class SimulationApiTests(unittest.TestCase):
         self.assertEqual(self.request('POST', '/api/simulation', payload)[0], 409)
         restarted = self.start()
         self.assertNotEqual(restarted['sessionId'], ready['sessionId'])
-        self.assertGreater(restarted['revision'], ready['revision'])
+        self.assertEqual(restarted['revision'], 1)
+        self.assertEqual(self.request('GET', f"/api/simulation?sessionId={ready['sessionId']}")[1], ready)
 
     def test_invalid_parameters_leave_the_server_waiting(self):
         self.start()
@@ -107,6 +108,38 @@ class SimulationApiTests(unittest.TestCase):
         self.assertEqual(statuses.count(200), 1)
         self.assertEqual(statuses.count(409), 5)
 
+    def test_two_windows_keep_independent_results_and_controls(self):
+        first = self.start()['sessionId']
+        second = self.start()['sessionId']
+        one = {'numBits': 2, 'theta': 0, 'phi': 0, 'sessionId': first}
+        two = {'numBits': 3, 'theta': math.pi / 2, 'phi': 0, 'sessionId': second}
+        self.assertEqual(self.request('POST', '/api/simulation', two)[0], 200)
+        self.assertEqual(self.request('POST', '/api/simulation', one)[0], 200)
+        first_frame = self.request('POST', '/api/simulation/points', {
+            'sessionId': first, 'points': [{'theta': 0, 'phi': 0, 'probability': 1}]})[1]
+        second_frame = self.request('POST', '/api/simulation/points', {
+            'sessionId': second, 'points': [{'theta': math.pi / 2, 'phi': 0, 'probability': 1}]})[1]
+        self.assertEqual(self.request('GET', f'/api/simulation?sessionId={first}')[1], first_frame)
+        self.assertEqual(self.request('GET', f'/api/simulation?sessionId={second}')[1], second_frame)
+        self.assertEqual(self.request('POST', '/api/simulation/points', {'points': []})[0], 409)
+        self.assertEqual(self.request('POST', '/api/simulation/control', {
+            'sessionId': first, 'action': 'skip'})[1]['playback']['skipToEnd'], True)
+        self.assertFalse(self.request('GET', f'/api/simulation?sessionId={second}')[1]['playback']['skipToEnd'])
+        self.assertEqual(self.request('POST', '/api/simulation/cancel', {'sessionId': first})[1]['status'], 'cancelled')
+        self.assertEqual(self.request('GET', f'/api/simulation?sessionId={second}')[1]['status'], 'ready')
+        self.assertEqual(self.request('GET', '/api/simulation?sessionId=missing')[0], 404)
+
+    def test_two_unscoped_producers_claim_different_waiting_windows(self):
+        first, second = self.start()['sessionId'], self.start()['sessionId']
+        def send(phi):
+            return self.request('POST', '/api/simulation', {'numBits': 2, 'theta': 0, 'phi': phi})
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            results = list(executor.map(send, (0, math.pi / 2)))
+        self.assertEqual([status for status, _, _ in results], [200, 200])
+        self.assertEqual({state['sessionId'] for _, state, _ in results}, {first, second})
+        self.assertEqual(self.request('GET', f'/api/simulation?sessionId={first}')[1]['status'], 'ready')
+        self.assertEqual(self.request('GET', f'/api/simulation?sessionId={second}')[1]['status'], 'ready')
+
     def test_unknown_api_routes_do_not_fall_back_to_static_files(self):
         self.assertEqual(self.request('GET', '/api/missing')[0], 404)
         self.assertEqual(self.request('POST', '/api/missing')[0], 404)
@@ -120,7 +153,7 @@ class SimulationApiTests(unittest.TestCase):
         self.assertEqual(self.request('POST', '/api/simulation/cancel', payload)[1], cancelled)
         self.assertEqual(self.request('POST', '/api/simulation', {'numBits': 2, 'theta': 0, 'phi': 0})[0], 409)
         self.start()
-        self.assertEqual(self.request('POST', '/api/simulation/cancel', payload)[0], 409)
+        self.assertEqual(self.request('POST', '/api/simulation/cancel', payload)[1], cancelled)
         self.assertEqual(self.request('GET', '/api/simulation')[1]['status'], 'waiting')
 
     def test_optional_session_id_routes_result_and_completed_result_wins_cancel_race(self):

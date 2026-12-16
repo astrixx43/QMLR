@@ -35,10 +35,10 @@ test('expansion animates from the movable geometry and restores it before reatta
   const before = { ...h.panel.style };
   h.expanding.setExpanded(true);
   assert.equal(h.attributes.get('data-expanded'), 'true');
-  assert.equal(h.panel.style.top, '172px');
-  assert.equal(h.panel.style.width, '1152px');
+  assert.equal(h.panel.style.top, '16px');
+  assert.equal(h.panel.style.width, '1168px');
   assert.equal(h.animations[0].options.duration, 520);
-  assert.match(h.animations[0].frames[0].transform, /translate\(76px, 28px\) scale\(/);
+  assert.match(h.animations[0].frames[0].transform, /translate\(84px, 184px\) scale\(/);
   assert.deepEqual(h.counts(), { suspended: 1, resumed: 0 });
   h.expanding.setExpanded(false);
   assert.equal(h.animations[0].cancelled, true);
@@ -58,9 +58,9 @@ test('unchanged layout observations preserve the maximize animation and resized 
   h.parent.width = 900; h.parent.height = 650; h.header.bottom = 200;
   h.listeners.get('resize')();
   assert.equal(h.animations[0].cancelled, true);
-  assert.equal(h.panel.style.width, '852px');
-  assert.equal(h.panel.style.top, '172px');
-  assert.equal(h.panel.style.height, '454px');
+  assert.equal(h.panel.style.width, '868px');
+  assert.equal(h.panel.style.top, '16px');
+  assert.equal(h.panel.style.height, '618px');
   h.expanding.dispose();
 });
 

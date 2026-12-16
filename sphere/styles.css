@@ -153,7 +153,8 @@ button:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px 
 .robot-pose-browser output { color: #61586f; font-size: 11px; text-align: center; line-height: 1.4; }
 .pose-window-expanded .header, .pose-window-transitioning .header { z-index: 5; }
 .robot-arm-panel[data-expanded] { z-index: 3; border-radius: 22px; padding: 20px; overflow: hidden; }
-.robot-arm-panel[data-expanded] .robot-arm-handle { cursor: default; }
+.robot-arm-panel[data-expanded] .robot-arm-handle { cursor: default; height: 0; flex-basis: 0; }
+.robot-arm-panel[data-expanded] .robot-arm-handle > div { display: none; }
 .robot-arm-panel[data-expanded] .robot-arm-resize { display: none; }
 .robot-arm-panel[data-expanded] .robot-arm-body { min-height: 0; overflow: auto; }
 .robot-arm-panel[data-expanded] .robot-arm-viewport { flex: 1; min-height: 100px; aspect-ratio: auto; }
@@ -164,8 +165,9 @@ button:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px 
 .multi-joint-mode .actions[aria-label="View controls"], .multi-joint-mode .lattice-controls,
 .multi-joint-mode .footer, .multi-joint-mode .probability-legend, .multi-joint-mode .torus-option { display: none; }
 @media (min-width: 900px) {
-  .robot-arm-panel[data-expanded] .robot-arm-body { position: relative; padding-left: 69%; justify-content: center; }
-  .robot-arm-panel[data-expanded] .robot-arm-viewport { position: absolute; inset: 0 33% 0 0; margin: 0; min-height: 120px; }
+  .robot-arm-panel[data-expanded] .robot-arm-body { position: static; padding: clamp(180px, 34vh, 270px) 0 8px 69%; justify-content: center; }
+  .robot-arm-panel[data-expanded] .robot-arm-viewport { position: absolute; inset: 0 33% 0 0; margin: 0; min-height: 120px; border-radius: 22px 0 0 22px; }
+  .robot-arm-panel[data-expanded] .robot-arm-viewport img { object-fit: cover; }
   .robot-arm-panel[data-expanded] .robot-arm-readout { flex-direction: column; gap: 4px; }
 }
 .robot-tip-key { background: #16875b; }

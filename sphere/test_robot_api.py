@@ -5,8 +5,9 @@ import json
 import math
 from threading import Thread
 import unittest
+from unittest.mock import Mock
 
-from serve import create_server
+from serve import TorusRequestHandler, create_server
 
 
 class FakeRenderer:
@@ -23,6 +24,22 @@ class FakeRenderer:
 
     def close(self):
         self.closed = True
+
+
+class FrameDisconnectTests(unittest.TestCase):
+    def test_cancelled_preview_write_handles_windows_connection_abort(self):
+        handler = object.__new__(TorusRequestHandler)
+        handler.robot_renderer = FakeRenderer()
+        handler.send_response = Mock()
+        handler.send_header = Mock()
+        handler.end_headers = Mock()
+        handler.wfile = Mock()
+        handler.wfile.write.side_effect = ConnectionAbortedError(10053, 'Preview cancelled')
+
+        handler.render_robot_png({}, 15)
+
+        handler.send_response.assert_called_once_with(200)
+        handler.wfile.write.assert_called_once_with(b'\x89PNG\r\n\x1a\nexample')
 
 
 class RobotApiTests(unittest.TestCase):
@@ -79,16 +96,16 @@ class RobotApiTests(unittest.TestCase):
             self.assertTrue(image.startswith(b'\x89PNG'))
         self.assertEqual(len(self.renderer.calls), 3)
 
-    def test_stale_sessions_missing_poses_and_bad_frame_indices_do_not_render(self):
+    def test_frames_survive_another_window_starting(self):
         self.step(0)
         self.assertEqual(self.request('GET', self.frame_path(session='stale'))[0], 409)
         self.assertEqual(self.request('GET', self.frame_path(pose_id=100))[0], 409)
         for index in (-1, 16, 'invalid'):
             self.assertEqual(self.request('GET', self.frame_path(frame=index))[0], 400)
         self.assertEqual(self.renderer.calls, [])
-        self.request('POST', '/api/simulation/start')
-        self.assertEqual(self.request('GET', self.frame_path())[0], 409)
-        self.assertEqual(self.request('GET', '/api/simulation')[2]['robot']['poses'], [])
+        other = self.request('POST', '/api/simulation/start')[2]
+        self.assertEqual(self.request('GET', self.frame_path())[0], 200)
+        self.assertEqual(self.request('GET', f"/api/simulation?sessionId={other['sessionId']}")[2]['robot']['poses'], [])
 
     def test_render_failure_does_not_break_the_distribution_api(self):
         selected = self.step(0)
@@ -127,9 +144,9 @@ class RobotApiTests(unittest.TestCase):
         before = self.request('GET', '/api/simulation')[2]
         for changes in ({'shots': 0}, {'retainedShots': 33}, {'conditional': 1}, {'stageLabel': ''}, {'kind': 'grover'}):
             self.assertEqual(self.request('POST', '/api/simulation/points', {
-                'points': points, 'progress': {**progress, **changes}})[0], 400)
+                'sessionId': self.session, 'points': points, 'progress': {**progress, **changes}})[0], 400)
             self.assertEqual(self.request('GET', '/api/simulation')[2], before)
-        self.assertEqual(self.request('POST', '/api/simulation/points', {'points': points, 'progress': progress})[0], 200)
+        self.assertEqual(self.request('POST', '/api/simulation/points', {'sessionId': self.session, 'points': points, 'progress': progress})[0], 200)
         self.assertEqual(self.request('GET', self.frame_path())[0], 200)
         self.assertEqual(self.renderer.calls[0][0]['model'], 'sector_yaw_pitch')
         self.assertEqual(self.renderer.calls[0][0]['targetPosition'], [0, 1, 2])
@@ -146,7 +163,7 @@ class RobotApiTests(unittest.TestCase):
         for invalid in ('-1', '', 'nan'):
             self.assertEqual(self.request('GET', self.frame_path() + '&candidate=' + invalid)[0], 400)
         self.request('POST', '/api/simulation/start')
-        self.assertEqual(self.request('GET', self.frame_path() + '&candidate=1')[0], 409)
+        self.assertEqual(self.request('GET', self.frame_path() + '&candidate=1')[0], 200)
 
     def test_demo_candidates_are_resolved_only_from_trusted_bundled_recordings(self):
         before = self.request('GET', '/api/simulation')[2]
@@ -170,6 +187,7 @@ class RobotApiTests(unittest.TestCase):
         self.assertEqual(self.request('POST', '/api/simulation', initial)[0], 200)
         angles = [0, math.pi / 2, math.pi, 3 * math.pi / 2, 0, math.pi / 2, math.pi]
         posted = self.request('POST', '/api/simulation/points', {
+            'sessionId': self.session,
             'points': [{'angles': angles, 'probability': .7}, {'angles': [0] * 7, 'probability': .3}]})
         self.assertEqual(posted[0], 200)
         state = posted[2]
@@ -180,8 +198,9 @@ class RobotApiTests(unittest.TestCase):
         self.assertEqual(self.renderer.calls[-1][0]['angles'], angles)
         for invalid_angles in (angles[:-1], [0] * 6 + [math.nan], [0] * 6 + [.1]):
             self.assertEqual(self.request('POST', '/api/simulation/points', {
-                'points': [{'angles': invalid_angles, 'probability': .7}]})[0], 400)
+                'sessionId': self.session, 'points': [{'angles': invalid_angles, 'probability': .7}]})[0], 400)
         self.assertEqual(self.request('POST', '/api/simulation/points', {
+            'sessionId': self.session,
             'points': [{'angles': angles, 'probability': .7}, {'angles': [0] * 7, 'probability': .7}]})[0], 400)
         self.assertEqual(self.request('GET', '/api/simulation')[2], state)
 
@@ -200,6 +219,21 @@ class RobotApiTests(unittest.TestCase):
         self.assertEqual(self.request('GET', '/api/simulation')[2], before)
         self.assertEqual(self.request('GET', '/api/robot/default-frame?angles=0,0')[0], 400)
 
+    def test_overlapping_pose_ids_render_from_the_requested_session(self):
+        first = self.step(0)
+        other = self.request('POST', '/api/simulation/start')[2]['sessionId']
+        self.request('POST', '/api/simulation', {
+            'sessionId': other, 'numBits': 2, 'theta': 0, 'phi': 0})
+        second = self.request('POST', '/api/simulation/points', {
+            'sessionId': other, 'points': [{'theta': math.pi, 'phi': 0, 'probability': 1}]})[2]
+        self.assertEqual(first['robot']['poses'][0]['id'], 1)
+        self.assertEqual(second['robot']['poses'][0]['id'], 1)
+        self.assertEqual(self.request('GET', self.frame_path(session=self.session))[0], 200)
+        first_pose = self.renderer.calls[-1][0]
+        self.assertEqual(self.request('GET', self.frame_path(session=other))[0], 200)
+        second_pose = self.renderer.calls[-1][0]
+        self.assertNotEqual(first_pose['angles'], second_pose['angles'])
+
     def test_spatial_two_angle_input_retains_dimension_and_z_target(self):
         self.session = self.request('POST', '/api/simulation/start')[2]['sessionId']
         payload = {'numBits': 2, 'numJoints': 2, 'robotModel': 'spatial_chain',
@@ -211,7 +245,7 @@ class RobotApiTests(unittest.TestCase):
         self.assertEqual(response[2]['input']['theta'], 0)
         self.assertEqual(response[2]['input']['phi'], math.pi / 2)
         state = self.request('POST', '/api/simulation/points', {
-            'points': [{'angles': [0, math.pi / 2], 'probability': 1}]})[2]
+            'sessionId': self.session, 'points': [{'angles': [0, math.pi / 2], 'probability': 1}]})[2]
         self.assertEqual(state['robot']['poses'][0]['robotDimension'], 3)
         self.assertEqual(state['robot']['poses'][0]['targetPosition'], [1, 0, 1])
         self.assertEqual(self.request('GET', self.frame_path())[0], 200)

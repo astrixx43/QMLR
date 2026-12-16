@@ -1,5 +1,6 @@
 """Check real HTTP streaming and actual Grover-step measurement probabilities."""
 import importlib
+from concurrent.futures import ThreadPoolExecutor
 import math
 from pathlib import Path
 import sys
@@ -91,6 +92,21 @@ class VisualizationTests(unittest.TestCase):
         self.assertAlmostEqual(final['progress']['successProbability'], report['success_probability'])
         self.assertEqual(final['points'], v.frames[-1]['points'])
 
+    def test_two_producers_bind_different_pages_and_poll_their_own_results(self):
+        viewers = [WebVisualizer(2, (1, 1), server_url=self.url, delay=0, timeout=2)
+                   for _ in range(2)]
+        for viewer in viewers:
+            viewer._request('/api/simulation/start', {})
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            list(executor.map(lambda viewer: viewer.begin(), viewers))
+        self.assertNotEqual(viewers[0].session_id, viewers[1].session_id)
+        first, second = viewers
+        first.send_step(0, [1 / 16] * 16, 0, 0.125)
+        self.assertIsNone(second._request('/api/simulation')['points'])
+        second.send_step(0, [1 / 16] * 16, 0, 0.125)
+        self.assertEqual(first._request('/api/simulation')['sessionId'], first.session_id)
+        self.assertEqual(second._request('/api/simulation')['sessionId'], second.session_id)
+
     def test_both_gate_simulators_stream_once_and_preserve_results(self):
         for name in ('ik_cartesian_2r', 'ik_polar_2r'):
             with self.subTest(encoding=name):
@@ -128,11 +144,13 @@ class VisualizationTests(unittest.TestCase):
         self.assertEqual(len(v.frames[1]['points']), 4)
         self.assertAlmostEqual(sum(p['probability'] for p in v.frames[1]['points']), 1)
 
-    def test_session_replacement_is_rejected(self):
+    def test_starting_another_page_preserves_the_current_stream(self):
         v = self.visualizer()
-        v._request('/api/simulation/start', {})
-        with self.assertRaisesRegex(VisualizationError, 'session changed'):
-            v.send_step(0, [1/16]*16, 2, 1/8)
+        other = v._request('/api/simulation/start', {})
+        self.assertNotEqual(other['sessionId'], v.session_id)
+        v.send_step(0, [1/16]*16, 2, 1/8)
+        self.assertEqual(v._request('/api/simulation')['sessionId'], v.session_id)
+        self.assertIsNone(v._request('/api/simulation?sessionId=' + other['sessionId'])['points'])
 
     def test_disabled_visualization_performs_no_network_calls(self):
         with patch('web_visualization.urlopen', side_effect=AssertionError('Unexpected HTTP')):
@@ -262,20 +280,30 @@ class VisualizationTests(unittest.TestCase):
         self.assertNotIn('error', result)
         self.assertTrue(v.frames[-1]['progress']['completed'])
 
-    def test_cancel_and_session_replacement_release_a_paused_simulator_with_an_error(self):
-        for action in ('cancel', 'replace'):
-            with self.subTest(action=action):
-                v = self.visualizer(pause_after_step=True)
-                done, result = self.background_run(
-                    lambda: simulate(Problem(), shots=16, step_callback=v.send_step))
-                self.wait_for_pause(v, 0)
-                if action == 'cancel':
-                    v._request('/api/simulation/cancel', {'sessionId': v.session_id})
-                else:
-                    v._request('/api/simulation/start', {})
-                self.assertTrue(done.wait(2), result)
-                self.assertIsInstance(result.get('error'), VisualizationError)
-                self.assertEqual([frame['progress']['step'] for frame in v.frames], [0])
+    def test_cancel_releases_a_paused_simulator_with_an_error(self):
+        v = self.visualizer(pause_after_step=True)
+        done, result = self.background_run(
+            lambda: simulate(Problem(), shots=16, step_callback=v.send_step))
+        self.wait_for_pause(v, 0)
+        v._request('/api/simulation/cancel', {'sessionId': v.session_id})
+        self.assertTrue(done.wait(2), result)
+        self.assertIsInstance(result.get('error'), VisualizationError)
+        self.assertEqual([frame['progress']['step'] for frame in v.frames], [0])
+
+    def test_new_waiting_page_does_not_interrupt_a_paused_simulator(self):
+        v = self.visualizer(pause_after_step=True)
+        done, result = self.background_run(
+            lambda: simulate(Problem(), shots=16, step_callback=v.send_step))
+        self.wait_for_pause(v, 0)
+        other = v._request('/api/simulation/start', {})
+        self.assertNotEqual(other['sessionId'], v.session_id)
+        self.assertEqual(v._request('/api/simulation')['sessionId'], v.session_id)
+        self.assertFalse(done.is_set())
+        v._request('/api/simulation/control', {'sessionId': v.session_id, 'action': 'skip'})
+        self.assertTrue(done.wait(3), result)
+        self.assertNotIn('error', result)
+        self.assertEqual([frame['progress']['step'] for frame in v.frames], [0, 1, 2])
+        self.assertEqual(v._request('/api/simulation?sessionId=' + other['sessionId'])['status'], 'waiting')
 
     def test_zero_iteration_run_finishes_without_a_manual_next_click(self):
         v = self.visualizer(pause_after_step=True)

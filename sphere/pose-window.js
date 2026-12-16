@@ -36,13 +36,11 @@ export function makePoseWindowExpandable({ panel, reducedMotion, onSuspend, onRe
   const fitExpanded = () => {
     const parent = container?.getBoundingClientRect?.()
       ?? { left: 0, top: 0, width: view.innerWidth, height: view.innerHeight };
-    // Controls remain above this pane in z-order. Reserve only the branding
-    // column, so a tall toolbar does not collapse the robot to a thin strip.
-    const branding = panel.ownerDocument?.querySelector?.('.header > div')?.getBoundingClientRect?.();
-    const toolbar = panel.ownerDocument?.querySelector?.('.demo-controls')?.getBoundingClientRect?.();
-    const gutter = parent.width <= 650 ? 12 : 24;
-    const top = Math.min(Math.max(gutter, (branding?.bottom ?? parent.top) - parent.top + 12), Math.max(gutter, parent.height - 260));
-    const bottom = toolbar?.height ? Math.max(gutter, parent.top + parent.height - toolbar.top + 12) : gutter;
+    // The header and demo controls sit above the pane in z-order. The arm
+    // fills the viewport behind them rather than starting below the header.
+    const gutter = parent.width <= 650 ? 8 : 16;
+    const top = gutter;
+    const bottom = gutter;
     const placement = {
       position: 'absolute', left: `${gutter}px`, top: `${top}px`, right: 'auto', bottom: 'auto',
       width: `${Math.max(0, parent.width - gutter * 2)}px`,
