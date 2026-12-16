@@ -356,6 +356,10 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
   .torus-fallback > div { display: none; }
 }
 
+.scaling-simple .slide-header { margin-bottom: 12px; }
+.scaling-simple .scaling-figure { width: 880px; margin: 0 auto; }
+.scaling-sentence { margin-top: 20px; font-size: 27px; text-align: center; }
+
 .kinematics-slide .slide-header { margin-bottom: 25px; }
 .kinematics-layout { display: grid; grid-template-columns: minmax(0, 1fr) 538px; align-items: start; gap: 55px; }
 .worked-example { padding-top: 6px; }
@@ -440,65 +444,52 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 .lookup-callout { margin-top: 33px; max-width: 1040px; }
 
 
-/* === FK TRANSFORM WORKED EXAMPLE === */
-.fk-matrix-slide .slide-header { margin-bottom: 27px; }
-.fk-matrix-slide .intro { max-width: 1050px; }
-.fkm-layout { display: grid; grid-template-columns: minmax(0, 1fr) 327px; gap: 45px; }
-.fkm-working { min-width: 0; }
-.fkm-chain { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: center; padding: 22px 8px 24px; border-block: 1px solid var(--rule); }
-.fkm-factor { display: grid; justify-items: center; gap: 7px; }
-.fkm-factor p { color: var(--muted); font-size: 15px; }
-.fkm-symbol { color: var(--yaw); font-size: 31px; line-height: 1.2; }
-.fkm-second .fkm-symbol { color: var(--pitch); }
-.fkm-product .fkm-symbol { color: var(--ink); }
-.fkm-grid { display: grid; position: relative; grid-template-columns: repeat(3, 46px); grid-auto-rows: 38px; gap: 2px; padding: 0 11px; }
-.fkm-grid::before, .fkm-grid::after { content: ""; position: absolute; inset-block: 2px; width: 8px; border: 1.5px solid #7c929e; pointer-events: none; }
+.methods-equations .slide-header { margin-bottom: 18px; }
+.methods-equations h2 { font-size: 45px; }
+.methods-equations .intro { font-size: 22px; max-width: 1100px; }
+.methods-equations .method-col { width: 19%; }
+.methods-equations .equation-col { width: 45%; }
+.methods-equations .methods-table { font-size: 17px; }
+.methods-equations .methods-table :is(th,td) { padding-top: 13px; padding-bottom: 14px; }
+.methods-equations .methods-table .method-formula { color: var(--ink); font-size: 25px; margin-bottom: 7px; white-space: nowrap; }
+.method-formula > sub { font-size: 13px; }
+.methods-equations .methods-context { font-size: 16px; margin-top: 17px; }
+
+.fk-matrix-slide .slide-header { margin-bottom: 14px; }
+.fk-matrix-slide .intro { font-size: 22px; }
+.fk-matrix-slide h2 { font-size: 47px; }
+.fkm-layout { display: grid; grid-template-columns: 470px minmax(0,1fr); gap: 45px; }
+.fkm-frame-figure { border-right: 1px solid var(--rule); padding-right: 16px; }
+#fkm-frame-canvas { width: 100%; height: auto; }
+.fkm-frame-figure figcaption { display: flex; gap: 15px; color: var(--muted); font-size: 13px; margin: 7px 0 15px; }
+.fkm-frame-rule { font-size: 29px; color: var(--yaw); margin-bottom: 7px; }
+.fkm-frame-key { font-size: 17px; line-height: 1.35; color: var(--muted); max-width: 410px; }
+.fkm-trig { font-size: 23px; margin: 0 0 16px; }
+.fkm-chain { display: flex; align-items: center; justify-content: space-between; padding: 13px 0 18px; border-block: 1px solid var(--rule); }
+.fkm-factor { display: grid; justify-items: center; gap: 5px; }
+.fkm-factor p { font-size: 14px; color: var(--muted); }
+.fkm-symbol { color: var(--yaw); font-size: 25px; line-height: 1.1; }
+.fkm-grid { display: grid; position: relative; grid-template-columns: repeat(3,46px); grid-auto-rows: 35px; gap: 2px; padding: 0 10px; }
+.fkm-grid::before,.fkm-grid::after { content: ""; position: absolute; inset-block: 0; width: 7px; border: 1.5px solid #7c929e; }
 .fkm-grid::before { left: 0; border-right: 0; }
 .fkm-grid::after { right: 0; border-left: 0; }
-.fkm-grid span { display: grid; place-items: center; border-radius: 4px; font: 24px/1 var(--mono); color: var(--ink); }
-.fkm-grid span.fkm-undetermined { color: #64808e; }
-.fkm-grid span.fkm-active { color: var(--yaw); background: #19504e; outline: 1px solid #2f7975; outline-offset: -1px; }
-.fkm-second .fkm-grid span.fkm-active { color: var(--pitch); background: #583f38; outline-color: #a25c47; }
-.fkm-product .fkm-grid span.fkm-active { color: #071f23; background: var(--yaw); outline-color: var(--yaw); font-weight: 760; }
-.fkm-operator { color: #a5bac5; font-size: 30px; text-align: center; margin-top: 46px; }
-.fkm-calculation { display: flex; flex-direction: column; gap: 10px; min-height: 102px; justify-content: center; padding: 17px 0 15px; }
-.fkm-calculation .math { font-size: 25px; line-height: 1.27; }
-.fkm-controls { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--rule); padding-top: 15px; }
-.fkm-controls button { min-height: 33px; padding: 6px 10px; border: 1px solid #466270; border-radius: 4px; background: #132933; color: var(--ink); font-size: 14px; font-weight: 620; }
+.fkm-grid span { display: grid; place-items: center; font: 25px/1 var(--math); border-radius: 3px; }
+.fkm-vector { grid-template-columns: 48px; }
+.fkm-grid .fkm-active { background: #245252; color: var(--yaw); }
+.fkm-grid .fkm-translation { background: #583f38; color: var(--pitch); }
+.fkm-product[data-ready] { color: var(--yaw); }
+.fkm-operator { font-size: 27px; color: var(--muted); margin-top: 50px; }
+.fkm-calculation { min-height: 94px; padding: 16px 0 8px; }
+.fkm-calculation .math { margin-top: 9px; font-size: 25px; line-height: 1.3; }
+.fkm-final { font-size: 17px; color: var(--muted); border-left: 2px solid var(--rule); padding: 10px; margin-bottom: 13px; }
+.fkm-final .math { display: block; font-size: 27px; color: var(--ink); margin-top: 6px; }
+.fkm-final[data-ready] { background: #1b3d44; border-left-color: var(--yaw); }
+.fkm-final[data-ready] .math { color: var(--yaw); }
+.fkm-controls { display: flex; gap: 7px; align-items: center; }
+.fkm-controls button { min-height: 32px; padding: 5px 9px; border: 1px solid #466270; border-radius: 4px; background: #132933; color: var(--ink); font-size: 14px; }
 .fkm-controls button:first-child { background: #275052; border-color: #578885; }
-.fkm-controls button:not(:disabled):hover { background: #356667; }
-.fkm-controls button:disabled { opacity: .48; }
-.fkm-controls > span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-left: auto; }
-.fkm-readout { min-width: 0; border-left: 1px solid var(--rule); padding-left: 22px; }
-.fkm-geometry { position: relative; height: 170px; margin: 10px 0 8px; border-bottom: 1px solid var(--rule); }
-.fkm-axis { position: absolute; display: block; background: #678491; }
-.fkm-axis span, .fkm-geometry-label { color: var(--muted); font: 13px/1 var(--mono); position: absolute; }
-.fkm-axis-x { left: 24px; right: 19px; height: 1px; top: 129px; }
-.fkm-axis-y { width: 1px; top: 12px; bottom: 25px; left: 54px; }
-.fkm-axis-x span { right: -12px; top: -5px; }
-.fkm-axis-y span { left: -3px; top: -9px; }
-.fkm-link { position: absolute; display: block; border-radius: 100vw; background: var(--yaw); }
-.fkm-link-one { left: 54px; top: 126px; width: 99px; height: 7px; }
-.fkm-link-two { left: 149px; top: 30px; width: 7px; height: 99px; background: var(--pitch); }
-.fkm-joint { width: 13px; height: 13px; position: absolute; background: #122834; border: 2px solid var(--yaw); border-radius: 50%; transform: translate(-50%, -50%); }
-.fkm-base { left: 54px; top: 129px; }
-.fkm-elbow { left: 152px; top: 129px; }
-.fkm-tip { left: 152px; top: 31px; border-color: var(--pitch); }
-.fkm-base-label { left: 50px; top: 144px; }
-.fkm-elbow-label { left: 148px; top: 144px; }
-.fkm-tip-label { left: 166px; top: 26px; color: var(--pitch); }
-.fkm-origin { color: var(--muted); font-size: 17px; line-height: 1.38; }
-.fkm-tip-equation { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font-size: 24px; padding-top: 15px; }
-.fkm-tip-equation sup { font-size: .62em; }
-.fkm-final { line-height: 1.35; color: var(--muted); font-size: 17px; min-height: 48px; margin-top: 18px; padding: 10px 7px 10px 10px; border-left: 2px solid #365762; }
-.fkm-final .math { font-size: 24px; padding-left: 5px; white-space: nowrap; }
-.fkm-readout.fkm-extracted .fkm-final { color: var(--yaw); border-left-color: var(--yaw); background: #1b3d44; }
-.fkm-readout.fkm-extracted .fkm-tip { background: var(--yaw); border-color: var(--yaw); }
-.fkm-readout.fkm-extracted .fkm-tip-label { color: var(--yaw); }
-.fkm-grid span, .fkm-tip, .fkm-final { transition: color .18s ease, background .18s ease, border-color .18s ease; }
-@media (prefers-reduced-motion: reduce) {
-  .fkm-grid span, .fkm-tip, .fkm-final { transition: none; }
-}
+.fkm-controls button:disabled { opacity: .5; }
+.fkm-controls > span { margin-left: auto; color: var(--muted); font-size: 13px; }
 
 /* NG-QuIK section divider and state walkthrough. */
 .ng-splash {
@@ -822,6 +813,24 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 .outlook-revision .planning-stages > div { min-height: 150px; }
 .outlook-revision .planning-stages > div > p { font-size: 21px; }
 
+.outlook-revision .slide-header { margin-bottom: 16px; }
+.outlook-revision h2 { font-size: 49px; }
+.outlook-revision .intro { font-size: 23px; }
+.planning-diagrams { display: grid; grid-template-columns: 640px 430px; gap: 35px; }
+.planning-diagrams figure { background: #e9ede6; border: 1px solid #c7d0c8; border-radius: 6px; overflow: hidden; }
+.planning-diagrams figcaption { padding: 12px 14px 0; font-size: 18px; font-weight: 650; }
+.planning-diagrams figcaption span { display: block; font-size: 13px; font-weight: 400; margin-top: 3px; color: var(--muted); }
+.planning-diagrams canvas { width: 100%; height: auto; }
+.planning-controls { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.planning-legend { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.planning-legend i { width: 15px; height: 12px; background: #d98b7e; }
+.planning-legend b { width: 24px; height: 3px; background: #12675e; margin-left: 17px; }
+#planning-angles { font-variant-numeric: tabular-nums; margin-left: auto; margin-right: 15px; }
+.planning-controls button { background: #e0ebe3; color: #173d38; border: 1px solid #a4bdb0; border-radius: 4px; font-size: 14px; padding: 6px 12px; }
+.planning-next { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 21px; }
+.planning-next span { color: #69877c; }
+.outlook-revision .ending-links { margin-top: 10px; font-size: 14px; }
+
 .slide.live-demo {
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   padding: 21px 32px 12px;
@@ -962,65 +971,42 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 
         <section id="fk-matrix" class="slide fk-matrix-slide" aria-labelledby="fk-matrix-heading" hidden>
           <header class="slide-header">
-            <p class="overline">Forward kinematics</p>
-            <h2 id="fk-matrix-heading" tabindex="-1">Multiply transforms to find the tip</h2>
-            <p class="intro">For the same two unit links, compose the frame transforms at <span class="yaw">θ<sub>1</sub> = 0°</span> and <span class="pitch">θ<sub>2</sub> = 90°</span>.</p>
+            <p class="overline">Forward kinematics · Change of frame</p>
+            <h2 id="fk-matrix-heading" tabindex="-1">Rotate the local vector, then add the offset</h2>
+            <p class="intro">Set <span class="yaw">θ₁ = 45°</span> and <span class="pitch">θ₂ = 0°</span>. The tip is (1, 0) in the elbow frame.</p>
           </header>
           <div class="fkm-layout">
+            <figure class="fkm-frame-figure">
+              <canvas id="fkm-frame-canvas" width="470" height="308" role="img" aria-label="A two-link arm at 45 degrees. Dashed axes show the elbow frame rotated 45 degrees from the base. Both unit links point along the local x axis."></canvas>
+              <figcaption><span class="yaw">Link 1</span><span class="pitch">Link 2</span><span>Dashed axes show the elbow frame.</span></figcaption>
+              <p class="math fkm-frame-rule">p⁰ = R₄₅° p¹ + o¹</p>
+              <p class="fkm-frame-key">Rotate from frame 1 into frame 0, then add the elbow position o¹.</p>
+            </figure>
             <div class="fkm-working">
-              <div class="fkm-chain" aria-label="T zero one times T one two equals T zero two">
-                <div class="fkm-factor fkm-first">
-                  <p>Elbow in base frame</p>
-                  <span class="fkm-symbol math"><i>T</i><sub>01</sub></span>
-                  <div class="fkm-grid" id="fkm-left" role="img" aria-label="Rows 1 0 1, 0 1 0, 0 0 1"></div>
+              <p class="fkm-trig math">c = cos 45° = √2/2 &nbsp; · &nbsp; s = sin 45° = √2/2</p>
+              <div class="fkm-chain" aria-label="The elbow-to-base transform times the local tip coordinates gives the base tip coordinates">
+                <div class="fkm-factor"><p>Elbow → base</p><span class="fkm-symbol math">T₀₁</span>
+                  <div class="fkm-grid" id="fkm-left" role="img" aria-label="Rows c negative s c, s c s, zero zero one"><span>c</span><span>−s</span><span>c</span><span>s</span><span>c</span><span>s</span><span>0</span><span>0</span><span>1</span></div>
                 </div>
-                <span class="fkm-operator math" aria-hidden="true">×</span>
-                <div class="fkm-factor fkm-second">
-                  <p>Tool in elbow frame</p>
-                  <span class="fkm-symbol math"><i>T</i><sub>12</sub></span>
-                  <div class="fkm-grid" id="fkm-right" role="img" aria-label="Rows 0 negative 1 0, 1 0 1, 0 0 1"></div>
+                <span class="fkm-operator math">×</span>
+                <div class="fkm-factor"><p>Local tip p¹</p><span class="fkm-symbol math">&nbsp;</span>
+                  <div class="fkm-grid fkm-vector" role="img" aria-label="Column vector one zero one"><span>1</span><span>0</span><span>1</span></div>
                 </div>
-                <span class="fkm-operator math" aria-hidden="true">=</span>
-                <div class="fkm-factor fkm-product">
-                  <p>Tool in base frame</p>
-                  <span class="fkm-symbol math"><i>T</i><sub>02</sub></span>
-                  <div class="fkm-grid" id="fkm-result" role="img" aria-label="Product matrix, no entries calculated yet"></div>
+                <span class="fkm-operator math">=</span>
+                <div class="fkm-factor fkm-product"><p>Base tip p⁰</p><span class="fkm-symbol math">&nbsp;</span>
+                  <div class="fkm-grid fkm-vector" id="fkm-result" role="img" aria-label="Column vector two c, two s, one"><span>2c</span><span>2s</span><span>1</span></div>
                 </div>
               </div>
-              <div class="fkm-calculation" role="status" aria-atomic="true">
-                <p class="small-label" id="fkm-calculation-label">Set up the product</p>
-                <p class="math" id="fkm-calculation-value">Each entry is the dot product of a row and a column.</p>
-              </div>
-              <div class="fkm-controls">
-                <button id="fkm-play" type="button" aria-pressed="false">Play calculation</button>
-                <button id="fkm-next" type="button">Next entry</button>
-                <button id="fkm-reset" type="button">Reset</button>
-                <span id="fkm-progress">0 / 10 steps</span>
-              </div>
+              <div class="fkm-calculation" role="status" aria-atomic="true"><p class="small-label" id="fkm-calculation-label">Start in the elbow frame</p><p class="math" id="fkm-calculation-value">p¹ = (1, 0)ᵀ</p></div>
+              <p class="fkm-final" id="fkm-final">Tip in the base frame <span class="math" id="fkm-final-point">(·, ·)</span></p>
+              <div class="fkm-controls"><button id="fkm-play" type="button" aria-pressed="false">Play calculation</button><button id="fkm-next" type="button">Next step</button><button id="fkm-reset" type="button">Reset</button><span id="fkm-progress">0 / 3 steps</span></div>
             </div>
-            <aside class="fkm-readout" aria-labelledby="fkm-tip-label">
-              <p class="small-label" id="fkm-tip-label">Extract the endpoint</p>
-              <div class="fkm-geometry" role="img" aria-label="Two unit links. From the origin the first points right to the elbow. The second points up to the tip.">
-                <span class="fkm-axis fkm-axis-x"><span>x</span></span><span class="fkm-axis fkm-axis-y"><span>y</span></span>
-                <span class="fkm-link fkm-link-one"></span><span class="fkm-link fkm-link-two"></span>
-                <span class="fkm-joint fkm-base"></span><span class="fkm-joint fkm-elbow"></span><span class="fkm-joint fkm-tip"></span>
-                <span class="fkm-geometry-label fkm-base-label">0</span><span class="fkm-geometry-label fkm-elbow-label">1</span>
-                <span class="fkm-geometry-label fkm-tip-label">Tool origin</span>
-              </div>
-              <p class="fkm-origin">The tool origin is <span class="math">(0, 0, 1)<sup>⊤</sup></span> in its own frame. Multiplying by <span class="math"><i>T</i><sub>02</sub></span> selects the last column.</p>
-              <p class="fkm-tip-equation math" id="fkm-tip-equation" aria-label="T zero two times the tool origin equals the third column">
-                <span><i>T</i><sub>02</sub> (0, 0, 1)<sup>⊤</sup></span>
-                <span>=</span>
-                <span id="fkm-tip-vector">(·, ·, 1)<sup>⊤</sup></span>
-              </p>
-              <p class="fkm-final" id="fkm-final" aria-live="polite">Tip in the base frame <span class="math" id="fkm-final-point">(·, ·)</span></p>
-            </aside>
           </div>
-          <p class="source-line">Planar homogeneous transforms with column vectors</p>
+          <p class="source-line">Planar homogeneous transforms · Column vectors · The last coordinate 1 enables translation</p>
           <template class="speaker-notes">
-            <p>Each frame transform rotates by the associated joint angle and translates one link length along its local x axis. For column vectors the transform is T = R(θ) Trans(1, 0). Its translation column is (cos θ, sin θ, 1)ᵀ.</p>
-            <p>T₀₁ maps the elbow frame to the base, and T₁₂ maps the tool frame to the elbow. To map a point from the tool to the base, apply T₁₂ first, then T₀₁. In the product T₀₁T₁₂, choose a row of the left matrix and a column of the right matrix.</p>
-            <p>The result is the matrix with rows (0, −1, 1), (1, 0, 1) and (0, 0, 1). Map the tool’s local origin by multiplying [0, 0, 1]ᵀ, which selects the translation column. The first two entries give (1, 1). The upper-left block represents a 90° orientation.</p>
+            <p>This example uses θ₁=45° and θ₂=0°. The elbow origin is o¹=(c,s) in base coordinates. The local tip is p¹=(1,0) because the second unit link has zero relative angle.</p>
+            <p>The columns (c,s) and (−s,c) are the local x₁ and y₁ unit axes expressed in the base frame. Multiplying the rotation matrix by (1,0) picks its first column. Adding the elbow origin gives (c,s)+(c,s)=(√2,√2).</p>
+            <p>The homogeneous matrix product gives x=c·1−s·0+c·1=2c, y=s·1+c·0+s·1=2s, and a final coordinate of 1. The first two entries are the endpoint. The moving dot highlights the rotated displacement and the translation.</p>
           </template>
         </section>
 
@@ -1091,39 +1077,34 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           </template>
         </section>
 
-        <section id="classical-solvers" class="slide" aria-labelledby="classical-solvers-heading" hidden>
+        <section id="classical-solvers" class="slide methods-equations" aria-labelledby="classical-solvers-heading" hidden>
           <header class="slide-header">
             <p class="overline">Classical robotics</p>
-            <h2 id="classical-solvers-heading" tabindex="-1">How robot software computes FK and IK</h2>
+            <h2 id="classical-solvers-heading" tabindex="-1">Analytic equations and numerical optimization</h2>
+            <p class="intro">IKFast solves the arm’s equations analytically. TRAC-IK runs a Newton-style solver and an optimizer in parallel.</p>
           </header>
-          <table class="methods-table" aria-label="Classical methods for forward and inverse kinematics">
-            <colgroup><col class="method-col"><col class="runtime-col"><col></colgroup>
-            <thead><tr><th scope="col">Method</th><th scope="col">Runtime per query</th><th scope="col">Drawback</th></tr></thead>
+          <table class="methods-table" aria-label="Classical FK and IK methods, equations, runtimes and limitations">
+            <colgroup><col class="method-col"><col class="equation-col"><col></colgroup>
+            <thead><tr><th>Method</th><th>What it solves</th><th>Runtime and limitation</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row"><small>FK</small>Chain transforms</th>
-                <td><b><i>O</i>(<i>n</i>)</b> for <i>n</i> joints. A nominal 7-joint Panda model took <b>0.44 ms median</b> in local Python.</td>
-                <td>Accuracy depends on the model and calibration. Planning may call FK repeatedly.</td>
-              </tr>
-              <tr>
-                <th scope="row"><small>Analytic IK</small>IKFast</th>
-                <td><b>A few µs</b> for compatible chains on recent processors, per MoveIt.</td>
-                <td>Solver generation is specific to the arm. Joint and collision checks can rule out a solution.</td>
-              </tr>
-              <tr>
-                <th scope="row"><small>Numerical IK</small>TRAC-IK</th>
-                <td><b>0.37 ms average</b> over 10,000 reachable Baxter poses. Solved 99.83% with a 5 ms time cap.</td>
-                <td>Iterations depend on the target and seed. The benchmark excluded collision checking.</td>
-              </tr>
+              <tr><th scope="row"><small>FK</small>Chain transforms</th>
+                <td><p class="math method-formula">T(q) = T₁(q₁) T₂(q₂) ⋯ Tₙ(qₙ)</p><p>Compose each joint’s transform.</p></td>
+                <td><b>O(n)</b> per pose. Local 7-joint Python example <b>0.44 ms median</b>. Model calibration limits accuracy.</td></tr>
+              <tr><th scope="row"><small>Analytic IK</small>IKFast</th>
+                <td><p class="math method-formula">T(q) = T<sub>goal</sub> → {q⁽¹⁾, q⁽²⁾, …}</p><p>Generate closed-form solutions for the arm’s geometry.</p></td>
+                <td><b>A few µs</b> for compatible chains, per MoveIt. Requires an arm-specific generated solver and solution filtering.</td></tr>
+              <tr><th scope="row"><small>Numerical IK</small>TRAC-IK</th>
+                <td><p class="math method-formula">min<sub>q<sub>min</sub> ≤ q ≤ q<sub>max</sub></sub> ‖e(q)‖²</p><p>SQP minimizes pose error while a modified Newton solver searches alongside it.</p></td>
+                <td><b>0.37 ms average</b> on reachable Baxter poses. 99.83% success within 5 ms. Depends on the target and initial guess.</td></tr>
             </tbody>
           </table>
-          <p class="methods-context">The timings come from separate tests with different robots, software, and task definitions.</p>
-          <p class="source-line methods-sources"><a href="../../robot_3d/robot_models.py" target="_blank" rel="noopener">QMLR FK</a><a href="https://moveit.picknik.ai/main/doc/examples/ikfast/ikfast_tutorial.html" target="_blank" rel="noopener">MoveIt IKFast</a><a href="https://github.com/HIRO-group/trac_ik#trac_ik" target="_blank" rel="noopener">TRAC-IK Baxter benchmark</a></p>
+          <p class="methods-context"><span class="math">e(q)</span> stacks position and orientation error relative to the goal. Timings use different robots and benchmarks.</p>
+          <p class="source-line methods-sources"><a href="../../robot_3d/robot_models.py" target="_blank" rel="noopener">QMLR FK</a><a href="https://moveit.picknik.ai/main/doc/examples/ikfast/ikfast_tutorial.html" target="_blank" rel="noopener">MoveIt IKFast</a><a href="https://github.com/HIRO-group/trac_ik#trac_ik" target="_blank" rel="noopener">TRAC-IK</a></p>
           <template class="speaker-notes">
-            <p>The FK benchmark times one 4×4 tool transform at a time with the workspace’s nominal seven-joint modified-DH Panda model. On this Windows machine with Python 3.13.7 and NumPy 2.3.3, the median of seven 4,096-call batch averages was 0.4447 ms per pose before rounding. The batch averages ranged from 0.13 to 0.66 ms. The local prototype is intended as an example of one implementation.</p>
-            <p>Closed form for the fixed planar 2R geometry uses a constant number of scalar calls at fixed precision. The QMLR report measured 1.50–1.79 µs per target over five batches of 10,000 calls. MoveIt reports a few microseconds when IKFast can generate a solver for the chain.</p>
-            <p>Iterative IK repeatedly evaluates FK and a Jacobian. For example, a damped least-squares update can form and solve a task-space system in O(nd² + d³) per iteration, with d task dimensions and reuse of chain transforms. TRAC-IK races an adjusted Newton method with SQP. Its published 7-DOF Baxter result used a midpoint seed and reports 99.83% solved in its 5 ms cap with pose-error tolerance of 10⁻⁵ per component.</p>
-            <p class="note-source">Sources · <a href="../../robot_2d/output/two_joint_comparison/quantum_ik_report.md" target="_blank" rel="noopener">QMLR analytic baseline</a> · <a href="https://moveit.picknik.ai/main/doc/examples/ikfast/ikfast_tutorial.html" target="_blank" rel="noopener">MoveIt IKFast tutorial</a> · <a href="https://github.com/HIRO-group/trac_ik#trac_ik" target="_blank" rel="noopener">TRAC-IK v1.5.1 benchmark</a></p>
+            <p>IKFast generates an arm-specific analytical solver offline. At runtime it evaluates closed-form branches satisfying the kinematic equations. Redundant joints may be supplied as free parameters. Candidates still need joint-limit and collision filtering.</p>
+            <p>TRAC-IK races a modified Newton method based on KDL with sequential quadratic programming using NLopt. The displayed minimization shows the default SumSq Cartesian-error objective of its optimizer, with joint bounds. Other internal objective modes exist. Pose tolerances and joint limits determine success. A Newton update uses the Jacobian to reduce the current pose error.</p>
+            <p>The Baxter benchmark used 10,000 reachable poses, a midpoint seed, a 5 ms cap and pose tolerance 10⁻⁵. It excluded collision checking. The local FK timing comes from the nominal Panda model and Python/NumPy. These measurements describe separate implementations and test settings.</p>
+            <p class="note-source">TRAC-IK source · <a href="https://github.com/HIRO-group/trac_ik/blob/master/trac_ik_lib/src/nlopt_ik.cpp" target="_blank" rel="noopener">SumSq objective and joint bounds</a></p>
           </template>
         </section>
 
@@ -1723,32 +1704,7 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           </template>
         </section>
 
-        <section id="verification" class="slide paper" aria-labelledby="verification-heading" hidden>
-          <header class="slide-header">
-            <p class="overline">Circuit verification</p>
-            <h2 id="verification-heading" tabindex="-1">Every input on the test grid matched</h2>
-          </header>
-          <div class="verification-grid">
-            <div class="verification-stat">
-              <p class="big-number">4,096<span>/4,096</span></p>
-              <p>Coordinate triples matched both reference angle words.</p>
-            </div>
-            <div class="verification-details">
-              <div><span class="small-label">Test grid</span><p>16 signed values on each axis, 5 computed bits per joint.</p></div>
-              <div><span class="small-label">Reference</span><p>An independent implementation of the 32 rational sectors.</p></div>
-              <div><span class="small-label">Reversibility</span><p>Every input stayed intact and all working bits returned to zero.</p></div>
-            </div>
-          </div>
-          <p class="slide-callout">Separate ideal statevector tests checked relative phases in arithmetic primitives and a small two-bit angle circuit.</p>
-          <p class="source-line">QuIKR manuscript · Circuit verification</p>
-          <template class="speaker-notes">
-            <p>Each signed coordinate has four stored bits and one fractional bit. The grid runs from −4 to 3.5 link lengths in half-unit steps, so it includes reachable and off-surface coordinates, axes and ties. Slope precision is P=7.</p>
-            <p>The count assesses agreement with the rational-sector function, including its chosen values at degeneracies. It measures basis-state agreement and cleanup. Phase checks use smaller circuits or arithmetic primitives. The 201-qubit case used ideal basis/sampler verification.</p>
-            <p class="note-source">Source · QuIKR manuscript, “Circuit verification” and Table 1</p>
-          </template>
-        </section>
-
-        <section id="accuracy" class="slide paper" aria-labelledby="accuracy-heading" hidden>
+<section id="accuracy" class="slide paper" aria-labelledby="accuracy-heading" hidden>
           <header class="slide-header">
             <p class="overline">Endpoint accuracy</p>
             <h2 id="accuracy-heading" tabindex="-1">Midpoint decoding halved RMS error</h2>
@@ -1801,32 +1757,12 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           </template>
         </section>
 
-        <section id="scaling" class="slide" aria-labelledby="scaling-heading" hidden>
-          <header class="slide-header">
-            <p class="overline">Precision and resources</p>
-            <h2 id="scaling-heading" tabindex="-1">The explicit sector tree grows exponentially</h2>
-          </header>
-          <div class="scaling-grid">
-            <figure class="scaling-figure">
-              <canvas id="scaling-chart" width="669" height="383" role="img" aria-label="Linear plot of logical T and T dagger counts from k equals 2 through 9. Cuccaro increases from 15,036 to 406,882. Gidney increases from 8,316 to 132,232."></canvas>
-              <figcaption>Built logical circuits at <i>w</i> = 10 and <i>F</i> = <i>P</i> = 7</figcaption>
-            </figure>
-            <div class="scaling-copy">
-              <p class="math scaling-equation"><i>N</i><sub>cuts</sub> = 2<sup><i>k</i>−2</sup> − 1</p>
-              <p>Candidate ray cuts per joint after quadrant selection. Five bits require 7 cuts and nine bits require 127.</p>
-              <div class="projection">
-                <h3>One projected five-bit evaluation</h3>
-                <p><b>286,920</b> physical qubits<br><b>104.55 ms</b> runtime</p>
-                <small>Gidney arithmetic, surface code, 10<sup>−3</sup> physical error and 1% failure budget.</small>
-              </div>
-            </div>
-          </div>
-          <p class="source-line">QuIKR manuscript · Logical scaling data and Microsoft QDK 1.35 surface-code estimate</p>
-          <template class="speaker-notes">
-            <p>One classical angle follows one branch. The emitted circuit contains each candidate comparison at each level and controls its write on the bits already produced. Workspace reuse keeps logical qubits from growing exponentially in this sweep. Under P=7 the rational cuts stay ordered through k=9, while k=10 requires greater slope precision.</p>
-            <p>The physical number comes from QDK’s aggregate PSSPC estimator for one evaluation with 40 terminal measurements. It assumes 50 ns gate times, 100 ns measurements and efficient feedback. It gives a model projection. The matched Cuccaro estimate under this model is 336,390 physical qubits and 224.27 ms.</p>
-            <p class="note-source">Source · QuIKR manuscript, “Scaling with coordinate and angular precision” and “Projected surface-code resources”</p>
-          </template>
+        <section id="scaling" class="slide scaling-simple" aria-labelledby="scaling-heading" hidden>
+          <header class="slide-header"><p class="overline">Precision and resources</p><h2 id="scaling-heading" tabindex="-1">Precision and cost</h2></header>
+          <figure class="scaling-figure"><canvas id="scaling-chart" width="669" height="335" role="img" aria-label="Gate cost for the current Gidney circuit rises from 8,316 at two angle bits per joint to 132,232 at nine bits."></canvas></figure>
+          <p class="scaling-sentence">Finer angle resolution needs more quantum gates in the current circuit.</p>
+          <p class="source-line">QuIKR · Built logical circuits · Gidney arithmetic</p>
+          <template class="speaker-notes"><p>The line plots the total logical T and T† count from logical_scaling.csv for the current Gidney implementation. Coordinate width is 10 bits, coordinate and slope precision are seven fractional bits, and the angle width varies from two to nine computed bits per joint. These are circuit resource counts.</p></template>
         </section>
 
         <section id="franka" class="slide franka-slide" aria-labelledby="franka-heading" hidden>
@@ -1862,27 +1798,18 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
         </section>
 
         <section id="outlook" class="slide paper outlook-revision" aria-labelledby="outlook-heading" hidden>
-          <header class="slide-header">
-            <p class="overline">Next steps and outlook</p>
-            <h2 id="outlook-heading" tabindex="-1">Toward obstacle-aware motion planning</h2>
-            <p class="intro">A future planner could evaluate candidate waypoints and mark only paths that satisfy the robot’s motion and clearance constraints.</p>
-          </header>
-          <div class="planning-stages" role="group" aria-label="Proposed research sequence">
-            <div><span class="small-label">Generalize FK</span><p>Compose reversible transforms for more joints. Measure precision, gate cost and scratch space.</p></div>
-            <span class="stage-arrow" aria-hidden="true">→</span>
-            <div><span class="small-label">Check whole-link clearance</span><p>Test joint limits and obstacle clearance along the motion, including between waypoints.</p></div>
-            <span class="stage-arrow" aria-hidden="true">→</span>
-            <div><span class="small-label">Benchmark a planner</span><p>Mark feasible paths, uncompute the work and compare with classical planning at matched accuracy.</p></div>
+          <header class="slide-header"><p class="overline">Next steps and outlook</p><h2 id="outlook-heading" tabindex="-1">Plan around forbidden joint angles</h2><p class="intro">An obstacle blocks a region of joint-angle space, so the motion must follow a path around it.</p></header>
+          <div class="planning-diagrams">
+            <figure><figcaption>Joint-angle space <span>Each point is one arm configuration</span></figcaption><canvas id="planning-space" width="640" height="300" role="img" aria-label="Joint-angle diagram. A coral blob marks configurations colliding with a circular obstacle. A dashed direct route crosses it. A green path travels around the blocked region."></canvas></figure>
+            <figure><figcaption>Robot workspace <span>The same angles, mapped through FK</span></figcaption><canvas id="planning-arm" width="430" height="300" role="img" aria-label="A two-link planar arm and circular obstacle. The arm follows the green path in joint-angle space while keeping both links clear of the obstacle."></canvas></figure>
           </div>
-          <div class="ending-links">
-            <a href="#lookup-demo">NG-QuIK demo <span aria-hidden="true">↗</span></a>
-            <a href="#quikr-demo">QuIKR demo <span aria-hidden="true">↗</span></a>
-            <a href="output/pdf/QcIKR.pdf" target="_blank" rel="noopener">Read the project manuscript <span aria-hidden="true">↗</span></a>
-          </div>
+          <div class="planning-controls"><span class="planning-legend"><i></i>Collision region <b></b>Allowed path</span><output id="planning-angles">θ₁ = −65° · θ₂ = 60°</output><button id="planning-play" type="button" aria-pressed="false">Play path</button><button id="planning-reset" type="button">Reset</button></div>
+          <p class="planning-next">Generalize reversible FK <span>→</span> Add collision tests <span>→</span> Benchmark motion planning</p>
+          <div class="ending-links"><a href="#lookup-demo">NG-QuIK demo ↗</a><a href="#quikr-demo">QuIKR demo ↗</a><a href="output/pdf/QcIKR.pdf" target="_blank" rel="noopener">Project manuscript ↗</a></div>
           <template class="speaker-notes">
-            <p>Motion planning must screen the swept arm, including links and not merely the tool. Sampling path segments or bounding clearance for a whole segment introduces a cost and accuracy tradeoff. A full comparison would include state preparation, geometry and obstacle access, repeated reversible evaluations, fault tolerance and readout.</p>
-            <p>The two-joint QuIKR prototype supplies one coherent primitive for this chain. The project still needs general reversible FK, a feasibility predicate and a benchmark against a classical planner at matched path quality and reliability.</p>
-            <p class="note-source">Source · QuIKR manuscript, Discussion and Conclusion</p>
+            <p>This is configuration space, with the two joint angles as coordinates. The coral region is computed by checking both unit-length links against a circle centered at (1.25,0.55), with collision radius 0.25. It shows how a workspace obstacle becomes a forbidden region of angle combinations. The second joint angle is relative to the first link.</p>
+            <p>The dashed line is direct interpolation between the start and goal configurations. It crosses the collision set. The green piecewise-linear route avoids that set, and the linked arm shows its FK in real time. The illustrative route is predefined, and its full segments are checked numerically for clearance.</p>
+            <p>The research sequence is to generalize reversible FK beyond two joints, add a reversible whole-link collision predicate, then benchmark motion planning. A practical planner also needs joint limits, self-collision and clearance along every path segment. This illustration uses a classical collision calculation.</p>
           </template>
         </section>
       </div>
@@ -2063,42 +1990,26 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYWZi32pJCQRBEiSxcQfb/gvsAImNWAgSY79ZX/W1TDay
   const scalingData = {"cuccaro": [15036, 17486, 24780, 37338, 60816, 114366, 202412, 406882], "gidney": [8316, 9336, 11450, 15168, 22286, 38716, 66762, 132232]};
 
   function scaling(ctx) {
-    const series = [
-      { name: "Cuccaro", color: "#f0ae99", values: scalingData.cuccaro },
-      { name: "Gidney", color: yaw, values: scalingData.gidney }
-    ];
     const left = 72;
-    const right = 641;
-    const top = 58;
-    const bottom = 315;
-    const samplePoint = (index, count) => xy(left + (right - left) * index / 7, bottom - (bottom - top) * count / 450000);
-    label(ctx, "Logical T and T† gates", left, 18, { color: ink, size: 17, weight: 660 });
-    for (const [index, item] of series.entries()) {
-      const start = 429 + 110 * index;
-      line(ctx, [xy(start, 21), xy(start + 16, 21)], item.color, 3);
-      label(ctx, item.name, start + 24, 21, { color: ink, size: 14 });
-    }
-    for (let count = 0; count <= 400000; count += 100000) {
+    const right = 631;
+    const top = 42;
+    const bottom = 272;
+    const samplePoint = (index, count) => xy(left + (right - left) * index / 7, bottom - (bottom - top) * count / 160000);
+    label(ctx, "T-gate cost (thousands)", left, 15, { color: ink, size: 17 });
+    for (let count = 0; count <= 160000; count += 40000) {
       const y = samplePoint(0, count)[1];
       line(ctx, [xy(left, y), xy(right, y)], count === 0 ? "#637983" : "#37505d");
-      label(ctx, count === 0 ? "0" : count / 1000 + "k", left - 13, y, { align: "right", size: 14 });
+      label(ctx, String(count / 1000), left - 13, y, { align: "right", size: 14 });
     }
     for (let index = 0; index <= 7; index += 1) {
       const x = samplePoint(index, 0)[0];
-      line(ctx, [xy(x, bottom), xy(x, bottom + 5)], "#667d88");
       label(ctx, String(index + 2), x, bottom + 21, { align: "center", size: 15 });
     }
-
-    for (const item of series) {
-      const points = item.values.map((count, index) => samplePoint(index, count));
-      line(ctx, points, item.color, 3.1);
-      for (const point of points) dot(ctx, point, item.color, 3.65);
-      const finalPoint = points.at(-1);
-      label(ctx, Math.round(item.values.at(-1) / 1000) + "k", finalPoint[0] - 9, finalPoint[1] - 15, {
-        color: item.color, size: 17, weight: 680, align: "right"
-      });
-    }
-    label(ctx, "Computed bits per joint (k)", (left + right) / 2, 365, { color: ink, align: "center", size: 15 });
+    const points = scalingData.gidney.map((count, index) => samplePoint(index, count));
+    line(ctx, points, yaw, 3.5);
+    for (const point of points) dot(ctx, point, yaw, 4.1);
+    label(ctx, "132k", points.at(-1)[0] - 5, points.at(-1)[1] - 18, { color: yaw, size: 17, align: "right" });
+    label(ctx, "Angle bits per joint", (left + right) / 2, 324, { color: ink, align: "center", size: 16 });
   }
 
   // Keep labels and line work sharp without making the drawings depend on viewport size.
@@ -2560,129 +2471,147 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYWZi32pJCQRBEiSxcQfb/gvsAImNWAgSY79ZX/W1TDay
 
 
 (() => {
-  "use strict";
-  const byId = (id) => document.getElementById(id);
-  const slide = byId("fk-matrix");
-  if (!slide) return;
-  const transforms = [
-    [[1, 0, 1], [0, 1, 0], [0, 0, 1]],
-    [[0, -1, 0], [1, 0, 1], [0, 0, 1]],
+  const slide = document.getElementById("fk-matrix");
+  const get = (id) => document.getElementById("fkm-" + id);
+  const canvas = get("frame-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = 940;
+  canvas.height = 616;
+  ctx.scale(2, 2);
+  const c = Math.SQRT1_2;
+  const origin = [76, 255];
+  const point = (x, y) => [origin[0] + 127 * x, origin[1] - 127 * y];
+  const elbow = point(c, c);
+  const tip = point(2 * c, 2 * c);
+  const colors = { teal: "#76e7df", coral: "#ff9e7e", axis: "#7896a4", ink: "#edf3f4", gold: "#ffd5a5" };
+  const stages = [
+    ["Start in the elbow frame", "p¹ = (1, 0)ᵀ"],
+    ["Rotate the local displacement by 45°", "R₄₅° (1, 0)ᵀ = (cos 45°, sin 45°)ᵀ"],
+    ["Add the elbow position in the base frame", "(c, s) + (c, s) = (2c, 2s)"],
+    ["Read x and y from the first two entries", "(2c, 2s, 1)ᵀ = (√2, √2, 1)ᵀ"],
   ];
-  const [left, right] = transforms;
-  const dot = (a, b) => a.reduce((sum, value, index) => sum + value * b[index], 0);
-  const column = (matrix, position) => matrix.map((row) => row[position]);
-  const result = left.map((row) => right[0].map((_, index) => dot(row, column(right, index))));
-  const vector = result.map((row) => dot(row, [0, 0, 1]));
-  const extractionStep = 10;
-  const delay = 1080;
-
-  const grids = [byId("fkm-left"), byId("fkm-right"), byId("fkm-result")];
-  const matrices = [...transforms, result];
-  const cells = grids.map((grid, index) => {
-    const entries = matrices[index].flat().map(() => {
-      const cell = document.createElement("span");
-      cell.setAttribute("aria-hidden", "true");
-      return cell;
-    });
-    grid.replaceChildren(...entries);
-    return entries;
-  });
-  const display = (value) => value < 0 ? "−" + Math.abs(value) : String(value);
-  const factor = (value) => value < 0 ? "(" + display(value) + ")" : display(value);
-  const playButton = byId("fkm-play");
-  const nextButton = byId("fkm-next");
-  const label = byId("fkm-calculation-label");
-  const formula = byId("fkm-calculation-value");
-  const tipVector = byId("fkm-tip-vector");
-  const tipPoint = byId("fkm-final-point");
-  const tipArea = slide.querySelector(".fkm-readout");
-  const progress = byId("fkm-progress");
   let step = 0;
   let timer = null;
+  let animation = null;
 
-  function render() {
-    const activeEntry = step >= 1 && step < extractionStep ? step - 1 : -1;
-    const activeRow = activeEntry >= 0 ? Math.floor(activeEntry / 3) : -1;
-    const activeColumn = activeEntry >= 0 ? activeEntry % 3 : -1;
-    const extracting = step === extractionStep;
-
-    cells.forEach((grid, matrix) => {
-      grid.forEach((cell, index) => {
-        const row = Math.floor(index / 3);
-        const col = index % 3;
-        const revealed = matrix < 2 || index < step;
-        const active = (matrix === 0 && row === activeRow) ||
-          (matrix === 1 && col === activeColumn) ||
-          (matrix === 2 && (index === activeEntry || (extracting && col === 2)));
-        cell.textContent = revealed ? display(matrices[matrix][row][col]) : "·";
-        cell.classList.toggle("fkm-undetermined", !revealed);
-        cell.classList.toggle("fkm-active", active);
-      });
-    });
-    const readout = result.map((row, i) => row.map((entry, j) => i * 3 + j < step ? display(entry) : "pending").join(", "));
-    grids[2].setAttribute("aria-label", "Product matrix. Rows " + readout.join(" / ") + ".");
-
-    if (activeEntry >= 0) {
-      const terms = left[activeRow].map((entry, index) => factor(entry) + " × " + factor(right[index][activeColumn]));
-      label.textContent = "Row " + (activeRow + 1) + " × column " + (activeColumn + 1);
-      formula.textContent = terms.join(" + ") + " = " + display(result[activeRow][activeColumn]);
-    } else if (extracting) {
-      label.textContent = "Read the translation column";
-      formula.textContent = "Multiplying by the local origin selects (1, 1, 1)ᵀ.";
-    } else {
-      label.textContent = "Set up the product";
-      formula.textContent = "Each entry is the dot product of a row and a column.";
-    }
-    tipVector.textContent = extracting ? "(" + vector.map(display).join(", ") + ")ᵀ" : "(·, ·, 1)ᵀ";
-    tipPoint.textContent = extracting ? "(" + vector.slice(0, 2).map(display).join(", ") + ")" : "(·, ·)";
-    tipArea.classList.toggle("fkm-extracted", extracting);
-    nextButton.disabled = extracting;
-    nextButton.textContent = step === extractionStep - 1 ? "Read tip" : "Next entry";
-    progress.textContent = step + " / " + extractionStep + " steps";
-    playButton.textContent = timer === null ? (extracting ? "Replay calculation" : "Play calculation") : "Pause";
-    playButton.setAttribute("aria-pressed", String(timer !== null));
+  function line(from, to, color, width = 1, dash = []) {
+    ctx.beginPath();
+    ctx.moveTo(...from);
+    ctx.lineTo(...to);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.setLineDash([]);
   }
-
+  function label(text, x, y, color = colors.axis, size = 15) {
+    ctx.font = size + 'px "Segoe UI", sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+  function dot(position, color, radius = 5) {
+    ctx.beginPath();
+    ctx.arc(...position, radius, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function draw(progress = 1) {
+    ctx.clearRect(0, 0, 470, 308);
+    for (let coordinate = 0; coordinate <= 2; coordinate += .5) {
+      line(point(coordinate, 0), point(coordinate, 1.85), "#223a48");
+      line(point(0, coordinate), point(2.65, coordinate), "#223a48");
+    }
+    line(point(-.15, 0), point(2.7, 0), colors.axis);
+    line(point(0, -.12), point(0, 1.9), colors.axis);
+    label("x₀", 427, 260);
+    label("y₀", 62, 12);
+    label("O₀", 45, 276);
+    const localX = [elbow[0] + 113 * c, elbow[1] - 113 * c];
+    const localY = [elbow[0] - 87 * c, elbow[1] - 87 * c];
+    line(elbow, localX, colors.gold, 1.4, [4, 4]);
+    line(elbow, localY, colors.gold, 1.4, [4, 4]);
+    line(elbow, [elbow[0] + 82, elbow[1]], colors.axis, 1, [3, 5]);
+    ctx.beginPath();
+    ctx.arc(...elbow, 37, -Math.PI / 4, 0);
+    ctx.strokeStyle = colors.gold;
+    ctx.stroke();
+    label("45°", elbow[0] + 43, elbow[1] - 11, colors.gold);
+    label("x₁", localX[0] - 20, localX[1] - 20, colors.gold);
+    label("y₁", localY[0] - 18, localY[1] - 5, colors.gold);
+    line(origin, elbow, colors.teal, 6);
+    line(elbow, tip, step === 0 ? "#526b78" : colors.coral, 6, step === 0 ? [6, 5] : []);
+    dot(origin, colors.ink);
+    dot(elbow, colors.teal);
+    dot(tip, step >= 1 ? colors.coral : colors.axis);
+    label("O₁ = (c, s)", elbow[0] - 102, elbow[1] + 10, colors.teal);
+    label("p¹ = (1, 0)", tip[0] + 17, tip[1] - 6, colors.coral);
+    if (step >= 2) {
+      const projected = point(2 * c, 0);
+      line(tip, projected, colors.gold, 1.2, [4, 4]);
+      line(tip, point(0, 2 * c), colors.gold, 1.2, [4, 4]);
+      label("2c", projected[0] - 10, 278, colors.gold);
+      label("2s", 44, tip[1] + 5, colors.gold);
+    }
+    if (step === 1) dot([elbow[0] + (tip[0] - elbow[0]) * progress, elbow[1] + (tip[1] - elbow[1]) * progress], colors.ink, 6);
+    if (step === 2) dot([origin[0] + (elbow[0] - origin[0]) * progress, origin[1] + (elbow[1] - origin[1]) * progress], colors.ink, 6);
+  }
+  function animate() {
+    cancelAnimationFrame(animation);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(); return; }
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min(1, (now - start) / 850);
+      draw(progress);
+      if (progress < 1) animation = requestAnimationFrame(frame);
+    }
+    animation = requestAnimationFrame(frame);
+  }
+  function render() {
+    get("calculation-label").textContent = stages[step][0];
+    get("calculation-value").textContent = stages[step][1];
+    get("final-point").textContent = step === 3 ? "(√2, √2) ≈ (1.414, 1.414)" : "(·, ·)";
+    get("final").toggleAttribute("data-ready", step === 3);
+    get("result").parentElement.toggleAttribute("data-ready", step === 3);
+    [...get("left").children].forEach((cell, index) => {
+      cell.classList.toggle("fkm-active", step === 1 && index < 6 && index % 3 !== 2);
+      cell.classList.toggle("fkm-translation", step === 2 && (index === 2 || index === 5));
+    });
+    get("next").disabled = step === 3;
+    get("progress").textContent = step + " / 3 steps";
+    get("play").textContent = timer ? "Pause" : step === 3 ? "Replay calculation" : "Play calculation";
+    get("play").setAttribute("aria-pressed", String(timer !== null));
+    animate();
+  }
   function stop() {
-    if (timer === null) return;
     clearInterval(timer);
     timer = null;
-    render();
   }
-
   function advance() {
-    if (step === extractionStep) return;
-    step += 1;
-    if (step === extractionStep && timer !== null) {
-      stop();
-      return;
-    }
+    step = Math.min(3, step + 1);
+    if (step === 3) stop();
     render();
   }
-
-  playButton.addEventListener("click", () => {
-    if (timer !== null) {
-      stop();
-      return;
-    }
-    if (step === extractionStep) step = 0;
-    timer = setInterval(advance, delay);
+  get("next").addEventListener("click", () => { stop(); advance(); });
+  get("reset").addEventListener("click", () => { stop(); step = 0; render(); });
+  get("play").addEventListener("click", () => {
+    if (timer) { stop(); render(); return; }
+    if (step === 3) step = 0;
+    timer = setInterval(advance, 1900);
     advance();
-  });
-  nextButton.addEventListener("click", () => {
-    stop();
-    advance();
-  });
-  byId("fkm-reset").addEventListener("click", () => {
-    stop();
-    step = 0;
-    render();
   });
   document.addEventListener("deck-slide-change", (event) => {
-    if (event.detail?.id !== slide.id) stop();
+    if (event.detail.id !== slide.id) {
+      stop();
+      cancelAnimationFrame(animation);
+      get("play").textContent = step === 3 ? "Replay calculation" : "Play calculation";
+      get("play").setAttribute("aria-pressed", "false");
+    } else draw();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
+    if (document.hidden) {
+      stop();
+      cancelAnimationFrame(animation);
+    }
   });
   render();
 })();
@@ -3638,6 +3567,163 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYWZi32pJCQRBEiSxcQfb/gvsAImNWAgSY79ZX/W1TDay
   selector.addEventListener("change", bitPlayback.restart);
 })();
 
+
+(() => {
+  const plot = document.getElementById("planning-space");
+  const arm = document.getElementById("planning-arm");
+  const output = document.getElementById("planning-angles");
+  const play = document.getElementById("planning-play");
+  const path = [[-65, 60], [-65, 145], [95, 145], [95, -60]];
+  const obstacle = [1.25, .55];
+  const radius = .25;
+  const radians = Math.PI / 180;
+  const duration = 10000;
+  const green = "#12675e";
+  const coral = "#b95341";
+  const ink = "#193c43";
+  const map = ([a, b]) => [62 + (a + 180) / 360 * 548, 250 - (b + 180) / 360 * 222];
+  const workspace = ([x, y]) => [190 + 70 * x, 180 - 70 * y];
+  let elapsed = 0;
+  let started = 0;
+  let frame = null;
+
+  function prepare(canvas, width, height) {
+    canvas.width = width * 2;
+    canvas.height = height * 2;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(2, 2);
+    return ctx;
+  }
+  const ctx = prepare(plot, 640, 300);
+  const robot = prepare(arm, 430, 300);
+  const backdrop = document.createElement("canvas");
+  const background = prepare(backdrop, 640, 300);
+
+  function joints([first, second]) {
+    const a = first * radians;
+    const b = (first + second) * radians;
+    const elbow = [Math.cos(a), Math.sin(a)];
+    return [[0, 0], elbow, [elbow[0] + Math.cos(b), elbow[1] + Math.sin(b)]];
+  }
+  function segmentDistance(a, b) {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const fraction = Math.max(0, Math.min(1, ((obstacle[0] - a[0]) * dx + (obstacle[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(a[0] + fraction * dx - obstacle[0], a[1] + fraction * dy - obstacle[1]);
+  }
+  function collides(angles) {
+    const [base, elbow, tip] = joints(angles);
+    return Math.min(segmentDistance(base, elbow), segmentDistance(elbow, tip)) <= radius;
+  }
+  function stroke(context, points, color, width = 1, dash = []) {
+    context.beginPath();
+    context.moveTo(...points[0]);
+    for (const point of points.slice(1)) context.lineTo(...point);
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.setLineDash(dash);
+    context.stroke();
+    context.setLineDash([]);
+  }
+  function text(context, value, position, color = ink, size = 14) {
+    context.font = size + 'px "Segoe UI", sans-serif';
+    context.fillStyle = color;
+    context.fillText(value, ...position);
+  }
+  function dot(context, point, color, size = 5) {
+    context.beginPath();
+    context.arc(...point, size, 0, Math.PI * 2);
+    context.fillStyle = color;
+    context.fill();
+  }
+  function mix(a, b, fraction) {
+    return a.map((value, index) => value + (b[index] - value) * fraction);
+  }
+  function anglesAt(fraction) {
+    const position = Math.min(2.999999, fraction * (path.length - 1));
+    const segment = Math.floor(position);
+    return mix(path[segment], path[segment + 1], position - segment);
+  }
+
+  // Check the full displayed path, including the interiors of all segments.
+  for (let sample = 0; sample <= 1200; sample += 1) {
+    if (collides(anglesAt(sample / 1200))) throw new Error("The illustrative motion path crosses the obstacle.");
+  }
+  background.fillStyle = "#d98b7e";
+  for (let first = -180; first < 180; first += 2) {
+    for (let second = -180; second < 180; second += 2) {
+      if (!collides([first + 1, second + 1])) continue;
+      const [x, y] = map([first, second + 2]);
+      background.fillRect(x, y, 548 / 180 + .4, 222 / 180 + .4);
+    }
+  }
+  for (let tick = -180; tick <= 180; tick += 90) {
+    const [x, y] = map([tick, tick]);
+    stroke(background, [[x, 28], [x, 250]], "#bac9bf");
+    stroke(background, [[62, y], [610, y]], "#bac9bf");
+    text(background, String(tick), [x - 12, 272], "#59736b", 12);
+    text(background, String(tick), [25, y + 4], "#59736b", 12);
+  }
+  text(background, "θ₁ (degrees)", [289, 295]);
+  text(background, "θ₂", [21, 14]);
+  text(background, "Blocked", map([13, -8]), "#702e27", 15);
+  stroke(background, [map(path[0]), map(path.at(-1))], "#8b8c7d", 2, [5, 5]);
+  stroke(background, path.map(map), green, 3);
+  dot(background, map(path[0]), green);
+  dot(background, map(path.at(-1)), green);
+  text(background, "Start", [map(path[0])[0] - 40, map(path[0])[1] + 6], green);
+  text(background, "Goal", [map(path.at(-1))[0] + 9, map(path.at(-1))[1] + 5], green);
+
+  function draw() {
+    const angles = anglesAt(elapsed / duration);
+    ctx.clearRect(0, 0, 640, 300);
+    ctx.drawImage(backdrop, 0, 0, 640, 300);
+    dot(ctx, map(angles), "#f7fff9", 8);
+    dot(ctx, map(angles), green, 4.5);
+    robot.clearRect(0, 0, 430, 300);
+    stroke(robot, [workspace([-2, 0]), workspace([2, 0])], "#b5c5ba");
+    stroke(robot, [workspace([0, -1.4]), workspace([0, 2])], "#b5c5ba");
+    const [base, elbow, tip] = joints(angles).map(workspace);
+    stroke(robot, [base, elbow], green, 7);
+    stroke(robot, [elbow, tip], "#cd755b", 7);
+    dot(robot, base, ink, 7);
+    dot(robot, elbow, green, 6);
+    dot(robot, tip, green, 5);
+    dot(robot, workspace(obstacle), "#d98b7e", radius * 70);
+    text(robot, "Obstacle", [workspace(obstacle)[0] + 24, workspace(obstacle)[1] + 4], coral);
+    text(robot, "x", workspace([2.15, -.05]), "#59736b");
+    text(robot, "y", workspace([-.07, 2.15]), "#59736b");
+    text(robot, "Both links stay clear", [119, 286], green, 15);
+    output.textContent = "θ₁ = " + angles[0].toFixed(0).replace("-", "−") + "° · θ₂ = " + angles[1].toFixed(0).replace("-", "−") + "°";
+    output.dataset.colliding = String(collides(angles));
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = elapsed >= duration ? "Replay path" : "Play path";
+    play.setAttribute("aria-pressed", "false");
+  }
+  function advance(now) {
+    elapsed = Math.min(duration, now - started);
+    draw();
+    if (elapsed >= duration) { stop(); return; }
+    frame = requestAnimationFrame(advance);
+  }
+  play.addEventListener("click", () => {
+    if (frame !== null) { stop(); return; }
+    if (elapsed >= duration) elapsed = 0;
+    started = performance.now() - elapsed;
+    play.textContent = "Pause path";
+    play.setAttribute("aria-pressed", "true");
+    frame = requestAnimationFrame(advance);
+  });
+  document.getElementById("planning-reset").addEventListener("click", () => { elapsed = 0; stop(); draw(); });
+  document.addEventListener("deck-slide-change", (event) => { if (event.detail.id !== "outlook") stop(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  draw();
+})();
 
 (() => {
   "use strict";
