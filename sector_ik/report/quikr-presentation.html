@@ -754,6 +754,43 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 .qk-bits-controls p strong { font-family: var(--mono); color: var(--yaw); margin-right: 3px; }
 
 
+/* Bit-by-bit direction tests, with the same fixed stage as the existing deck. */
+#sectors.sector-bit-slide .slide-header { margin-bottom: 16px; }
+#sectors.sector-bit-slide h2 { font-size: 46px; }
+#sectors.sector-bit-slide .intro { font-size: 22px; margin-top: 12px; }
+.sector-target { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; margin-bottom: 13px; color: var(--muted); }
+.sector-target strong { color: var(--ink); font-weight: 550; }
+.sector-target span { color: var(--yaw); }
+.sector-bit-layout { display: grid; grid-template-columns: 660px 446px; gap: 30px; }
+.sector-planes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sector-plane { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #0d1e29; }
+.sector-plane[data-current="true"] { border-color: var(--plane-color); }
+.sector-plane figcaption { padding: 11px 12px 0; margin: 0; font-size: 17px; color: var(--plane-color); font-weight: 650; }
+.sector-plane figcaption small { display: block; color: var(--muted); font: 14px var(--mono); margin-top: 5px; }
+.sector-plane canvas { width: 100%; height: auto; }
+.sector-bit-word { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px 12px; }
+.sector-bit-register { display: flex; gap: 6px; }
+.sector-bit-word span { display: grid; place-items: center; width: 36px; height: 34px; border: 1px solid #3c5868; color: #7e939e; background: #102733; border-radius: 4px; font: 23px var(--mono); }
+.sector-bit-word span[data-known="true"] { color: var(--plane-color); border-color: var(--plane-color); background: #1b3640; }
+.sector-bit-word small { color: var(--muted); font-size: 14px; margin-left: 5px; }
+.sector-tests-work { padding-top: 5px; }
+.sector-tests-work .small-label { font-size: 12px; letter-spacing: .1em; }
+.sector-tests-work .integer-test-description { color: var(--muted); font-size: 18px; line-height: 1.45; margin-top: 11px; }
+.sector-tests-work .table-example { margin-top: 12px; font-size: 16px; color: var(--muted); }
+.sector-tests-work .sector-rule { font-size: 28px; margin: 7px 0 5px; }
+.sector-tests-work .test-table { font-size: 17px; }
+.sector-tests-work .test-table th, .sector-tests-work .test-table td { padding: 6px 5px; }
+.sector-tests-work .word-result { gap: 14px; margin-top: 11px; }
+.sector-tests-work .word-result code { font-size: 28px; }
+.sector-tests-work .word-result span { font-size: 15px; }
+.sector-bit-controls { margin-top: 13px; display: flex; gap: 16px; align-items: center; }
+.sector-bit-controls .qk-playback { gap: 6px; }
+.sector-bit-controls .qk-playback button { padding: 7px 10px; }
+#sector-test-status { font-size: 16px; line-height: 1.35; color: var(--muted); max-width: 760px; }
+#sector-test-status strong { color: var(--ink); }
+#directions .reachability-note { max-width: 1050px; font-size: 19px; margin-top: 30px; }
+.ng-state .ng-grid-settings { color: var(--muted); font-size: 13px; margin-top: 7px; }
+
 .quikr-splash {
   isolation: isolate;
   background: radial-gradient(ellipse at 77% 49%, #064b5f 0%, #122947 27%, #0a1528 55%, #080c18 80%);
@@ -1199,6 +1236,7 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
             </div>
             <figure class="ng-state-figure" aria-labelledby="ng-sample-title" data-step="0">
               <figcaption id="ng-sample-title">Two-joint example <span>Target (1, 1)</span></figcaption>
+              <p class="ng-grid-settings">2 bits per joint · 4 angles per joint · 16 configurations</p>
               <div class="ng-state-grid" id="ng-state-grid" aria-label="Sixteen candidate joint words and their positions"></div>
               <div class="ng-state-caption">
                 <p class="ng-state-status" id="ng-state-status" aria-live="polite"></p>
@@ -1536,7 +1574,7 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
               <div><span class="small-label pitch">Pitch direction</span><p class="math">(<i>X</i>² + <i>Y</i>² + <i>T</i>² − 2<i>D</i>², 2<i>DT</i>)</p><p class="operand-caption">On the surface, <span class="math">(<i>U</i>, <i>V</i>) = 2<i>D</i>²(cos <span class="pitch">β</span>, sin <span class="pitch">β</span>)</span>.</p></div>
             </div>
           </div>
-          <p class="slide-callout">The pitch identity holds on the reachable surface. An off-surface input still yields a sector word and requires a separate reachability check.</p>
+          <p class="slide-callout reachability-note">A separate classical check asks whether the target lies on the surface this arm can reach, allowing for coordinate rounding. The circuit still returns angle bits for an unreachable target, so those bits alone do not confirm a valid pose.</p>
           <p class="source-line">QuIKR manuscript · Reversible pitch arithmetic</p>
           <template class="speaker-notes">
             <p>Expanding the circle gives r²+s²−2=2(r−1), and r−1=cos β on the surface. Since s=sin β, the unscaled pitch vector is exactly 2(cos β, sin β). In fixed point, multiplying by D² gives (U,V). Only the direction matters, so the overall positive scale cancels.</p>
@@ -1545,20 +1583,32 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           </template>
         </section>
 
-        <section id="sectors" class="slide" aria-labelledby="sectors-heading" hidden>
+        <section id="sectors" class="slide sector-bit-slide" aria-labelledby="sectors-heading" hidden>
           <header class="slide-header">
             <p class="overline">Sector tests</p>
-            <h2 id="sectors-heading" tabindex="-1">Each selected ray decides one bit</h2>
-            <p class="intro">Signs select the quadrant. In its local coordinates <span class="math">(<i>a</i>, <i>b</i>)</span>, a ray <span class="math">(<i>C</i>, <i>S</i>)</span> gives a test for the next bit.</p>
+            <h2 id="sectors-heading" tabindex="-1">Each bit narrows where the point can lie</h2>
+            <p class="intro">Each bit asks which half of the remaining circular region contains the target direction.</p>
           </header>
-          <div class="sector-grid">
-            <figure class="diagram-frame sector-visual">
-              <canvas id="sector-diagram" width="412" height="337" role="img" aria-label="First-quadrant plot of vector (3, 2), above the 53 over 128 ray and just below the 43 over 64 ray."></canvas>
-            </figure>
-            <div class="sector-work">
-              <p class="small-label"><span class="math">(<i>u</i>, <i>v</i>) = (−2, 3)</span> · Quadrant <code>01</code> · <span class="math">(<i>a</i>, <i>b</i>) = (3, 2)</span></p>
+          <div class="sector-target"><strong>Tool target ≈ (−0.750, 1.299, 1.866)</strong><span>4 bits per joint · 16 angular sectors</span></div>
+          <div class="sector-bit-layout">
+            <div class="sector-planes">
+              <figure class="sector-plane" style="--plane-color: var(--yaw)">
+                <figcaption>1 · Yaw direction plane<small>(X, Y) = (−96, 166)</small></figcaption>
+                <canvas id="sector-yaw-plane" width="322" height="268" role="img" aria-label="Yaw direction and the remaining angular region."></canvas>
+                <div class="sector-bit-word"><div id="sector-yaw-word" class="sector-bit-register" aria-label="Four yaw bits"><span>·</span><span>·</span><span>·</span><span>·</span></div><small>α</small></div>
+              </figure>
+              <figure class="sector-plane" style="--plane-color: var(--pitch)">
+                <figcaption>2 · Pitch direction plane<small>(U, V) = (16325, 28416)</small></figcaption>
+                <canvas id="sector-pitch-plane" width="322" height="268" role="img" aria-label="Pitch direction and the remaining angular region."></canvas>
+                <div class="sector-bit-word"><div id="sector-pitch-word" class="sector-bit-register" aria-label="Four pitch bits"><span>·</span><span>·</span><span>·</span><span>·</span></div><small>β</small></div>
+              </figure>
+            </div>
+            <div class="sector-tests-work">
+              <p class="small-label">How the integer tests are made</p>
+              <p class="integer-test-description">The tests use integer approximations of trig values calculated classically. The circuit compares integer products.</p>
+              <p class="table-example">5-bit example · local (a, b) = (3, 2) · quadrant <code>01</code></p>
               <p class="math sector-rule"><i>b</i><sub><i>j</i></sub> = [<i>C</i><i>b</i> ≥ <i>S</i><i>a</i>]</p>
-              <table class="test-table" aria-label="Three refinement tests for the sample direction">
+              <table class="test-table" aria-label="Three refinement tests for the separate five-bit example">
                 <thead><tr><th scope="col">Ray test at <i>P</i> = 7</th><th scope="col">Products</th><th scope="col">Bit</th></tr></thead>
                 <tbody>
                   <tr><th scope="row"><span class="math"><i>b</i> ≥ <i>a</i></span></th><td>2 &lt; 3</td><td>0</td></tr>
@@ -1566,15 +1616,19 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
                   <tr><th scope="row"><span class="math">64<i>b</i> ≥ 43<i>a</i></span></th><td>128 &lt; 129</td><td>0</td></tr>
                 </tbody>
               </table>
-              <div class="word-result"><code><span class="yaw">01</span>010</code><span><span class="math">10 × 360° / 32 = 112.5°</span> nominal lower edge</span></div>
+              <div class="word-result"><code><span class="yaw">01</span>010</code><span>112.5° nominal lower edge</span></div>
             </div>
           </div>
-          <p class="source-line">QuIKR manuscript · Dividing rays and sector boundaries</p>
+          <div class="sector-bit-controls">
+            <div class="qk-playback"><button id="sector-test-play" type="button" aria-pressed="false">Play tests</button><button id="sector-test-step" type="button">Next bit</button><button id="sector-test-reset" type="button">Reset</button></div>
+            <p id="sector-test-status" aria-live="polite" role="status"></p>
+          </div>
+          <p class="source-line">QuIKR · F = P = 7 · Shading retains possible directions · Dashed line marks the current boundary</p>
           <template class="speaker-notes">
-            <p>Read top to bottom. Quadrant II starts at 90°, so converting to local coordinates swaps the two magnitudes. The first test decides the diagonal. The existing prefix chooses the next rational ray. As an oriented determinant, Cb−Sa gives the sign without division.</p>
-            <p>Equality writes one and selects the counterclockwise child. For example, (u,v)=(−43,64) lies exactly on the final 43/64 ray and yields 01011. The zero-vector convention is all zeros.</p>
-            <p>The true angle for (−2,3) is about 123.69°. The word represents the bin’s nominal lower edge. The exact vector and the 43/64 ray are too close to separate at this diagram’s scale.</p>
-            <p class="note-source">Source · QuIKR manuscript, “Dividing rays and sector boundaries” and the P=7 comparison table</p>
+            <p>The animation starts with the reachable tool target generated by 120° yaw and 60° pitch. At F=7, rounding gives (X,Y,Z)=(−96,166,239), T=111, U=16325 and V=28416. The rounding is why the encoded directions differ slightly from exactly 120° and 60°. Their plotted lengths are normalized to keep both arrows visible.</p>
+            <p>Run four tests in the horizontal yaw direction plane, then four in the pitch direction plane. Every answer keeps one half of the candidate angular region. The fixed arrows show the direction being located, while the shading shows what the output prefix has established. The four-bit output gives α=0101 and β=0010, with nominal lower-edge values 112.5° and 45°. It identifies an angular bin, so a four-bit decoded pose can have Cartesian error.</p>
+            <p>The first two bits select a half-plane and quadrant using signs, with axis corrections. Later boundaries use integer approximations of tan(π/8) and its reflected slopes; the animation uses (C,S)=(1,1), (128,53) and (53,128) from the P=7 implementation. Its shaded boundaries follow these actual integer tests. Displayed degree ranges and question angles are nominal values.</p>
+            <p>The preserved table is a separate five-bit example. In quadrant II, (u,v)=(−2,3) becomes (a,b)=(3,2). The three comparisons write 010 after the quadrant prefix 01. Equality selects the counterclockwise sector; the zero-vector convention is all zeros.</p>
           </template>
         </section>
 
@@ -1858,33 +1912,6 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
     ctx.fill();
   }
 
-  function sector(ctx) {
-    const origin = xy(48, 291);
-    const point = (a, b) => xy(origin[0] + 73 * a, origin[1] - 73 * b);
-    const target = point(3, 2);
-    for (const v of [1, 2, 3]) {
-      line(ctx, [point(v, 0), point(v, 3.49)], "#28404c");
-      line(ctx, [point(0, v), point(4.25, v)], "#28404c");
-      label(ctx, String(v), point(v, 0)[0], 311, { size: 13, align: "center" });
-      label(ctx, String(v), 34, point(0, v)[1], { size: 13, align: "right" });
-    }
-    polygon(ctx, [origin, point(3.98, 3.98 * 53 / 128), point(3.98, 3.47), point(3.47, 3.47)], "#23616e55");
-    arrow(ctx, origin, point(4.45, 0), "#78929f", 1.4);
-    arrow(ctx, origin, point(0, 3.6), "#78929f", 1.4);
-    label(ctx, "a", 384, 305, { size: 20, family: math, color: ink });
-    label(ctx, "b", 32, 22, { size: 20, family: math, color: ink });
-    line(ctx, [origin, point(3.51, 3.51)], "#72a9b0", 1.6);
-    line(ctx, [origin, point(4.04, 4.04 * 53 / 128)], "#6ba1a8", 1.6);
-    line(ctx, [origin, point(4.04, 4.04 * 43 / 64)], yaw, 1.9, [5, 6]);
-    arrow(ctx, origin, target, pitch, 2.6, 12);
-    dot(ctx, target, pitch, 4.5);
-    label(ctx, "b = a", 173, 144, { family: math, size: 18, align: "right" });
-    label(ctx, "43/64 ray", 351, 91, { color: yaw, size: 14 });
-    label(ctx, "53/128 ray", 314, 191, { size: 14 });
-    line(ctx, [xy(target[0] + 3, target[1] + 6), xy(280, 165), xy(289, 165)], pitch, 1.25);
-    label(ctx, "(3, 2)", 294, 163, { color: pitch, family: math, size: 19 });
-  }
-
   const scalingData = {"cuccaro": [15036, 17486, 24780, 37338, 60816, 114366, 202412, 406882], "gidney": [8316, 9336, 11450, 15168, 22286, 38716, 66762, 132232]};
 
   function scaling(ctx) {
@@ -1912,7 +1939,6 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
 
   // Keep labels and line work sharp without making the drawings depend on viewport size.
   for (const [id, draw] of [
-    ["sector-diagram", sector],
     ["scaling-chart", scaling]
   ]) {
     const canvas = document.getElementById(id);
@@ -3926,6 +3952,187 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
   selector.addEventListener("change", bitPlayback.restart);
 })();
 
+
+(() => {
+  "use strict";
+  const get = (id) => document.getElementById(id);
+  const slide = get("sectors");
+  const play = get("sector-test-play");
+  const next = get("sector-test-step");
+  const status = get("sector-test-status");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const quarter = Math.PI / 2;
+  const turn = Math.PI * 2;
+  const planes = [
+    { id: "yaw", label: "Yaw", symbol: "α", vector: [-96, 166], axes: ["X", "Y"], color: "#76e7df" },
+    { id: "pitch", label: "Pitch", symbol: "β", vector: [16325, 28416], axes: ["U", "V"], color: "#ff9e7e" },
+  ];
+  // The coefficients are the P=7 boundaries used by sector_ik.sectors.
+  // The diagonal is exact; the next cut uses rounded tan(pi/8) = 53/128.
+  function tests([u, v]) {
+    const first = Number(v < 0 || (v === 0 && u < 0));
+    const second = Number(u < 0) ^ first ^ Number(u === 0 && v > 0);
+    const a = second ? Math.abs(v) : Math.abs(u);
+    const b = second ? Math.abs(u) : Math.abs(v);
+    const third = Number(b >= a);
+    const [c, s] = third ? [53, 128] : [128, 53];
+    const fourth = Number(c * b >= s * a);
+    const quadrant = first * 2 + second;
+    const low2 = quadrant * quarter;
+    const low3 = low2 + third * quarter / 2;
+    const high3 = low2 + (third + 1) * quarter / 2;
+    const split = low2 + Math.atan2(s, c);
+    return {
+      bits: [first, second, third, fourth],
+      a, b, c, s,
+      regions: [[0, turn], [first * Math.PI, (first + 1) * Math.PI],
+        [low2, low2 + quarter], [low3, high3],
+        fourth ? [split, high3] : [low3, split]],
+      cuts: [Math.PI, first * Math.PI + quarter, low2 + quarter / 2, split],
+    };
+  }
+  for (const plane of planes) {
+    plane.canvas = get("sector-" + plane.id + "-plane");
+    plane.ctx = plane.canvas.getContext("2d");
+    plane.canvas.width = 644;
+    plane.canvas.height = 536;
+    plane.ctx.setTransform(2, 0, 0, 2, 0, 0);
+    plane.tests = tests(plane.vector);
+    plane.word = get("sector-" + plane.id + "-word");
+    plane.angle = Math.atan2(plane.vector[1], plane.vector[0]);
+  }
+  let stage = 0;
+  let animation = null;
+  let timer = null;
+  let transitionStart = 0;
+  let fromRegions = planes.map(() => [0, turn]);
+  let shownRegions = planes.map(() => [0, turn]);
+  const questions = [
+    "In the lower half? No → bit 0.",
+    "In the second 90° part of this half? Yes → bit 1.",
+    "Past 135° in this quadrant? No → bit 0.",
+    "Past the 112.5° boundary? Yes → bit 1.",
+    "In the lower half? No → bit 0.",
+    "In the second 90° part of this half? No → bit 0.",
+    "Past 45° in this quadrant? Yes → bit 1.",
+    "Past the 67.5° boundary? No → bit 0.",
+  ];
+
+  function decided(index) { return Math.max(0, Math.min(4, stage - index * 4)); }
+  function label(ctx, value, x, y, color = "#a8bac7", size = 14, align = "center") {
+    ctx.fillStyle = color;
+    ctx.font = size + 'px "Segoe UI", sans-serif';
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    ctx.fillText(value, x, y);
+  }
+  function point(angle, radius) { return [161 + radius * Math.cos(angle), 133 - radius * Math.sin(angle)]; }
+  function line(ctx, start, end, color, width = 1, dash = []) {
+    ctx.beginPath(); ctx.moveTo(...start); ctx.lineTo(...end);
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function fillSector(ctx, region, color) {
+    ctx.beginPath(); ctx.moveTo(161, 133);
+    ctx.arc(161, 133, 94, -region[0], -region[1], true);
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+  function draw(plane, index, region) {
+    const { ctx, color } = plane;
+    const count = decided(index);
+    const active = stage > index * 4 && stage <= (index + 1) * 4;
+    ctx.clearRect(0, 0, 322, 268);
+    if (active && count > 0) fillSector(ctx, plane.tests.regions[count - 1], color + "13");
+    fillSector(ctx, region, color + "55");
+    ctx.beginPath(); ctx.arc(161, 133, 94, 0, turn);
+    ctx.strokeStyle = "#53717e"; ctx.lineWidth = 1.3; ctx.stroke();
+    for (let n = 0; n < 16; n++) line(ctx, point(n * turn / 16, 91), point(n * turn / 16, 98), "#68848f");
+    line(ctx, [44, 133], [278, 133], "#405967");
+    line(ctx, [161, 19], [161, 240], "#405967");
+    label(ctx, plane.axes[0], 291, 133, "#a8bac7", 15);
+    label(ctx, plane.axes[1], 161, 9, "#a8bac7", 15);
+    label(ctx, "90°", 188, 32, "#7c98a6", 11);
+    label(ctx, "180°", 38, 151, "#7c98a6", 11);
+    label(ctx, "0°", 267, 151, "#7c98a6", 11);
+    if (count) {
+      for (const edge of plane.tests.regions[count]) line(ctx, [161, 133], point(edge, 94), color, 1.4);
+      if (active) line(ctx, [161, 133], point(plane.tests.cuts[count - 1], 103), "#e3e7e9", 1.6, [4, 5]);
+    }
+    // The arrow always points toward the same encoded target direction.
+    const end = point(plane.angle, 78);
+    line(ctx, [161, 133], end, color, 3);
+    for (const delta of [-.48, .48]) {
+      const wing = [end[0] - 11 * Math.cos(plane.angle + delta), end[1] + 11 * Math.sin(plane.angle + delta)];
+      line(ctx, wing, end, color, 2.5);
+    }
+    ctx.beginPath(); ctx.arc(...end, 3.5, 0, turn); ctx.fillStyle = color; ctx.fill();
+    const targetLabel = plane.id === "yaw" ? [65, 50] : [267, 51];
+    label(ctx, "Target direction", ...targetLabel, color, 13);
+    const nominalWidth = 360 / 2 ** count;
+    const prefix = plane.tests.bits.slice(0, count).reduce((number, bit) => number * 2 + bit, 0);
+    const interval = count ? prefix * nominalWidth + "°–" + (prefix + 1) * nominalWidth + "°" : "All directions";
+    label(ctx, interval, 161, 254, count ? color : "#a8bac7", 15);
+    plane.canvas.dataset.bits = plane.tests.bits.slice(0, count).join("").padEnd(4, "·");
+    plane.canvas.dataset.low = String(region[0]);
+    plane.canvas.dataset.high = String(region[1]);
+  }
+  function paint(now) {
+    const fraction = reduced.matches ? 1 : Math.min(1, (now - transitionStart) / 650);
+    const eased = fraction * fraction * (3 - 2 * fraction);
+    planes.forEach((plane, index) => {
+      const target = plane.tests.regions[decided(index)];
+      shownRegions[index] = target.map((value, edge) => fromRegions[index][edge] + (value - fromRegions[index][edge]) * eased);
+      draw(plane, index, shownRegions[index]);
+    });
+    animation = fraction < 1 ? requestAnimationFrame(paint) : null;
+  }
+  function render(animate = true) {
+    cancelAnimationFrame(animation);
+    fromRegions = shownRegions.map((region) => [...region]);
+    planes.forEach((plane, index) => {
+      const count = decided(index);
+      const active = stage > index * 4 && stage <= (index + 1) * 4;
+      plane.canvas.closest("figure").dataset.current = String(active);
+      [...plane.word.children].forEach((cell, bit) => {
+        cell.textContent = bit < count ? String(plane.tests.bits[bit]) : "·";
+        cell.dataset.known = String(bit < count);
+      });
+      plane.canvas.setAttribute("aria-label", plane.label + " direction (" + plane.vector.join(", ") + "). " + count + " of 4 bits decided. Word " + plane.tests.bits.slice(0, count).join("").padEnd(4, "·") + ". Shading shows the remaining possible directions.");
+    });
+    const lead = document.createElement("strong");
+    lead.textContent = stage === 0 ? "Test yaw, then pitch. " : (stage <= 4 ? "Yaw " : "Pitch ") + "bit " + ((stage - 1) % 4 + 1) + "/4. ";
+    const message = stage === 0 ? "The arrow stays fixed. Each answer keeps half of the shaded region." : questions[stage - 1];
+    status.replaceChildren(lead, document.createTextNode(message));
+    if (stage === 8) status.append(document.createTextNode(" Result α = 0101, β = 0010."));
+    slide.dataset.sectorStage = String(stage);
+    next.disabled = stage >= 8;
+    play.textContent = timer !== null ? "Pause" : stage === 8 ? "Replay tests" : stage > 0 ? "Continue" : "Play tests";
+    play.setAttribute("aria-pressed", String(timer !== null));
+    transitionStart = performance.now() - (animate ? 0 : 650);
+    paint(performance.now());
+  }
+  function pause() {
+    clearInterval(timer); timer = null;
+    play.textContent = stage === 8 ? "Replay tests" : stage > 0 ? "Continue" : "Play tests";
+    play.setAttribute("aria-pressed", "false");
+  }
+  function advance() {
+    if (stage < 8) stage++;
+    if (stage === 8) pause();
+    render();
+  }
+  play.addEventListener("click", () => {
+    if (timer !== null) { pause(); return; }
+    if (stage === 8) { stage = 0; render(false); }
+    timer = setInterval(advance, 1700);
+    advance();
+  });
+  next.addEventListener("click", () => { pause(); advance(); });
+  get("sector-test-reset").addEventListener("click", () => { pause(); stage = 0; render(false); });
+  function suspend() { pause(); render(false); }
+  document.addEventListener("deck-slide-change", (event) => { if (event.detail.id !== "sectors") suspend(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) suspend(); });
+  render(false);
+})();
 
 (() => {
   const plot = document.getElementById("planning-space");
