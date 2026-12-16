@@ -18,6 +18,8 @@ target angle pair; the probability heatmap shows the evolving state.
 
 The datasets are captured output from the actual QuIKR and Grover
 simulators. The arm animations are recorded MuJoCo frames for those stages.
+The portable player's recorded arm frames have fixed camera angles. The live
+MuJoCo server supports dragging the arm image to orbit and zoom its camera.
 This portable player replays the results; it does not recompute quantum
 circuits. Python, MuJoCo, and an Internet connection are not needed to play it.
 The default browser must support WebGL and JavaScript modules.
@@ -34,7 +36,7 @@ the new unsigned executable (error 4551), so its frozen runtime test could
 not run. No application-control settings were changed.
 
 Torus-IK-Demos.source-self-test.json records the separate source player test:
-all 113 bundled assets were checked by SHA256 and served over HTTP; the six
+all bundled assets were checked by SHA256 and served over HTTP; the six
 recording stages, 96 MuJoCo PNGs, and Tcl/Tk runtime were validated.
 SHA256SUMS.txt identifies the executable.
 

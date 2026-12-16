@@ -16,11 +16,12 @@ class FakeRenderer:
         self.closed = False
         self.failure = None
 
-    def render(self, pose, frame):
+    def render(self, pose, frame, camera=None, image_format='png'):
         if self.failure:
             raise RuntimeError(self.failure)
-        self.calls.append((pose, frame))
-        return b'\x89PNG\r\n\x1a\nexample'
+        self.calls.append((pose, frame, camera, image_format) if image_format == 'jpeg' else
+                          (pose, frame) if camera is None else (pose, frame, camera))
+        return b'\xff\xd8\xffexample' if image_format == 'jpeg' else b'\x89PNG\r\n\x1a\nexample'
 
     def close(self):
         self.closed = True
@@ -36,7 +37,7 @@ class FrameDisconnectTests(unittest.TestCase):
         handler.wfile = Mock()
         handler.wfile.write.side_effect = ConnectionAbortedError(10053, 'Preview cancelled')
 
-        handler.render_robot_png({}, 15)
+        handler.render_robot_image({}, 15)
 
         handler.send_response.assert_called_once_with(200)
         handler.wfile.write.assert_called_once_with(b'\x89PNG\r\n\x1a\nexample')
@@ -218,6 +219,46 @@ class RobotApiTests(unittest.TestCase):
         self.assertEqual(frame, 15)
         self.assertEqual(self.request('GET', '/api/simulation')[2], before)
         self.assertEqual(self.request('GET', '/api/robot/default-frame?angles=0,0')[0], 400)
+
+    def test_camera_orbit_is_routed_without_changing_joint_pose_or_session(self):
+        selected = self.step(0)
+        before = self.request('GET', self.frame_path())[2]
+        path = self.frame_path() + '&cameraAzimuth=45&cameraElevation=12&cameraZoom=0.8'
+        self.assertEqual(self.request('GET', path)[0], 200)
+        pose, frame, camera = self.renderer.calls[-1]
+        self.assertEqual(camera, (45.0, 12.0, .8))
+        self.assertEqual(frame, 15)
+        self.assertEqual(pose['angles'], selected['robot']['poses'][0]['angles'])
+        self.assertEqual(before, self.request('GET', path)[2])
+        self.assertEqual(self.request('GET', self.frame_path(session='wrong') + '&cameraAzimuth=45&cameraElevation=12&cameraZoom=0.8')[0], 409)
+        self.assertEqual(self.request('GET', '/api/robot/default-frame?cameraAzimuth=45&cameraElevation=12&cameraZoom=0.8')[0], 200)
+        self.assertEqual(self.renderer.calls[-1][2], (45.0, 12.0, .8))
+        demo = '/api/robot/demo-frame?demo=grover&step=2&basisIndex=13&frame=15'
+        self.assertEqual(self.request('GET', demo + '&cameraAzimuth=45&cameraElevation=12&cameraZoom=0.8')[0], 200)
+        self.assertEqual(self.renderer.calls[-1][2], (45.0, 12.0, .8))
+        for invalid in ('&cameraAzimuth=45', '&cameraAzimuth=nan&cameraElevation=0&cameraZoom=1',
+                        '&cameraAzimuth=400&cameraElevation=0&cameraZoom=1',
+                        '&cameraAzimuth=1&cameraElevation=0&cameraZoom=0',
+                        '&cameraAzimuth=1&cameraAzimuth=2&cameraElevation=0&cameraZoom=1'):
+            self.assertEqual(self.request('GET', self.frame_path() + invalid)[0], 400)
+
+    def test_interactive_camera_frames_use_compact_jpeg_without_changing_png_routes(self):
+        self.step(0)
+        paths = (self.frame_path(), '/api/robot/default-frame',
+                 '/api/robot/demo-frame?demo=grover&step=2&basisIndex=13&frame=15')
+        for path in paths:
+            separator = '&' if '?' in path else '?'
+            orbit = path + separator + 'cameraAzimuth=20&cameraElevation=5&cameraZoom=1'
+            with self.subTest(path=path):
+                png = self.request('GET', orbit)
+                jpeg = self.request('GET', orbit + '&format=jpeg')
+                self.assertEqual(png[1]['Content-Type'], 'image/png')
+                self.assertEqual(jpeg[0], 200)
+                self.assertEqual(jpeg[1]['Content-Type'], 'image/jpeg')
+                self.assertTrue(jpeg[2].startswith(b'\xff\xd8\xff'))
+                self.assertEqual(self.renderer.calls[-1][-1], 'jpeg')
+                self.assertEqual(self.renderer.calls[-1][2], (20.0, 5.0, 1.0))
+            self.assertEqual(self.request('GET', orbit + '&format=png')[0], 400)
 
     def test_overlapping_pose_ids_render_from_the_requested_session(self):
         first = self.step(0)

@@ -11,7 +11,7 @@ async function until(check) {
   }
 }
 
-function harness() {
+function harness({ fetchDelay = 8 } = {}) {
   const previous = { document: globalThis.document, window: globalThis.window, fetch: globalThis.fetch };
   const labels = [];
   const elements = new Map();
@@ -30,9 +30,9 @@ function harness() {
         removeAttribute: (name) => attributes.delete(name),
         get textContent() { return text; },
         set textContent(value) { text = value; if (id === 'robot-arm-status') labels.push(value); },
-        addEventListener(type, callback) { listeners.set(type, callback); },
-        removeEventListener(type) { listeners.delete(type); },
-        dispatch(type, event) { listeners.get(type)?.(event); },
+        addEventListener(type, callback) { listeners.set(type, [...(listeners.get(type) ?? []), callback]); },
+        removeEventListener(type, callback) { listeners.set(type, (listeners.get(type) ?? []).filter(item => item !== callback)); },
+        dispatch(type, event) { for (const callback of listeners.get(type) ?? []) callback(event); },
         decode: async () => {},
       });
     }
@@ -46,7 +46,7 @@ function harness() {
     const parameters = new URL(url, 'http://localhost').searchParams;
     const request = { url, signal, ...Object.fromEntries(parameters) };
     requests.push(request);
-    await sleep(8);
+    await sleep(fetchDelay);
     if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
     return { ok: true, blob: async () => new Blob(['png']) };
   };
@@ -348,5 +348,68 @@ test('a spatial two-joint simulation expands the arm view and labels yaw and pit
     assert.equal(h.element('robot-arm-panel').getAttribute('data-expanded'), 'true');
     assert.equal(h.element('robot-arm-angles').textContent, 'Yaw 0.0° · Pitch 90.0°');
     assert.match(h.element('robot-arm-model').textContent, /2 unit-length links in 3D/);
+  } finally { h.close(); }
+});
+
+test('dragging and zooming the 3D preview request new MuJoCo camera views', async () => {
+  const h = harness();
+  try {
+    assert.equal(await h.arm.showDefault3D(), true);
+    const viewport = h.element('robot-arm-viewport');
+    viewport.dispatch('pointerdown', { pointerId: 7, button: 0, clientX: 100, clientY: 100, preventDefault() {} });
+    viewport.dispatch('pointermove', { pointerId: 7, clientX: 180, clientY: 140, preventDefault() {} });
+    viewport.dispatch('pointerup', { pointerId: 7 });
+    await until(() => h.requests.some(request => request.cameraAzimuth === '40'));
+    assert.equal(h.requests.at(-1).cameraElevation, '14');
+    assert.equal(h.requests.at(-1).format, 'jpeg');
+    assert.match(h.requests.at(-1).url, /^\/api\/robot\/default-frame\?/);
+    viewport.dispatch('wheel', { deltaY: -100, preventDefault() {} });
+    await until(() => h.requests.some(request => Number(request.cameraZoom) < 1));
+    assert.equal(h.element('robot-arm-image').hidden, false);
+  } finally { h.close(); }
+});
+
+test('the arm camera displays intermediate views while a drag is still moving', async () => {
+  const h = harness({ fetchDelay: 35 });
+  try {
+    assert.equal(await h.arm.showDefault3D(), true);
+    const viewport = h.element('robot-arm-viewport');
+    const originalImage = h.element('robot-arm-image').src;
+    viewport.dispatch('pointerdown', { pointerId: 5, button: 0, clientX: 100, clientY: 100, preventDefault() {} });
+    for (let offset = 1; offset <= 20; offset += 1) {
+      viewport.dispatch('pointermove', { pointerId: 5, clientX: 100 + offset * 5,
+        clientY: 100, preventDefault() {} });
+      await sleep(10);
+    }
+    assert.notEqual(h.element('robot-arm-image').src, originalImage);
+    viewport.dispatch('pointerup', { pointerId: 5 });
+    await until(() => h.requests.some(request => request.cameraAzimuth === '50'));
+  } finally { h.close(); }
+});
+
+test('live multi-joint poses orbit independently of joint values and recorded frames use the demo route', async () => {
+  const h = harness();
+  try {
+    const state = snapshot('orbit-three', 1);
+    Object.assign(state.input, { numJoints: 3, robotModel: 'spatial_chain', robotDimension: 3 });
+    Object.assign(state.robot.poses[0], { model: 'spatial_chain', angles: [.2, .3, .4] });
+    h.arm.update(state);
+    await until(() => h.labels.includes('Preparation · step 0/0'));
+    const viewport = h.element('robot-arm-viewport');
+    viewport.dispatch('pointerdown', { pointerId: 1, button: 0, clientX: 10, clientY: 20, preventDefault() {} });
+    viewport.dispatch('pointermove', { pointerId: 1, clientX: 70, clientY: 20, preventDefault() {} });
+    viewport.dispatch('pointerup', { pointerId: 1 });
+    await until(() => h.requests.some(request => request.cameraAzimuth === '30'));
+    assert.equal(h.requests.at(-1).sessionId, 'orbit-three');
+    assert.equal(h.requests.at(-1).id, '1');
+    const recording = snapshot('recording', 1);
+    Object.assign(recording.robot.poses[0], { basisIndex: 4,
+      recordedFrames: ['./demos/grover/pose-1-0.png', './demos/grover/pose-1-1.png'] });
+    h.arm.update(recording);
+    await until(() => h.labels.includes('Preparation · step 0/0') && h.requests.some(r => r.sessionId === 'recording' || r.demo === 'grover'));
+    await until(() => h.requests.some(request => request.url.startsWith('/api/robot/demo-frame?')));
+    const demoRequest = h.requests.find(request => request.url.startsWith('/api/robot/demo-frame?'));
+    assert.equal(demoRequest.demo, 'grover');
+    assert.equal(demoRequest.basisIndex, '4');
   } finally { h.close(); }
 });

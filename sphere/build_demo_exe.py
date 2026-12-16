@@ -20,7 +20,7 @@ import sys
 SITE_FILES = (
     "index.html", "styles.css", "app.js", "torus-lattice.js", "cross-section.js",
     "probability-style.js", "probability-surface.js", "robot-arm.js", "panel-drag.js",
-    "panel-resize.js", "demo-playback.js", "pose-candidates.js", "pose-window.js", "visualizer-mode.js", "vendor/three.module.js", "vendor/three.core.js",
+    "panel-resize.js", "demo-playback.js", "pose-candidates.js", "pose-window.js", "arm-camera.js", "visualizer-mode.js", "vendor/three.module.js", "vendor/three.core.js",
     "vendor/OrbitControls.js", "vendor/LICENSE", "demos/quikr.json", "demos/grover.json",
 )
 APP_NAME = "Torus-IK-Demos"

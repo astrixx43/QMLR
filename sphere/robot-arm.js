@@ -3,6 +3,7 @@ import { makePanelResizable } from './panel-resize.js';
 import { makePoseWindowExpandable } from './pose-window.js';
 import { poseCandidates, candidatePose } from './pose-candidates.js';
 import { requiresArmView } from './visualizer-mode.js';
+import { makeArmCameraControls } from './arm-camera.js';
 
 // The browser plays actual MuJoCo-rendered frames; Three.js only draws the torus.
 export function createRobotArm() {
@@ -17,6 +18,7 @@ export function createRobotArm() {
   const retry = document.getElementById('robot-arm-retry');
   const heading = document.getElementById('robot-arm-heading');
   const viewport = document.getElementById('robot-arm-viewport');
+  const cameraHint = document.getElementById('robot-camera-hint');
   const previous = document.getElementById('robot-pose-previous');
   const next = document.getElementById('robot-pose-next');
   const candidateReadout = document.getElementById('robot-pose-position');
@@ -42,6 +44,17 @@ export function createRobotArm() {
   let retryPose = null;
   let wheelDistance = 0;
   let previewActive = false;
+  const portable = new URLSearchParams(window.location?.search ?? '').get('portable') === '1';
+  let cameraControls = null;
+  let cameraRevision = 0;
+  let frameRequestSerial = 0;
+  let displayedRequestSerial = 0;
+  let cameraTimer = null;
+  let cameraBusy = false;
+  let cameraController = null;
+  let shownPose = null;
+  let shownFrame = null;
+  let activeFrame = null;
   const attachPanelControls = () => {
     if (disposed || panelResize || panelMovement) return;
     panelResize = makePanelResizable({ panel, handle: document.getElementById('robot-arm-resize') });
@@ -61,6 +74,9 @@ export function createRobotArm() {
       ? `${candidateIndex + 1} / ${candidates.length} above 1%`
       : displayedPose?.weighted ? 'No configurations above 1% in this step.'
         : 'Configurations with probability >1%';
+    if (cameraHint) cameraHint.textContent = portable ? 'Recorded MuJoCo view'
+      : candidates.length > 1 ? 'Drag to orbit · Scroll to browse · Ctrl+scroll to zoom'
+        : 'Drag to orbit · Scroll to zoom';
   };
   const setBrowsePose = pose => {
     displayedPose = pose;
@@ -79,17 +95,27 @@ export function createRobotArm() {
     : pose.step === 0 ? `Preparation · step 0/${pose.totalSteps}`
       : `Grover step ${pose.step}/${pose.totalSteps}`;
 
+  const cancelCameraRefresh = () => {
+    clearTimeout(cameraTimer);
+    cameraTimer = null;
+    cameraController?.abort();
+    cameraController = null;
+    cameraRevision += 1;
+  };
   const cancelFrames = () => {
     generation += 1;
     controller?.abort();
     controller = null;
     running = false;
+    cancelCameraRefresh();
   };
   const hold = (message = 'Arm held at the last displayed pose.') => {
     cancelFrames();
     queue = [];
     currentPose = null;
     previewActive = false;
+    shownPose = null;
+    shownFrame = null;
     setBrowsePose(null);
     status.textContent = message;
     retry.hidden = true;
@@ -139,15 +165,23 @@ export function createRobotArm() {
     image.alt = `MuJoCo ${sector ? 'yaw-pitch' : pose.model === 'franka_panda' ? 'Franka Panda' : `${values.length}-joint`} robot at ${label}. ${angles.textContent}.`;
   };
   const showFrame = async (pose, frame, signal, currentGeneration) => {
+    const requestSerial = ++frameRequestSerial;
+    const cameraAtRequest = cameraControls?.view;
     const query = new URLSearchParams({ sessionId: pose.sessionId, id: pose.id, frame });
     if (pose.candidateBasisIndex !== undefined) query.set('candidate', pose.candidateBasisIndex);
+    const cameraQuery = new URLSearchParams(cameraAtRequest ?? {});
+    if (cameraAtRequest) cameraQuery.set('format', 'jpeg');
+    if (cameraAtRequest) for (const [name, value] of cameraQuery) query.set(name, value);
     const recording = pose.recordedFrames?.[frame];
     if (recording && !/^\.\/demos\/(quikr|grover)\/pose-\d+-\d+\.png$/.test(recording)) {
       throw new Error('Invalid demonstration frame path.');
     }
-    const demoQuery = new URLSearchParams({ demo: pose.demo, step: pose.step, basisIndex: pose.candidateBasisIndex, frame });
-    const url = pose.defaultPreview ? '/api/robot/default-frame' : recording || (pose.demo && pose.candidateBasisIndex !== undefined
-      ? `/api/robot/demo-frame?${demoQuery}` : `/api/robot/frame?${query}`);
+    const demoQuery = new URLSearchParams({ demo: pose.demo, step: pose.step,
+      basisIndex: pose.candidateBasisIndex ?? pose.basisIndex, frame });
+    if (cameraAtRequest) for (const [name, value] of cameraQuery) demoQuery.set(name, value);
+    const url = pose.defaultPreview ? `/api/robot/default-frame${cameraAtRequest ? `?${cameraQuery}` : ''}`
+      : recording && !cameraAtRequest ? recording : pose.demo
+        ? `/api/robot/demo-frame?${demoQuery}` : `/api/robot/frame?${query}`;
     const response = await fetch(url, {
       cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
     });
@@ -156,7 +190,7 @@ export function createRobotArm() {
       throw new Error(error.error || `MuJoCo frame failed (${response.status}).`);
     }
     const blob = await response.blob();
-    if (currentGeneration !== generation || disposed) return;
+    if (currentGeneration !== generation || requestSerial < displayedRequestSerial || disposed) return;
     const nextUrl = URL.createObjectURL(blob);
     try {
       if (typeof Image === 'function') {
@@ -168,16 +202,49 @@ export function createRobotArm() {
       URL.revokeObjectURL(nextUrl);
       throw cause;
     }
-    if (currentGeneration !== generation || disposed) {
+    if (currentGeneration !== generation || requestSerial < displayedRequestSerial || disposed) {
       URL.revokeObjectURL(nextUrl);
       return;
     }
+    displayedRequestSerial = requestSerial;
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     imageUrl = nextUrl;
     image.src = nextUrl;
     image.hidden = false;
     placeholder.hidden = true;
+    shownPose = pose;
+    shownFrame = frame;
   };
+  const scheduleCameraFrame = () => {
+    if (portable || disposed || !toggle.checked || cameraTimer || cameraBusy
+      || (!currentPose && !shownPose)) return;
+    cameraTimer = setTimeout(async () => {
+      cameraTimer = null;
+      const pose = currentPose ?? shownPose;
+      const frame = currentPose ? activeFrame : shownFrame;
+      if (!pose || frame === null || disposed || !toggle.checked) return;
+      const revision = cameraRevision;
+      const currentGeneration = generation;
+      const request = new AbortController();
+      cameraBusy = true;
+      cameraController = request;
+      try {
+        await showFrame(pose, frame, request.signal, currentGeneration);
+      } catch (cause) {
+        if (currentGeneration === generation && !request.signal.aborted && !disposed) {
+          status.textContent = `Camera view unavailable: ${cause.message}`;
+        }
+      } finally {
+        if (cameraController === request) cameraController = null;
+        cameraBusy = false;
+        if (revision !== cameraRevision) scheduleCameraFrame();
+      }
+    }, 0);
+  };
+  if (!portable) cameraControls = makeArmCameraControls({ viewport,
+    shouldZoomWheel: event => event.ctrlKey || candidates.length <= 1,
+    onChange: () => { cameraRevision += 1; scheduleCameraFrame(); },
+  });
   const showDefault3D = async () => {
     if (disposed) return false;
     hold('Loading the 3D arm preview…');
@@ -197,6 +264,8 @@ export function createRobotArm() {
     image.hidden = true;
     placeholder.hidden = false;
     placeholder.textContent = 'Loading the MuJoCo 3D arm…';
+    shownPose = { defaultPreview: true };
+    shownFrame = 15;
     const currentGeneration = generation;
     const preview = new AbortController();
     controller = preview;
@@ -241,6 +310,8 @@ export function createRobotArm() {
       setBrowsePose(pose);
       retry.hidden = true;
       if (pose.empty) {
+        shownPose = null;
+        shownFrame = null;
         image.hidden = true;
         placeholder.hidden = false;
         placeholder.textContent = 'No measurable pose in this distribution.';
@@ -256,7 +327,10 @@ export function createRobotArm() {
         describe(pose, true);
         const start = performance.now();
         const firstFrame = reducedMotion.matches ? frameCount - 1 : 0;
+        shownPose = pose;
+        shownFrame = firstFrame;
         for (let frame = firstFrame; frame < frameCount; frame += 1) {
+          activeFrame = frame;
           await showFrame(pose, frame, animation.signal, currentGeneration);
           if (currentGeneration !== generation) return;
           if (frame < frameCount - 1) {
@@ -267,10 +341,12 @@ export function createRobotArm() {
         // Keep even unchanged poses visible as distinct Grover steps.
         await wait(reducedMotion.matches ? 200 : 120, animation.signal);
         currentPose = null;
+        activeFrame = null;
       } catch (cause) {
         if (currentGeneration !== generation || disposed) return;
         queue.unshift(pose);
         currentPose = null;
+        activeFrame = null;
         status.textContent = `MuJoCo unavailable: ${cause.message}`;
         retry.hidden = false;
         break;
@@ -330,6 +406,8 @@ export function createRobotArm() {
     const pose = candidatePose(displayedPose, candidates[target], target, candidates.length);
     cancelFrames(); queue = []; currentPose = null;
     browsing = true;
+    shownPose = pose;
+    shownFrame = frameCount - 1;
     candidateIndex = target;
     updateCandidateControls();
     retry.hidden = true;
@@ -415,6 +493,8 @@ export function createRobotArm() {
       retry.hidden = true;
       const recordedMethod = /^\.\/demos\/(quikr|grover)\//.exec(pose.recordedFrames[0]);
       setBrowsePose({ ...pose, candidates: poseCandidates(state, pose), demo: recordedMethod?.[1] });
+      shownPose = { ...pose, demo: recordedMethod?.[1] };
+      shownFrame = frameIndex;
       describe(pose, frameIndex < state.robot.frameCount - 1);
     },
     dispose() {
@@ -423,6 +503,7 @@ export function createRobotArm() {
       expanding.dispose();
       panelMovement?.dispose();
       panelResize?.dispose();
+      cameraControls?.dispose();
       if (imageUrl) URL.revokeObjectURL(imageUrl);
     },
   };

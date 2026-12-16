@@ -10,7 +10,7 @@ from threading import Event
 import unittest
 from unittest.mock import patch
 
-from robot_renderer import (FRAME_COUNT, RobotRenderer, interpolate_pose, planar_fk, sector_fk,
+from robot_renderer import (FRAME_COUNT, RobotRenderer, camera_view, interpolate_pose, planar_fk, sector_fk,
                             planar_chain_fk, build_planar_chain_xml, build_franka_xml,
                             franka_model_path, spatial_chain_fk, build_spatial_chain_xml)
 
@@ -24,6 +24,14 @@ def pose(**changes):
 
 
 class PoseTests(unittest.TestCase):
+    def test_camera_values_are_bounded_and_canonical(self):
+        self.assertIsNone(camera_view(None))
+        self.assertEqual(camera_view((10.04, -12.06, 1.23456)), (10.0, -12.1, 1.235))
+        for value in ((math.nan, 0, 1), (0, math.inf, 1), (0, 0, 0), (0, 0, 5),
+                      (361, 0, 1), (0, 181, 1), (True, 0, 1), (0, 1)):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                camera_view(value)
+
     def test_spatial_geometry_is_not_the_planar_or_sector_two_joint_arm(self):
         self.assertEqual(spatial_chain_fk([0, 0]), (0, 0, 2))
         for actual, expected in zip(spatial_chain_fk([math.pi / 2, math.pi / 2]), (0, 1, 1)):
@@ -206,6 +214,16 @@ class MuJoCoTests(unittest.TestCase):
             self.assertNotEqual(last, renderer.render({**value, 'angles': [.55, .65, .8]}, FRAME_COUNT - 1))
             self.assertNotEqual(last, renderer.render({**value, 'targetPosition': [.5, .4, -.5]}, FRAME_COUNT - 1))
             self.assertNotEqual(last, renderer.render({**value, 'model': 'planar_chain'}, FRAME_COUNT - 1))
+            orbit = renderer.render(value, FRAME_COUNT - 1, (55, 12, .8))
+            self.assertNotEqual(last, orbit)
+            self.assertEqual(orbit, renderer.render(value, FRAME_COUNT - 1, (55, 12, .8)))
+            jpeg = renderer.render(value, FRAME_COUNT - 1, (55, 12, .8), 'jpeg')
+            self.assertTrue(jpeg.startswith(b'\xff\xd8\xff'))
+            self.assertEqual(Image.open(BytesIO(jpeg)).size, (960, 640))
+            self.assertEqual(jpeg, renderer.render(value, FRAME_COUNT - 1, (55, 12, .8), 'jpeg'))
+            with self.assertRaises(ValueError):
+                renderer.render(value, FRAME_COUNT - 1, (55, 12, .8), 'bmp')
+            self.assertNotEqual(orbit, renderer.render(value, FRAME_COUNT - 1, (-55, 12, .8)))
             for count in (2, 7):
                 angles = [.3, .6, *([-.25] * (count - 2))]
                 png = renderer.render({**value, 'numJoints': count, 'angles': angles,

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#eeedf3">
     <title>Robot IK — MuJoCo & Three.js</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%237769c4'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="./styles.css?v=20261215-full-pose-3">
+    <link rel="stylesheet" href="./styles.css?v=20261215-arm-orbit">
     <script type="importmap">
       {
         "imports": {
@@ -118,9 +118,10 @@
           <button id="robot-arm-close" type="button" aria-label="Close robot arm">×</button>
         </div>
         <div class="robot-arm-body">
-        <div id="robot-arm-viewport" class="robot-arm-viewport" tabindex="0" role="group" aria-label="Robot pose viewer. Scroll or use arrow keys to browse configurations above one percent.">
-          <img id="robot-arm-image" width="480" height="320" alt="MuJoCo two-link robot arm" hidden>
+        <div id="robot-arm-viewport" class="robot-arm-viewport" tabindex="0" role="group" aria-label="Robot pose viewer. Drag to orbit the camera. Scroll to zoom, or scroll to browse when multiple configurations are available; Ctrl and scroll zooms then.">
+          <img id="robot-arm-image" width="480" height="320" alt="MuJoCo two-link robot arm" draggable="false" hidden>
           <p id="robot-arm-placeholder">Preparing the 3D arm preview…</p>
+          <span id="robot-camera-hint" class="robot-camera-hint" aria-hidden="true">Drag to orbit · Scroll to zoom</span>
         </div>
         <p id="robot-arm-status" class="robot-arm-status" role="status" aria-live="polite">Waiting for simulation input</p>
         <div class="robot-arm-readout"><strong id="robot-arm-angles">θ — · φ —</strong><span id="robot-arm-probability">Waiting for probabilities</span></div>
@@ -146,8 +147,8 @@
         <p class="footnote" id="lattice-info"></p>
       </footer>
       <p id="announcement" class="sr-only" aria-live="polite"></p>
-      <p id="keyboard-help" class="sr-only">Focus the torus, then use arrow keys to orbit, plus or minus to zoom, and Home to reset. On a touchscreen, drag with one finger to orbit and pinch with two fingers to zoom.</p>
+      <p id="keyboard-help" class="sr-only">Focus the torus, then use arrow keys to orbit, plus or minus to zoom, and Home to reset. Drag the MuJoCo arm image to orbit; focus it and use plus or minus to zoom, or R to reset. On a touchscreen, drag with one finger to orbit the visible view.</p>
     </main>
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v=20261216-arm-orbit-fast"></script>
   </body>
 </html>

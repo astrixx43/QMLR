@@ -4,7 +4,7 @@ import { buildTorusLattice, buildTorusGraph, torusSurfacePoint, selectTorusGraph
 import { createCrossSection } from './cross-section.js';
 import { maximumProbability, probabilityOpacity } from './probability-style.js';
 import { createProbabilitySurface, heatColor } from './probability-surface.js?scale=absolute';
-import { createRobotArm } from './robot-arm.js';
+import { createRobotArm } from './robot-arm.js?v=20261216-arm-orbit-fast';
 import { createDemoPlayback } from './demo-playback.js';
 import { initialVisualizerView, isSpatialInput, requiresArmView } from './visualizer-mode.js';
 

@@ -48,9 +48,11 @@ NumPy and Qiskit installed, pass `--solver-python` and its executable path.
 - **Display:** choose the default 3D arm preview or the manual 2D torus. A
   simulation selects the view that matches its robot geometry. The initial arm
   image is a preview, with no claimed measurement probability.
-- **Left-drag:** move the camera around the torus.
-- **Scroll or middle-drag:** zoom in and out.
-- **Touch:** one-finger drag to orbit; pinch to zoom.
+- **Left-drag:** orbit the torus or the MuJoCo arm by dragging its image.
+- **Scroll or middle-drag:** zoom the torus. Over the arm, scroll zooms when
+  there is at most one configuration above 1%; with multiple configurations,
+  scroll browses them and Ctrl+scroll zooms the camera.
+- **Touch:** one-finger drag orbits either view; pinch zooms the torus.
 - **Lattice:** switch between your bit lattice and the original volume lattice.
 - **Bits:** choose 1–6 bits for the alternative; the default is `numBits = 2`.
 - **Start Simulation:** wait for another program to POST the bit count and
@@ -88,6 +90,9 @@ NumPy and Qiskit installed, pass `--solver-python` and its executable path.
 - **Robot arm · MuJoCo:** show an animated arm at a highest-probability
   joint configuration for preparation and each Grover step. The panel reports
   its step, joint angles, unconditional probability, and any probability ties.
+  Drag the arm image to orbit the MuJoCo camera. Focus it and use +/− to zoom
+  or R to reset the camera. Camera movement leaves the joint configuration
+  and measured probability unchanged.
   Drag its heading to move the window; its position is saved. Focus the heading
   and use arrow keys to move it, Shift for larger moves, or Home to reset.
   Double-clicking the heading also resets its position.
@@ -197,6 +202,13 @@ The browser loads the corresponding MuJoCo PNGs from
 loaded lazily; their absence does not stop the torus or simulation API.
 Each stage also has a `candidates` list containing all configurations above 1%.
 Add `&candidate=<basisIndex>` to render one of that stored stage's candidates.
+To orbit an arm image, add `cameraAzimuth`, `cameraElevation`, and `cameraZoom`
+together to that frame URL. They are camera offsets in degrees and a distance
+multiplier; the same parameters work on `/api/robot/default-frame` and
+`/api/robot/demo-frame`. The renderer keeps camera views separate in its image
+cache without changing the stored simulation pose.
+Interactive requests may add `format=jpeg` for smaller, faster frames; PNG is
+still the default for recordings and other API clients.
 
 For example, after **Start Simulation**, run a three-joint Grover search:
 
@@ -579,9 +591,10 @@ HTTP.
 - `serve.py`: loopback-only local server and simulation JSON API.
 - `test_serve.py`: HTTP checks; run `python test_serve.py`.
 - `robot-arm.js`: session-aware playback of MuJoCo arm frames in the webpage.
+- `arm-camera.js`: pointer, touch, and zoom controls for the MuJoCo camera.
 - `panel-drag.js`: saved pointer/touch/keyboard positioning for the pose window.
 - `robot_pose.py`: maximum-probability pose selection and per-step history.
-- `robot_renderer.py`: thread-owned MuJoCo offscreen renderer and PNG cache.
+- `robot_renderer.py`: thread-owned MuJoCo offscreen renderer and image cache.
 - `models/planar_2r.xml`: exact unit-link, unlimited-joint arm model.
 - `models/sector_yaw_pitch.xml`: unit riser/yaw/pitch arm for the sector circuit.
 - `requirements.txt`, `Setup-MuJoCo.cmd`: optional arm dependencies and setup.

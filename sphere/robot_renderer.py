@@ -162,6 +162,20 @@ def _frame(frame_index):
     return frame_index
 
 
+def camera_view(value):
+    """Validate a camera orbit without accepting robot coordinates from the URL."""
+    if value is None:
+        return None
+    if (not isinstance(value, (tuple, list)) or len(value) != 3
+            or any(type(number) not in (int, float) or not math.isfinite(number)
+                   for number in value)):
+        raise ValueError('Camera view requires finite azimuth, elevation, and zoom values.')
+    azimuth, elevation, zoom = value
+    if not -360 <= azimuth <= 360 or not -180 <= elevation <= 180 or not .4 <= zoom <= 4:
+        raise ValueError('Camera azimuth, elevation, or zoom is outside the supported range.')
+    return (round(float(azimuth), 1), round(float(elevation), 1), round(float(zoom), 3))
+
+
 def interpolate_pose(pose, frame_index):
     """Smooth shortest-angle motion, with exactly the supplied final angles."""
     return _interpolate(_joint_pose(pose), _frame(frame_index))
@@ -375,7 +389,7 @@ def build_franka_xml():
 class RobotRenderer:
     """One lazy rendering worker shared by concurrent HTTP requests.
 
-    PNGs are cached by their actual pose/target/frame values. Session pose IDs
+    Images are cached by their actual pose/target/frame/camera values. Session pose IDs
     are intentionally absent from the cache key because they can be reused.
     """
 
@@ -388,11 +402,14 @@ class RobotRenderer:
         self._cache = OrderedDict()
         self._pending = {}
 
-    def render(self, pose, frame_index):
+    def render(self, pose, frame_index, camera=None, image_format='png'):
+        if image_format not in ('png', 'jpeg'):
+            raise ValueError('Robot frame format must be png or jpeg.')
         joints = _joint_pose(pose)
         model, target, show_target = _model_and_target(pose, joints)
         frame_index = _frame(frame_index)
-        key = (joints, target, show_target, frame_index)
+        camera = camera_view(camera)
+        key = (joints, target, show_target, frame_index, camera, image_format)
         with self._lock:
             if self._closed:
                 raise RuntimeError('The MuJoCo arm renderer has closed.')
@@ -410,7 +427,7 @@ class RobotRenderer:
                     self._thread.start()
                 try:
                     self._queue.put_nowait((key, joints, target, show_target,
-                                           frame_index, future))
+                                           frame_index, camera, image_format, future))
                 except Full:
                     self._pending.pop(key, None)
                     raise RuntimeError('The MuJoCo arm renderer is busy; try this frame again.')
@@ -505,14 +522,14 @@ class RobotRenderer:
             'target': model.geom('target').id,
             'tip_marker': model.geom('tip_marker').id,
             'target_alpha': float(model.geom('target').rgba[3]),
-            'camera': mujoco.MjvCamera() if model_name in ('planar_chain', 'spatial_chain', 'franka_panda') else None,
+            'camera': mujoco.MjvCamera(),
         }
 
     @staticmethod
-    def _fit_camera(scene, joints, target_position, show_target):
+    def _fit_camera(scene, joints, target_position, show_target, orbit=None):
         """Keep every link readable even when a long chain folds tightly."""
         camera = scene['camera']
-        if camera is None:
+        if orbit is None and joints.model in _MODEL_PATHS:
             return 'overview'
         data = scene['data']
         points = [tuple(position) for position in data.xpos[1:]]
@@ -532,10 +549,19 @@ class RobotRenderer:
             camera.distance = max(2.0, (span + .32) * 1.8)
             camera.azimuth = 135
             camera.elevation = -22
+        elif joints.model == 'sector_yaw_pitch':
+            camera.distance = max(3.7, (span + .32) * 1.8)
+            camera.azimuth = 135
+            camera.elevation = -22
         else:
             camera.distance = max(2.0, (span + .32) * 1.65)
             camera.azimuth = 90
             camera.elevation = -65
+        if orbit is not None:
+            azimuth, elevation, zoom = orbit
+            camera.azimuth = (camera.azimuth + azimuth) % 360
+            camera.elevation = min(89, max(-89, camera.elevation + elevation))
+            camera.distance = max(.75, camera.distance * zoom)
         return camera
 
     def _run(self):
@@ -553,7 +579,7 @@ class RobotRenderer:
                 try:
                     if item is _STOP:
                         break
-                    key, joints, target_position, show_target, frame_index, future = item
+                    key, joints, target_position, show_target, frame_index, orbit, image_format, future = item
                     with self._lock:
                         closed = self._closed
                     if closed or future.done():
@@ -579,10 +605,13 @@ class RobotRenderer:
                         # The markers are world geoms, so refresh their transforms.
                         mujoco.mj_forward(model, data)
                         renderer.update_scene(data, camera=self._fit_camera(
-                            scene, joints, target_position, show_target))
+                            scene, joints, target_position, show_target, orbit))
                         pixels = renderer.render()
                         output = BytesIO()
-                        Image.fromarray(pixels).save(output, format='PNG', compress_level=3)
+                        if image_format == 'jpeg':
+                            Image.fromarray(pixels).save(output, format='JPEG', quality=88)
+                        else:
+                            Image.fromarray(pixels).save(output, format='PNG', compress_level=3)
                         self._complete(key, future, output.getvalue())
                     except Exception as error:
                         self._reject(key, future, error)

@@ -14,7 +14,26 @@ from uuid import uuid4
 import webbrowser
 
 from robot_pose import PoseHistory, candidate_pose
-from robot_renderer import DURATION_MS, FRAME_COUNT, RobotRenderer
+from robot_renderer import DURATION_MS, FRAME_COUNT, RobotRenderer, camera_view
+
+
+_CAMERA_FIELDS = ('cameraAzimuth', 'cameraElevation', 'cameraZoom')
+
+
+def parse_camera_query(query):
+    if not any(name in query for name in _CAMERA_FIELDS):
+        return None
+    if any(len(query.get(name, [])) != 1 for name in _CAMERA_FIELDS):
+        raise ValueError('Send one cameraAzimuth, cameraElevation, and cameraZoom value together.')
+    return camera_view(tuple(float(query[name][0]) for name in _CAMERA_FIELDS))
+
+
+def parse_frame_format(query):
+    if 'format' not in query:
+        return 'png'
+    if query['format'] != ['jpeg']:
+        raise ValueError('The interactive arm frame format must be jpeg.')
+    return 'jpeg'
 
 
 class SimulationState:
@@ -474,14 +493,16 @@ class TorusRequestHandler(SimpleHTTPRequestHandler):
     def send_robot_frame(self):
         try:
             query = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            camera = parse_camera_query(query)
+            image_format = parse_frame_format(query)
             session_id = query.get('sessionId', [''])[0]
             pose_id = int(query.get('id', [''])[0])
             frame = int(query.get('frame', [''])[0])
             candidate = int(query['candidate'][0]) if 'candidate' in query else None
             if not session_id or pose_id < 1 or not 0 <= frame < FRAME_COUNT or (candidate is not None and candidate < 0):
                 raise ValueError
-        except ValueError:
-            self.send_json(400, {'error': f'Use sessionId, positive pose id, and frame 0 through {FRAME_COUNT - 1}.'})
+        except ValueError as error:
+            self.send_json(400, {'error': str(error) or f'Use sessionId, positive pose id, and frame 0 through {FRAME_COUNT - 1}.'})
             return
         pose = self.simulation.robot_pose(session_id, pose_id, candidate)
         if pose is None:
@@ -490,24 +511,33 @@ class TorusRequestHandler(SimpleHTTPRequestHandler):
         if pose.get('empty'):
             self.send_json(404, {'error': 'This step contains no measurable arm pose.'})
             return
-        self.render_robot_png(pose, frame)
+        self.render_robot_image(pose, frame, camera, image_format)
 
     def send_default_robot_frame(self):
         """A trusted spatial preview, independent of any simulation session."""
-        if urlsplit(self.path).query:
-            self.send_json(400, {'error': 'The default arm preview does not accept parameters.'})
+        query = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        if set(query) - set(_CAMERA_FIELDS) - {'format'}:
+            self.send_json(400, {'error': 'The default arm preview accepts camera values only.'})
+            return
+        try:
+            camera = parse_camera_query(query)
+            image_format = parse_frame_format(query)
+        except ValueError as error:
+            self.send_json(400, {'error': str(error)})
             return
         angles = [0.55, 0.65, -0.9]
-        self.render_robot_png({
+        self.render_robot_image({
             'model': 'spatial_chain', 'numJoints': 3, 'robotDimension': 3,
             'angles': angles, 'fromAngles': list(angles), 'targetAngles': list(angles),
             'targetPosition': [0.0, 0.0, 0.0], 'showTarget': False,
-        }, FRAME_COUNT - 1)
+        }, FRAME_COUNT - 1, camera, image_format)
 
     def send_demo_robot_frame(self):
         """Resolve only trusted bundled demo states, never client-supplied poses."""
         try:
             query = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            camera = parse_camera_query(query)
+            image_format = parse_frame_format(query)
             demo = query.get('demo', [''])[0]
             step = int(query.get('step', [''])[0])
             index = int(query.get('basisIndex', [''])[0])
@@ -525,22 +555,27 @@ class TorusRequestHandler(SimpleHTTPRequestHandler):
         except (ValueError, KeyError, StopIteration, OSError) as cause:
             self.send_json(400, {'error': str(cause) or 'Invalid demonstration frame request.'})
             return
-        self.render_robot_png(pose, frame)
+        self.render_robot_image(pose, frame, camera, image_format)
 
-    def render_robot_png(self, pose, frame):
+    def render_robot_image(self, pose, frame, camera=None, image_format='png'):
         try:
-            png = self.robot_renderer.render(pose, frame)
+            if image_format == 'jpeg':
+                image = self.robot_renderer.render(pose, frame, camera, image_format)
+            elif camera is not None:
+                image = self.robot_renderer.render(pose, frame, camera)
+            else:
+                image = self.robot_renderer.render(pose, frame)
         except (RuntimeError, ValueError) as cause:
             self.send_json(503, {'error': str(cause)})
             return
         self.send_response(200)
-        self.send_header('Content-Type', 'image/png')
-        self.send_header('Content-Length', str(len(png)))
+        self.send_header('Content-Type', f'image/{image_format}')
+        self.send_header('Content-Length', str(len(image)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Robot-Engine', 'MuJoCo')
         self.end_headers()
         try:
-            self.wfile.write(png)
+            self.wfile.write(image)
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass  # A new run or closed panel can abort an in-flight frame.
 
