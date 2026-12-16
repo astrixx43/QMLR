@@ -963,6 +963,40 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 #avoidance-progress { flex: 1; accent-color: var(--yaw); }
 .avoidance-scope { margin-top: 11px; font-size: 15px; color: var(--muted); }
 
+.advantage-answer > p { opacity: 0; }
+.advantage-answer:not([hidden]) > p { animation: reveal-maybe 2.5s ease-out 5.3s both; }
+@keyframes reveal-maybe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+#grover-reflections .grover-plane-copy { padding-top: 15px; }
+#grover-reflections .grover-reflection-list { margin: 17px 0; }
+.grover-best-pass { padding: 10px 0 11px 13px; border-left: 2px solid var(--yaw); color: var(--muted); font-size: 18px; line-height: 1.38; margin-bottom: 13px; }
+.grover-best-pass strong { color: var(--yaw); }
+#grover-oracles .slide-header { margin-bottom: 14px; }
+#grover-oracles .grover-variant-toolbar { margin-bottom: 11px; }
+#grover-oracles .grover-variant-layout { grid-template-columns: 710px 344px; justify-content: space-between; gap: 24px; }
+#grover-oracles .grover-circuit-explanation { margin-top: 11px; min-height: 46px; gap: 24px; }
+#grover-oracles .grover-circuit-explanation p:first-child { font-size: 16px; }
+.grover-query-cost { border-top: 1px solid var(--rule); margin-top: 9px; padding-top: 9px; }
+.grover-query-cost .math { font-size: 25px; color: var(--ink); line-height: 1.2; }
+.grover-query-variables { font-size: 15px; line-height: 1.4; color: var(--muted); margin-top: 7px; }
+.grover-query-note { font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 4px; }
+.grover-query-note strong { color: var(--ink); }
+.quikr-splash .quikr-splash-figure { z-index: 0; inset: -18px -75px -18px 510px; overflow: hidden; }
+.quikr-splash-figure svg { width: 100%; height: 100%; overflow: visible; mask-image: linear-gradient(to right, transparent 0%, #000 22%); }
+.quikr-splash-copy { position: relative; z-index: 1; }
+.quikr-splash .crystal-body { transform-origin: 420px 380px; }
+.quikr-splash:not([hidden]) .crystal-body { animation: drift-sector-crystal 12s ease-in-out infinite; }
+.quikr-splash:not([hidden]) .crystal-beacons { animation: pulse-sector-crystal 4s ease-in-out infinite; }
+@keyframes drift-sector-crystal { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-17px) rotate(3deg); } }
+@keyframes pulse-sector-crystal { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+.thank-you-slide { display: grid; place-items: center; }
+.slide.thank-you-slide h2 { font-size: 120px; letter-spacing: -.065em; color: #e8fcff; text-shadow: 0 0 40px #44b8ee36; }
+.slide.intro-divider h2 { position: absolute; left: 0; width: 100%; bottom: 390px; font-size: 90px; text-align: center; letter-spacing: -.055em; }
+.intro-divider > p { position: absolute; left: 0; width: 100%; top: 390px; text-align: center; font-size: 34px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .advantage-answer:not([hidden]) > p { animation: none; opacity: 1; transform: none; }
+  .quikr-splash:not([hidden]) .crystal-body, .quikr-splash:not([hidden]) .crystal-beacons { animation: none; }
+}
+
 .slide.live-demo {
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   padding: 21px 32px 12px;
@@ -1059,6 +1093,12 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
             <p>The cover shows the reachable surface of the specific unit-link arm. The coral circle is a radial section at fixed yaw.</p>
             <p class="note-source">Source · QuIKR manuscript, Abstract and Methods</p>
           </template>
+        </section>
+
+        <section id="in-the-beginning" class="slide intro-divider" aria-labelledby="intro-divider-heading" hidden>
+          <h2 id="intro-divider-heading" tabindex="-1">In The Beginning...</h2>
+          <p>(short intro)</p>
+          <template class="speaker-notes"><p>Introduce the forward and inverse kinematics examples that follow.</p></template>
         </section>
 
         <section id="fk" class="slide kinematics-slide" aria-labelledby="fk-heading" hidden>
@@ -1446,6 +1486,7 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
                 <p><b>Oracle</b> <span>Reflect across the unmarked axis.</span></p>
                 <p><b>Diffusion</b> <span>Reflect across the starting-state line.</span></p>
               </div>
+              <p class="grover-best-pass"><strong>Use 2 oracle calls (2 complete passes).</strong> They reach 94.53% match probability near the first peak. A third pass overshoots.</p>
               <div class="grover-plane-status" aria-live="polite">
                 <p class="small-label" id="grover-plane-step">Starting state</p>
                 <p id="grover-plane-result">20.7° with 12.50% match probability.</p>
@@ -1500,9 +1541,13 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
             <p id="grover-circuit-copy">Hadamards on the angle register assign equal amplitude to every angle word.</p>
             <p id="grover-model-result">Saved run · 2 marked angle words · 2 Grover passes · Qiskit gates</p>
           </div>
-          <p class="source-line">Each θ line groups two angle qubits. Position acceptance compares a decoded Cartesian point with the target.</p>
+          <div class="grover-query-cost" aria-label="Grover pass count and parameter definitions">
+            <p class="math"><i>r</i>* = ⌊π / (4 arcsin √(<i>M</i>/<i>K</i>))⌋ ≈ (π/4) √(<i>K</i>/<i>M</i>)</p>
+            <p class="grover-query-variables"><b>J</b> = joints · <b>b</b> = bits/joint · <b>K = 2<sup>Jb</sup></b> = candidates · <b>M</b> = accepted joint words · <b>r*</b> = complete passes</p>
+            <p class="grover-query-note">⌊…⌋ rounds down. For M &gt; 0; approximation assumes M ≪ K. <strong>One pass = one oracle call + one diffusion.</strong> Position bits affect oracle cost and may change M.</p>
+          </div>
           <template class="speaker-notes">
-            <p>Change the model to see the register counts and run the animation for that variant. The same register-level sequence is built in each engine. The loop applies the target phase on the position register, clears the position via FK†, reflects the angles, and restores the position labels. The animation illustrates one loop followed by measurement. Actual pass counts for the saved experiments appear below the circuit.</p>
+            <p>Change the model to see the register counts and run the animation for that variant. The same register-level sequence is built in each engine. The loop applies the target phase on the position register, clears the position via FK†, reflects the angles, and restores the position labels. The animation illustrates one loop followed by measurement. Actual pass counts for the saved experiments appear below the circuit. With J joints and b angle bits per joint, K=2^(Jb) candidates are equally superposed. M counts joint words accepted by the position oracle at the chosen encoding and tolerance. The first-peak schedule uses r*=floor(pi/(4*asin(sqrt(M/K)))); the approximate square-root expression is valid when M/K is small. M=0 gives no solution to amplify; M=K needs zero passes. The displayed variants all use b=2. Position field widths change the work within a pass, and their quantization can change M; they do not independently determine the number of passes.</p>
             <p>The planar arm sums the sines and cosines of cumulative joint angles. The spatial unit models use base yaw and cumulative pitches. The Panda example uses a nominal seven-joint modified-DH chain. Pose controls in these searches constrain position alone.</p>
             <p>The actual target-oracle constructor enumerates valid position words in the tolerance region. For each it applies X on required zeros, H on its last qubit, multi-controlled X and H, and restores the mask. The right panel depicts the same circuit for each selected encoding and names the decoded fields. Angle diffusion uses H on every angle bit before and after the all-zero phase test, with global phase π.</p>
             <p>Sources in the workspace record the simulated configurations and register sizes. The larger examples use the exact compressed simulation at complete Grover-step boundaries. This is a circuit walkthrough, with each packed position field shown as a bus.</p>
@@ -1552,18 +1597,47 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
         </section>
 
         <section id="quikr-section" class="slide quikr-splash" aria-labelledby="quikr-section-heading" hidden>
-          <div class="quikr-splash-figure" aria-hidden="true">
-            <div class="splash-orbit"></div>
-            <img id="quikr-splash-art" alt="">
-          </div>
+          <div class="quikr-splash-figure" aria-hidden="true"><svg viewBox="0 0 760 760" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="crystalAura"><stop stop-color="#24b7ff" stop-opacity=".24"/><stop offset=".48" stop-color="#1480d0" stop-opacity=".15"/><stop offset="1" stop-color="#1382db" stop-opacity="0"/></radialGradient>
+    <linearGradient id="blueFacet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ac7fa"/><stop offset=".5" stop-color="#126abe"/><stop offset="1" stop-color="#0d224c"/></linearGradient>
+    <linearGradient id="iceFacet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0f7ff"/><stop offset=".5" stop-color="#4dc6f1"/><stop offset="1" stop-color="#1462ad"/></linearGradient>
+    <filter id="crystalGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="430" cy="370" rx="350" ry="350" fill="url(#crystalAura)"/>
+  <g fill="none" stroke="#54c9ff" stroke-width="1" opacity=".25"><path d="M180 175H125V110H75M635 196H685V145H735M205 590H135V650H65M617 555H690V610H742"/><path d="M242 114V64H312M556 642V702H480"/></g>
+  <g class="crystal-body">
+    <g filter="url(#crystalGlow)"><polygon points="324.6,314.7 319.9,591.2 569.8,454.2" fill="url(#iceFacet)" fill-opacity="0.149" stroke="#82d8ff" stroke-opacity="0.329" stroke-width="1.5"/>
+<polygon points="328.0,308.6 558.6,167.0 573.2,448.1" fill="url(#blueFacet)" fill-opacity="0.156" stroke="#82d8ff" stroke-opacity="0.336" stroke-width="1.5"/>
+<polygon points="318.0,313.8 313.4,590.3 114.6,393.9" fill="url(#blueFacet)" fill-opacity="0.203" stroke="#82d8ff" stroke-opacity="0.383" stroke-width="1.5"/>
+<polygon points="323.7,303.7 273.6,106.3 554.3,162.1" fill="url(#blueFacet)" fill-opacity="0.215" stroke="#82d8ff" stroke-opacity="0.395" stroke-width="1.5"/>
+<polygon points="323.5,596.1 570.6,658.9 573.3,459.1" fill="url(#iceFacet)" fill-opacity="0.226" stroke="#82d8ff" stroke-opacity="0.406" stroke-width="1.5"/>
+<polygon points="564.6,167.9 579.1,448.9 738.4,365.7" fill="url(#blueFacet)" fill-opacity="0.238" stroke="#82d8ff" stroke-opacity="0.418" stroke-width="1.5"/>
+<polygon points="317.4,306.9 267.2,109.5 114.0,386.9" fill="url(#blueFacet)" fill-opacity="0.244" stroke="#82d8ff" stroke-opacity="0.424" stroke-width="1.5"/>
+<polygon points="576.6,655.7 579.3,455.9 738.5,372.7" fill="url(#blueFacet)" fill-opacity="0.281" stroke="#82d8ff" stroke-opacity="0.461" stroke-width="1.5"/>
+<polygon points="312.5,594.9 253.4,631.7 113.7,398.4" fill="url(#iceFacet)" fill-opacity="0.313" stroke="#82d8ff" stroke-opacity="0.493" stroke-width="1.5"/>
+<polygon points="319.0,598.7 259.9,635.5 566.1,661.5" fill="url(#blueFacet)" fill-opacity="0.327" stroke="#82d8ff" stroke-opacity="0.507" stroke-width="1.5"/>
+<polygon points="541.2,119.2 276.7,103.7 557.5,159.4" fill="url(#blueFacet)" fill-opacity="0.333" stroke="#82d8ff" stroke-opacity="0.513" stroke-width="1.5"/>
+<polygon points="547.8,122.9 564.1,163.2 737.9,361.0" fill="url(#blueFacet)" fill-opacity="0.347" stroke="#82d8ff" stroke-opacity="0.527" stroke-width="1.5"/>
+<polygon points="265.8,109.2 112.5,386.6 216.2,283.0" fill="url(#iceFacet)" fill-opacity="0.379" stroke="#82d8ff" stroke-opacity="0.559" stroke-width="1.5"/>
+<polygon points="555.6,476.8 576.3,656.0 738.2,373.0" fill="url(#blueFacet)" fill-opacity="0.416" stroke="#82d8ff" stroke-opacity="0.596" stroke-width="1.5"/>
+<polygon points="252.0,627.3 112.3,394.1 216.0,290.5" fill="url(#blueFacet)" fill-opacity="0.422" stroke="#82d8ff" stroke-opacity="0.602" stroke-width="1.5"/>
+<polygon points="536.3,120.9 271.9,105.4 222.3,279.2" fill="url(#blueFacet)" fill-opacity="0.434" stroke="#82d8ff" stroke-opacity="0.614" stroke-width="1.5"/>
+<polygon points="548.7,480.5 263.2,633.8 569.4,659.8" fill="url(#iceFacet)" fill-opacity="0.445" stroke="#82d8ff" stroke-opacity="0.625" stroke-width="1.5"/>
+<polygon points="547.7,127.3 555.2,469.1 737.8,365.4" fill="url(#blueFacet)" fill-opacity="0.457" stroke="#82d8ff" stroke-opacity="0.637" stroke-width="1.5"/>
+<polygon points="543.7,475.2 258.2,628.5 222.2,291.7" fill="url(#blueFacet)" fill-opacity="0.504" stroke="#82d8ff" stroke-opacity="0.684" stroke-width="1.5"/>
+<polygon points="540.3,126.1 547.8,468.0 226.3,284.4" fill="url(#blueFacet)" fill-opacity="0.511" stroke="#82d8ff" stroke-opacity="0.691" stroke-width="1.5"/></g>
+    <g class="crystal-beacons" filter="url(#crystalGlow)"><circle cx="321.1" cy="308.6" r="3.2" fill="#b3eeff"/><circle cx="544.8" cy="118.8" r="3.2" fill="#b3eeff"/><circle cx="316.2" cy="597.2" r="3.2" fill="#b3eeff"/><circle cx="552.6" cy="475.7" r="3.2" fill="#b3eeff"/><circle cx="268.7" cy="102.6" r="3.2" fill="#b3eeff"/><circle cx="254.6" cy="635.7" r="3.2" fill="#b3eeff"/><circle cx="561.8" cy="160.9" r="3.2" fill="#b3eeff"/><circle cx="574.2" cy="662.8" r="3.2" fill="#b3eeff"/><circle cx="108.8" cy="392.2" r="3.2" fill="#b3eeff"/><circle cx="217.0" cy="284.1" r="3.2" fill="#b3eeff"/><circle cx="577.0" cy="454.2" r="3.2" fill="#b3eeff"/><circle cx="743.2" cy="367.4" r="3.2" fill="#b3eeff"/></g>
+  </g>
+  <g class="crystal-beacons" fill="#8de5ff" filter="url(#crystalGlow)"><rect x="71" y="106" width="8" height="8" rx="1"/><rect x="731" y="141" width="8" height="8" rx="1"/><rect x="61" y="646" width="8" height="8" rx="1"/><rect x="738" y="606" width="8" height="8" rx="1"/></g>
+</svg></div>
           <div class="quikr-splash-copy">
             <p class="overline">Reversible angle extraction</p>
             <h2 id="quikr-section-heading" tabindex="-1">QuIKR</h2>
             <p>Quantum inverse kinematics<br>by reversible sector tests</p>
           </div>
           <template class="speaker-notes">
-            <p>Use the divider to switch from Grover search on a list of candidate configurations to the closed-form geometry of the spatial yaw–pitch arm.</p>
-            <p>The image is the reachable horn torus of the unit-link mechanism. Its highlighted pitch circle will reappear in the radial section.</p>
+            <p>Use this divider to switch from Grover search on a list of candidate configurations to reversible sector tests. The luminous faceted crystal is abstract artwork evoking geometric partitions and coherent circuit connections.</p>
           </template>
         </section>
 
@@ -1889,6 +1963,11 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
           <p class="avoidance-scope">Four-bit sectors · Classical illustration of a future collision predicate · The path is predefined</p>
           <template class="speaker-notes"><p>This illustration uses the existing QuIKR spatial arm with a unit vertical riser, unit yaw link and unit pitch link. Its starting point is an angle-sector output; the four-bit extraction is already complete and is not replayed. Each candidate pose along the motion would have its own output sectors. This is motion through several poses, not a claim that the arm can change angles freely while holding one tool target fixed.</p><p>The path raises pitch from 15° to 100° at yaw −55°, sweeps yaw to 75°, then lowers pitch to 15°. Two sphere obstacles are checked against every link, including a link-thickness margin. A direct sweep at low pitch collides. The animation reveals the collision masks, then follows the safe predefined route. It does not run a quantum planner.</p><p>For each frame, the yaw circle evaluates candidate yaws with pitch fixed to its current value; the pitch circle evaluates candidate pitches with yaw fixed. Grey intervals are sampled at one-degree increments. The highlighted four-bit sector contains the current joint direction, and its arrow moves with the robot. The masks depend on the full pose; treating them as independent permanent forbidden ranges would discard their coupling. A complete planner must verify full configurations and continuous clearance along every edge.</p></template>
         </section>
+
+        <section id="thank-you" class="slide thank-you-slide" aria-labelledby="thank-you-heading" hidden>
+          <h2 id="thank-you-heading" tabindex="-1">Thank you</h2>
+          <template class="speaker-notes"><p>Thank the audience and invite questions.</p></template>
+        </section>
       </div>
     </main>
 
@@ -1900,7 +1979,7 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
       </div>
       <div class="nav-center">
         <button id="previous" type="button" aria-label="Previous slide" title="Previous slide (left arrow)">←</button>
-        <span id="page-counter" aria-live="polite" aria-atomic="true">01 / 29</span>
+        <span id="page-counter" aria-live="polite" aria-atomic="true">01 / 31</span>
         <button id="next" type="button" aria-label="Next slide" title="Next slide (right arrow)">→</button>
       </div>
       <div class="nav-right">
@@ -3678,10 +3757,11 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
       const configurations = (2 ** (model.n * 2)).toLocaleString("en-US");
       drawCircuit(model, step, previous, mix);
       drawOracle(model, step);
-      text("grover-model-stats", (model.n * 2) + " angle qubits · " + positions + " position qubits · " + configurations + " configurations");
+      text("grover-model-stats", "J = " + model.n + " · b = 2 · K = " + configurations + " · M = " + model.matches + " · " + positions + " position qubits");
       text("grover-circuit-step", stages[step].title);
       text("grover-circuit-copy", stages[step].detail);
-      text("grover-model-result", "Saved run · Target " + model.target + " · " + model.matches + " marked · " + model.passes + " passes · " + model.backend);
+      const firstPeakPasses = Math.floor(Math.PI / (4 * Math.asin(Math.sqrt(model.matches / 2 ** (model.n * 2)))));
+      text("grover-model-result", "r* = " + firstPeakPasses + " passes · " + model.backend + " · Target " + model.target);
     }
     const control = player("grover-oracles", stages.length, render, 1850);
     choice.addEventListener("change", control.restart);
@@ -4588,9 +4668,6 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
 
 (() => {
   "use strict";
-
-  const cover = document.querySelector(".cover-image img");
-  document.getElementById("quikr-splash-art").src = cover.src;
 
   const canvas = document.getElementById("franka-canvas");
   const play = document.getElementById("franka-play");
