@@ -376,6 +376,13 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
 .bit-cost-key b { color: var(--ink); }
 .scaling-bits .scaling-sentence { margin-top: 25px; font-size: 27px; }
 
+.spatial-view-tabs { display: flex; gap: 4px; }
+.spatial-view-tabs button { border: 1px solid #42616e; border-radius: 4px; color: var(--muted); background: #122b37; font-size: 12px; padding: 4px 9px; }
+.spatial-view-tabs button[aria-pressed="true"] { color: var(--yaw); border-color: #5ea69f; background: #1e4249; }
+#yaw-view { cursor: grab; touch-action: none; }
+#yaw-view.geometry-orbiting { cursor: grabbing; }
+#yaw-view:focus-visible { outline: 2px solid var(--yaw); outline-offset: -3px; }
+
 .kinematics-slide .slide-header { margin-bottom: 25px; }
 .kinematics-layout { display: grid; grid-template-columns: minmax(0, 1fr) 538px; align-items: start; gap: 55px; }
 .worked-example { padding-top: 6px; }
@@ -1491,12 +1498,12 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
         <section id="geometry" class="slide yaw-pitch-slide" aria-labelledby="geometry-heading" hidden>
           <header class="slide-header"><p class="overline">QuIKR arm geometry</p><h2 id="geometry-heading" tabindex="-1">Yaw turns the arm and pitch tilts its last link</h2><p class="intro">Yaw α turns around the vertical z axis. Pitch β tilts the last link in that rotating plane.</p></header>
           <div class="yaw-pitch-panels">
-            <figure><figcaption><span class="yaw">Yaw α</span><span>Top view, looking down the z axis</span></figcaption><canvas id="yaw-view" width="530" height="270" role="img" aria-label="Top view of the yaw-pitch arm. Yaw rotates both moving links about the vertical base axis."></canvas><div class="angle-demo-controls"><label for="yaw-angle"><span>Yaw</span><output id="yaw-value" for="yaw-angle">45°</output></label><input id="yaw-angle" type="range" min="0" max="360" value="45" step="1"><button id="yaw-play" type="button" aria-pressed="false">Animate yaw</button></div></figure>
+            <figure><figcaption><span class="yaw">3D arm</span><div class="spatial-view-tabs" role="group" aria-label="Arm view"><button id="geometry-view-3d" type="button" aria-pressed="true" title="Reset the 3D camera">3D</button><button id="geometry-view-top" type="button" aria-pressed="false">Top view</button></div><span id="geometry-view-hint">Drag to orbit · Scroll to zoom</span></figcaption><canvas id="yaw-view" width="530" height="270" tabindex="0" role="img" aria-label="Interactive 3D yaw-pitch arm. The teal yaw arc lies in the horizontal plane about z. The coral pitch arc lies in the rotating vertical plane. Drag to orbit, scroll or plus and minus to zoom, arrow keys to orbit, and R to reset the camera."></canvas><div class="angle-demo-controls"><label for="yaw-angle"><span>Yaw</span><output id="yaw-value" for="yaw-angle">45°</output></label><input id="yaw-angle" type="range" min="0" max="360" value="45" step="1"><button id="yaw-play" type="button" aria-pressed="false">Animate yaw</button></div></figure>
             <figure><figcaption><span class="pitch">Pitch β</span><span>Side view in the rotating yaw plane</span></figcaption><canvas id="pitch-view" width="530" height="270" role="img" aria-label="Side view of the unit riser, horizontal unit link and tilting final unit link. Pitch increases the final link's elevation."></canvas><div class="angle-demo-controls pitch-controls"><label for="pitch-angle"><span>Pitch</span><output id="pitch-value" for="pitch-angle">45°</output></label><input id="pitch-angle" type="range" min="-180" max="180" value="45" step="1"><button id="pitch-play" type="button" aria-pressed="false">Animate pitch</button></div></figure>
           </div>
           <div class="yaw-pitch-readout"><p class="math">r = 1 + cos β &nbsp; · &nbsp; (x, y, z) = (r cos α, r sin α, 1 + sin β)</p><p>Tip <output id="yaw-pitch-tip">(1.207, 1.207, 1.707)</output></p><button id="geometry-reset" type="button">Reset angles</button></div>
           <p class="source-line">QuIKR · Fixed unit riser and two moving unit links · Yaw turns the pitch plane</p>
-          <template class="speaker-notes"><p>Animate yaw while pitch stays fixed. The whole horizontal projection turns around the z axis. The side view is defined in the radial plane, so yaw rotates that plane through space without changing its side profile.</p><p>Animate pitch while yaw stays fixed. Only the final unit link changes elevation. Positive pitch lifts it above the horizontal reference. The fixed riser reaches z=1, the first moving link has unit radial length, and the final link contributes cos β radially and sin β vertically.</p><p>The reachable surface is a horn torus. At β=180°, r=0 and z=1 for every yaw. These angles describe this project's specific arm geometry.</p></template>
+          <template class="speaker-notes"><p>Drag the 3D figure to orbit its camera or scroll to zoom. The teal fan shows yaw in the horizontal plane and the coral fan shows pitch in the vertical plane. Select Top view for the orthographic projection. Camera movement keeps the joint angles fixed.</p><p>Animate yaw while pitch stays fixed. The whole horizontal projection turns around the z axis. The side view is defined in the radial plane, so yaw rotates that plane through space without changing its side profile.</p><p>Animate pitch while yaw stays fixed. Only the final unit link changes elevation. Positive pitch lifts it above the horizontal reference. The fixed riser reaches z=1, the first moving link has unit radial length, and the final link contributes cos β radially and sin β vertically.</p><p>The reachable surface is a horn torus. At β=180°, r=0 and z=1 for every yaw. These angles describe this project's specific arm geometry.</p></template>
         </section>
 
         <section id="directions" class="slide" aria-labelledby="directions-heading" hidden>
@@ -2519,6 +2526,15 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
   });
   let angles = [45, 45];
   let animation = null;
+  const spatialCanvas = document.getElementById("yaw-view");
+  const spatialButton = document.getElementById("geometry-view-3d");
+  const topButton = document.getElementById("geometry-view-top");
+  let viewMode = "3d";
+  let cameraAzimuth = -35;
+  let cameraElevation = 28;
+  let cameraZoom = 1;
+  let orbitPointer = null;
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
   function line(ctx, points, color, width = 1, dash = []) {
     ctx.beginPath();
@@ -2549,6 +2565,143 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
     ctx.lineWidth = 2;
     ctx.stroke();
   }
+  function drawSpatial(ctx, yaw, pitch, endpoint) {
+    const azimuth = cameraAzimuth * radians;
+    const elevation = cameraElevation * radians;
+    const scale = 100 * cameraZoom;
+    const project = ([x, y, z]) => {
+      x -= .35;
+      y -= .2;
+      z -= .9;
+      const horizontal = -Math.sin(azimuth) * x + Math.cos(azimuth) * y;
+      const vertical = -Math.sin(elevation) * (Math.cos(azimuth) * x + Math.sin(azimuth) * y) + Math.cos(elevation) * z;
+      return [250 + scale * horizontal, 143 - scale * vertical];
+    };
+    const polygon = (points, color) => {
+      const projected = points.map(project);
+      ctx.beginPath();
+      ctx.moveTo(...projected[0]);
+      for (const point of projected.slice(1)) ctx.lineTo(...point);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    };
+    const arrowhead = (points, color) => {
+      const [from, to] = points.slice(-2).map(project);
+      const angle = Math.atan2(to[1] - from[1], to[0] - from[0]);
+      const wing = (offset) => [to[0] - 7 * Math.cos(angle + offset), to[1] - 7 * Math.sin(angle + offset)];
+      line(ctx, [wing(-.5), to, wing(.5)], color, 2);
+    };
+    const badge = (value, position, color, offset = [0, 0]) => {
+      const point = project(position);
+      const location = [point[0] + offset[0], point[1] + offset[1]];
+      ctx.font = '19px "Segoe UI", sans-serif';
+      const width = ctx.measureText(value).width;
+      ctx.fillStyle = "#10232ee8";
+      ctx.fillRect(location[0] - 3, location[1] - 18, width + 6, 23);
+      text(ctx, value, location, color, 19);
+    };
+    for (let coordinate = -.5; coordinate <= 2; coordinate += .5) {
+      line(ctx, [project([coordinate, -.5, 0]), project([coordinate, 2, 0])], "#253f4c");
+      line(ctx, [project([-.5, coordinate, 0]), project([2, coordinate, 0])], "#253f4c");
+    }
+    const base = [0, 0, 0];
+    const yawPivot = [0, 0, 1];
+    const pitchPivot = [Math.cos(yaw), Math.sin(yaw), 1];
+    const axes = [[[1.2, 0, 0], "x"], [[0, 1.8, 0], "y"], [[0, 0, 2.1], "z"]];
+    for (const [end, name] of axes) {
+      line(ctx, [project(base), project(end)], "#7897a6", 1.2);
+      const labelPoint = project(end);
+      text(ctx, name, [labelPoint[0] + 5, labelPoint[1] - 3], "#c0d0da", 16);
+    }
+    const yawArc = Array.from({ length: 49 }, (_, index) => {
+      const angle = yaw * index / 48;
+      return [.68 * Math.cos(angle), .68 * Math.sin(angle), 1];
+    });
+    const pitchArc = Array.from({ length: 49 }, (_, index) => {
+      const angle = pitch * index / 48;
+      return [pitchPivot[0] + .51 * Math.cos(angle) * Math.cos(yaw), pitchPivot[1] + .51 * Math.cos(angle) * Math.sin(yaw), 1 + .51 * Math.sin(angle)];
+    });
+    polygon([yawPivot, ...yawArc], "#76e7df24");
+    polygon([pitchPivot, ...pitchArc], "#ff9e7e2b");
+    line(ctx, [project(yawPivot), project([.95, 0, 1])], "#6c929d", 1.2, [4, 4]);
+    line(ctx, [project(pitchPivot), project([1.9 * Math.cos(yaw), 1.9 * Math.sin(yaw), 1])], "#80949e", 1.2, [4, 4]);
+    line(ctx, yawArc.map(project), teal, 2);
+    line(ctx, pitchArc.map(project), coral, 2);
+    if (Math.abs(yaw) > .05) arrowhead(yawArc, teal);
+    if (Math.abs(pitch) > .05) arrowhead(pitchArc, coral);
+    line(ctx, [project(base), project(yawPivot)], "#91aab8", 7);
+    line(ctx, [project(yawPivot), project(pitchPivot)], teal, 7);
+    line(ctx, [project(pitchPivot), project(endpoint)], coral, 7);
+    dot(ctx, project(base), "#91aab8", 6);
+    dot(ctx, project(yawPivot), teal, 6);
+    dot(ctx, project(pitchPivot), "#edf3f4", 6);
+    dot(ctx, project(endpoint), coral, 6);
+    badge("α", [.7 * Math.cos(yaw / 2), .7 * Math.sin(yaw / 2), 1], teal, [-4, 24]);
+    badge("β", [pitchPivot[0] + .58 * Math.cos(pitch / 2) * Math.cos(yaw), pitchPivot[1] + .58 * Math.cos(pitch / 2) * Math.sin(yaw), 1 + .58 * Math.sin(pitch / 2)], coral, [8, -5]);
+    const tipLabel = project(endpoint);
+    text(ctx, "Tip", [tipLabel[0] + 10, tipLabel[1] - 5], coral, 14);
+  }
+  function updateView() {
+    spatialButton.setAttribute("aria-pressed", String(viewMode === "3d"));
+    topButton.setAttribute("aria-pressed", String(viewMode === "top"));
+    spatialCanvas.style.cursor = viewMode === "3d" ? "grab" : "default";
+    document.getElementById("geometry-view-hint").textContent = viewMode === "3d" ? "Drag to orbit · Scroll to zoom" : "Looking down the z axis";
+    draw();
+  }
+  function resetView() {
+    viewMode = "3d";
+    cameraAzimuth = -35;
+    cameraElevation = 28;
+    cameraZoom = 1;
+    updateView();
+  }
+  spatialButton.addEventListener("click", resetView);
+  topButton.addEventListener("click", () => { viewMode = "top"; updateView(); });
+  spatialCanvas.addEventListener("pointerdown", (event) => {
+    if (viewMode !== "3d" || orbitPointer || event.button !== 0) return;
+    event.preventDefault();
+    spatialCanvas.focus({ preventScroll: true });
+    orbitPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    spatialCanvas.setPointerCapture(event.pointerId);
+    spatialCanvas.classList.add("geometry-orbiting");
+  });
+  spatialCanvas.addEventListener("pointermove", (event) => {
+    if (!orbitPointer || event.pointerId !== orbitPointer.id) return;
+    cameraAzimuth += (event.clientX - orbitPointer.x) * .6;
+    cameraElevation = clamp(cameraElevation + (event.clientY - orbitPointer.y) * .4, -10, 80);
+    orbitPointer.x = event.clientX;
+    orbitPointer.y = event.clientY;
+    draw();
+  });
+  function endOrbit(event) {
+    if (!orbitPointer || event.pointerId !== orbitPointer.id) return;
+    orbitPointer = null;
+    spatialCanvas.classList.remove("geometry-orbiting");
+  }
+  spatialCanvas.addEventListener("pointerup", endOrbit);
+  spatialCanvas.addEventListener("pointercancel", endOrbit);
+  spatialCanvas.addEventListener("lostpointercapture", endOrbit);
+  spatialCanvas.addEventListener("wheel", (event) => {
+    if (viewMode !== "3d") return;
+    event.preventDefault();
+    cameraZoom = clamp(cameraZoom * Math.exp(-event.deltaY * .0013), .65, 1.75);
+    draw();
+  }, { passive: false });
+  spatialCanvas.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() === "r") resetView();
+    else if (viewMode !== "3d") return;
+    else if (event.key === "ArrowLeft") cameraAzimuth -= 6;
+    else if (event.key === "ArrowRight") cameraAzimuth += 6;
+    else if (event.key === "ArrowUp") cameraElevation = clamp(cameraElevation + 5, -10, 80);
+    else if (event.key === "ArrowDown") cameraElevation = clamp(cameraElevation - 5, -10, 80);
+    else if (event.key === "+" || event.key === "=") cameraZoom = clamp(cameraZoom * 1.1, .65, 1.75);
+    else if (event.key === "-" || event.key === "_") cameraZoom = clamp(cameraZoom / 1.1, .65, 1.75);
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+    draw();
+  });
   function draw() {
     const [yaw, pitch] = angles.map((angle) => angle * radians);
     const radius = 1 + Math.cos(pitch);
@@ -2557,29 +2710,33 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYUZi32pJiQRBEiSxcCfY1hfYARIbsZIY+836qq9lspGN
     const side = contexts[1];
     top.clearRect(0, 0, 530, 270);
     side.clearRect(0, 0, 530, 270);
-    const center = [265, 139];
-    const topPoint = (x, y) => [center[0] + 54 * x, center[1] - 54 * y];
-    line(top, [topPoint(-2.4, 0), topPoint(2.6, 0)], axis);
-    line(top, [topPoint(0, -2.1), topPoint(0, 2.1)], axis);
-    text(top, "x", topPoint(2.75, -.05));
-    text(top, "y", topPoint(-.08, 2.25));
-    top.beginPath();
-    top.arc(...center, Math.max(.1, radius * 54), 0, Math.PI * 2);
-    top.strokeStyle = "#3a6570";
-    top.setLineDash([4, 5]);
-    top.stroke();
-    top.setLineDash([]);
-    const elbow = topPoint(Math.cos(yaw), Math.sin(yaw));
-    const tip = topPoint(position[0], position[1]);
-    line(top, [center, elbow], teal, 6);
-    line(top, [elbow, tip], coral, 5);
-    dot(top, center, teal);
-    dot(top, elbow, "#edf3f4");
-    dot(top, tip, coral);
-    arc(top, center, 33, yaw, teal);
-    text(top, "α", [center[0] + 41 * Math.cos(yaw / 2), center[1] - 41 * Math.sin(yaw / 2)], teal, 21);
-    text(top, "Yaw pivot / z axis", [center[0] + 11, center[1] + 24], teal, 14);
-    text(top, "Horizontal projection of the final link", [123, 258], muted, 14);
+    if (viewMode === "top") {
+      const center = [265, 139];
+      const topPoint = (x, y) => [center[0] + 54 * x, center[1] - 54 * y];
+      line(top, [topPoint(-2.4, 0), topPoint(2.6, 0)], axis);
+      line(top, [topPoint(0, -2.1), topPoint(0, 2.1)], axis);
+      text(top, "x", topPoint(2.75, -.05));
+      text(top, "y", topPoint(-.08, 2.25));
+      top.beginPath();
+      top.arc(...center, Math.max(.1, radius * 54), 0, Math.PI * 2);
+      top.strokeStyle = "#3a6570";
+      top.setLineDash([4, 5]);
+      top.stroke();
+      top.setLineDash([]);
+      const elbow = topPoint(Math.cos(yaw), Math.sin(yaw));
+      const tip = topPoint(position[0], position[1]);
+      line(top, [center, elbow], teal, 6);
+      line(top, [elbow, tip], coral, 5);
+      dot(top, center, teal);
+      dot(top, elbow, "#edf3f4");
+      dot(top, tip, coral);
+      arc(top, center, 33, yaw, teal);
+      text(top, "α", [center[0] + 41 * Math.cos(yaw / 2), center[1] - 41 * Math.sin(yaw / 2)], teal, 21);
+      text(top, "Yaw pivot / z axis", [center[0] + 11, center[1] + 24], teal, 14);
+      text(top, "Horizontal projection of the final link", [123, 258], muted, 14);
+    } else {
+      drawSpatial(top, yaw, pitch, position);
+    }
 
     const sidePoint = (r, z) => [158 + 91 * r, 240 - 91 * z];
     const base = sidePoint(0, 0);
