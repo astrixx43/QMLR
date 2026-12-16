@@ -121,6 +121,10 @@ canvas { display: block; }
 .cover h1 { font-size: 83px; line-height: .97; letter-spacing: -.065em; }
 .cover h1 span { display: block; font-size: .59em; line-height: 1.04; margin-top: 22px; letter-spacing: -.043em; color: var(--yaw); }
 .cover-subtitle { font-size: 23px; line-height: 1.35; color: var(--muted); margin-top: 28px; max-width: 530px; }
+.cover-credits { display: grid; gap: 7px; margin-top: 25px; }
+.cover-credits p:first-child { font-size: 25px; font-weight: 600; }
+.cover-credits p:last-child { font-size: 18px; color: var(--muted); }
+.cover-credits p:last-child span { margin-left: 8px; color: var(--ink); }
 .cover-action { position: absolute; left: 73px; bottom: 55px; display: inline-flex; gap: 10px; align-items: center; color: #cce7ec; text-decoration: none; font-size: 15px; font-weight: 600; }
 .cover-action:hover, .ending-links a:hover { text-decoration: underline; }
 .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--yaw); box-shadow: 0 0 14px #76e7df66; }
@@ -903,6 +907,10 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
             <p class="overline cover-mark">QuIKR</p>
             <h1 id="title-heading" tabindex="-1">Quantum inverse<br>kinematics<br><span>by reversible sector tests</span></h1>
             <p class="cover-subtitle">A gate-level study of a spatial yaw–pitch arm</p>
+            <div class="cover-credits">
+              <p>Parsa Abbasi</p>
+              <p>Supervisor <span>Luis Mantilla</span></p>
+            </div>
           </div>
           <a class="cover-action" href="#quikr-demo"><span class="live-dot" aria-hidden="true"></span>Interactive torus <span aria-hidden="true">↗</span></a>
           <template class="speaker-notes">
@@ -1036,7 +1044,7 @@ kbd { background: #233742; padding: 2px 5px; border-radius: 3px; }
               <p class="worked-answer"><span class="small-label">Two configurations</span><b class="math"><span class="yaw">(0°, 90°)</span> <span class="solution-join">and</span> <span class="pitch">(90°, −90°)</span></b></p>
             </div>
             <figure class="kinematics-widget" aria-describedby="ik-help">
-              <canvas id="ik-figure" width="536" height="320" tabindex="0" role="img" aria-label="Cartesian target and both analytical solutions for an arm with two unit links. At the worked target (1, 1) one elbow is at (1, 0) and the other at (0, 1)."></canvas>
+              <canvas id="ik-figure" width="536" height="320" tabindex="0" role="img" aria-label="Cartesian target and both analytical solutions for an arm with two unit links. Link one is teal and link two is coral. Branch A is solid and branch B is dashed. At the worked target (1, 1) one elbow is at (1, 0) and the other at (0, 1)."></canvas>
               <div class="ik-branches">
                 <p class="yaw"><span>Branch A</span> <output id="ik-a">(0°, 90°)</output></p>
                 <p class="pitch"><span>Branch B</span> <output id="ik-b">(90°, −90°)</output></p>
@@ -2430,8 +2438,11 @@ H4sIAAAAAAAC/+y92ZLjSJcmdp9PwY7fav6qYWZi32pJCQRBEiSxcQfb/gvsAImNWAgSY79ZX/W1TDay
 
     function drawBranch(pose, targetPoint, shade, branch) {
       const elbow = screen(forward(pose).elbow);
-      stroke(context, [origin, elbow, targetPoint], shade, branch === "A" ? 4.5 : 3.9, branch === "B" ? [7, 5] : []);
-      ring(context, elbow, 5.6, "#0b1720", shade, 2.1);
+      const lineWidth = branch === "A" ? 4.5 : 3.9;
+      const dash = branch === "B" ? [7, 5] : [];
+      stroke(context, [origin, elbow], color.teal, lineWidth, dash);
+      stroke(context, [elbow, targetPoint], color.coral, lineWidth, dash);
+      ring(context, elbow, 5.6, "#0b1720", color.teal, 2.1);
       if (branch) {
         const x = elbow[0] + (elbow[0] < origin[0] - 4 ? -13 : 13);
         const y = elbow[1] + (elbow[1] <= origin[1] - 3 ? -13 : 13);
